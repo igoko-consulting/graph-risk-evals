@@ -7,7 +7,7 @@ import numpy as np
 
 import arm_d
 import graph_store
-from features import BUDGETS, arm_a, arm_b, budget_labels, load_frame, stage_one_scores
+from features import BUDGETS, arm_a, arm_b, budget_labels, load_frame, selection_masks, stage_one_scores
 from leakage_gate import BASE_GRAPH, STAGING, STRUCTURAL_CACHE
 from paths import COLUMNAR_STORE, RESULTS, ROOT, RUNS
 from protocol import require, require_k_first
@@ -40,7 +40,7 @@ def main() -> None:
     db = ladybug.Database(str(BASE_GRAPH))
     conn = ladybug.Connection(db)
 
-    validation = frame.mask("validation") & frame.labelled
+    _, validation = selection_masks(frame)
     everything = np.ones(len(frame.labels), dtype=bool)
     X_a, _ = arm_a(frame)
     log = {}
@@ -52,7 +52,7 @@ def main() -> None:
         for i, seed in enumerate(SEEDS):
             labels = budget_labels(frame, fraction, seed)
             budget_frame = frame.with_labels(labels)
-            train = budget_frame.mask("training") & budget_frame.labelled
+            train, _ = selection_masks(budget_frame)
             started = time.perf_counter()
 
             config_a, trials_a = tune(X_a, labels, train, validation, seed)

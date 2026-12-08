@@ -6,7 +6,7 @@ import ladybug
 import numpy as np
 
 import graph_store
-from features import arm_a, arm_b, load_frame, stage_one_scores
+from features import arm_a, arm_b, load_frame, selection_masks, stage_one_scores
 from leakage_gate import BASE_GRAPH, STAGING, STRUCTURAL_CACHE
 from paths import COLUMNAR_STORE, RESULTS, ROOT, RUNS
 from protocol import require, require_k_first
@@ -43,8 +43,7 @@ def main() -> None:
     conn = ladybug.Connection(db)
 
     y = frame.labels
-    train = frame.mask("training") & frame.labelled
-    validation = frame.mask("validation") & frame.labelled
+    train, validation = selection_masks(frame)
     everything = np.ones(len(y), dtype=bool)
     X_a, names_a = arm_a(frame)
     scores = {name: np.zeros((len(SEEDS), len(y))) for name in ("A", "B", "stage_one")}

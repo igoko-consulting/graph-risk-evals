@@ -5,7 +5,7 @@ import duckdb
 import numpy as np
 
 import arm_d
-from features import load_frame
+from features import load_frame, selection_masks
 from paths import COLUMNAR_STORE, RESULTS, ROOT, RUNS
 from protocol import require_k_first
 from results_io import leakage_gate_status, write_result
@@ -19,8 +19,7 @@ def main() -> None:
         frame = load_frame(con)
         graph = arm_d.build_graph(frame, *arm_d.load_edges(con))
     y = frame.labels
-    train = frame.mask("training") & frame.labelled
-    validation = frame.mask("validation") & frame.labelled
+    train, validation = selection_masks(frame)
     everything = np.ones(len(y), dtype=bool)
     scores = np.zeros((len(SEEDS), len(y)))
     log = []

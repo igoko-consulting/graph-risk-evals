@@ -3,28 +3,34 @@ import math
 import duckdb
 
 from paths import COLUMNAR_STORE
-from protocol import K_STEPS, require
+from protocol import K_STEPS, PERIODS, require
 from results_io import write_result
+
+
+def illicit_per_step(con: duckdb.DuckDBPyConnection) -> dict[int, int]:
+    first, last = K_STEPS
+    require(last < PERIODS["pre_shift_test"][0], "k would read a test step, which red line 4 forbids")
+    rows = con.execute(
+        """
+        SELECT s.step, count(n.node_id) AS nodes, count(l.node_id) FILTER (WHERE l.label = 'illicit') AS illicit
+        FROM range(?, ? + 1) s(step)
+        LEFT JOIN nodes n ON n.time_step = s.step
+        LEFT JOIN labels l ON l.node_id = n.node_id
+        GROUP BY s.step
+        ORDER BY s.step
+        """,
+        [first, last],
+    ).fetchall()
+    steps = [r[0] for r in rows]
+    require(steps == list(range(first, last + 1)), "k must cover every step from 1 to 34")
+    require(all(r[1] > 0 for r in rows), "a step in 1 to 34 has no nodes")
+    return {r[0]: r[2] for r in rows}
 
 
 def main() -> None:
     first, last = K_STEPS
     with duckdb.connect(str(COLUMNAR_STORE), read_only=True) as con:
-        rows = con.execute(
-            """
-            SELECT s.step, count(n.node_id) AS nodes, count(l.node_id) FILTER (WHERE l.label = 'illicit') AS illicit
-            FROM range(?, ? + 1) s(step)
-            LEFT JOIN nodes n ON n.time_step = s.step
-            LEFT JOIN labels l ON l.node_id = n.node_id
-            GROUP BY s.step
-            ORDER BY s.step
-            """,
-            [first, last],
-        ).fetchall()
-    steps = [r[0] for r in rows]
-    require(steps == list(range(first, last + 1)), "k must cover every step from 1 to 34")
-    require(all(r[1] > 0 for r in rows), "a step in 1 to 34 has no nodes")
-    illicit = {r[0]: r[2] for r in rows}
+        illicit = illicit_per_step(con)
     k_mean = sum(illicit.values()) / len(illicit)
     k = math.floor(k_mean + 0.5)
     path = write_result("k", {

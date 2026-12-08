@@ -309,3 +309,13 @@ A check of the first draft against the chain template (`00-build/evidence_chains
 - **Actionable is the one human judgement.** It asks whether an investigator would pull the named counterparty first, with doubtful cases scored n, because a doubtful lead costs investigator time. It has no numeric cut-off, which would turn it back into a lookup. Its agreement is the headline figure; it is expected to agree less often than the two checks.
 
 The README's sentence on the review now says which criteria are checked by rule and which needs a human. No number changed; the sample is not yet scored.
+
+## 2026-12-08, red line 4 now has a failing test
+
+The coverage matrix (`05-evals-and-guardrails/coverage-matrix.md`) named this the critical gap: red line 4, no selection on test steps, held by design but had no test, so a later change that read a test step during tuning would have passed every check.
+
+- **One place for the masks.** Every hyperparameter search (Arms A, B and D, and the label-budget runs) now takes its training and validation masks from `selection_masks` in `00-build/features.py`, which halts if either reaches a test step. `compute_k.py` halts the same way if k's steps would.
+- **The test.** `tests/test_no_selection_on_test_steps.py` makes each selection twice, the second time with every test-step label flipped, and fails if anything changes: k's per-step counts, the tree arms' trial scores and chosen configuration, and Arm D's validation scores. A further test fails if a script that searches builds its own masks.
+- **Checked by breaking it.** Five deliberate breaks were each caught: k counting test steps, a validation mask reaching a test step, the tree search scoring on test labels, Arm D weighting classes from all labels, and a search script building its own masks.
+- **What it does not cover.** The tests use small synthetic data, not the store. The source check covers scripts that import the shared search; a selection written outside it would need a test of its own.
+- **No result should change.** The masks select the same nodes as before; the next clean-clone run checks this.

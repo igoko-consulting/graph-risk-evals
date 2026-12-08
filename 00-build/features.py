@@ -33,6 +33,15 @@ class Frame:
         return Frame(self.node_ids, self.steps, labels, self.local, self.aggregate)
 
 
+def selection_masks(frame: Frame) -> tuple[np.ndarray, np.ndarray]:
+    """Training and validation masks for every hyperparameter search, so red line 4 is checked in one place."""
+    train = frame.mask("training") & frame.labelled
+    validation = frame.mask("validation") & frame.labelled
+    require(frame.steps[train | validation].max(initial=0) < PERIODS["pre_shift_test"][0],
+            "a selection mask reaches a test step, which red line 4 forbids")
+    return train, validation
+
+
 def load_frame(con: duckdb.DuckDBPyConnection) -> Frame:
     columns = ", ".join(f"f.{c}" for c in LOCAL + AGGREGATE)
     data = con.execute(
