@@ -22,6 +22,23 @@ SHEET_COLUMNS = ("node_id", "chain", *CRITERIA, "note")
 SCORE_COLUMNS = ("chain_sha256", *CRITERIA, "note")
 BLIND_COLUMNS = ("chain", *CRITERIA, "note")
 RUBRIC = "Is the reason true, sufficient, and actionable by an investigator. Each criterion answered y or n."
+# Fixed by the author on 2026-12-08, before either scorer scored a chain. Changing them would change what a saved
+# score means, so a change needs a dated change_log entry and every chain rescored.
+DEFINITIONS = {
+    "true": "y if every fact in the chain is consistent with the rest of it and no claim goes beyond what the graph "
+            "shows; n if any fact contradicts another or the chain implies a counterparty is known bad.",
+    "sufficient": "y if the first-hop neighbour is in the top k of its step by Arm A's model, or, if it is not, the "
+                  "second-hop neighbour is; one hop is enough when the first is; n if no cited neighbour is queue-grade "
+                  "by Arm A, which means the chain does not reach the queue line, not that the neighbour is low risk.",
+    "actionable": "y if an investigator would pull the named counterparty as their next step, because it stands out "
+                  "among the transaction's links and so saves them time; n if the named counterparty is one of so many "
+                  "links that pulling it first is no better than pulling any other, or the chain gives no reason to look "
+                  "beyond the flagged transaction itself. If unsure, score n.",
+}
+# The chain template (evidence_chains.sentence) decides true and sufficient, so agreement on them shows only that both
+# scorers read the template alike; actionable is the one criterion that measures judgement.
+KIND = {"true": "rule-based check", "sufficient": "rule-based check", "actionable": "human judgement"}
+HEADLINE = "actionable"
 SECOND_SCORER = "A language model, Claude Opus 5.5, given the same rubric"
 BLIND_PROTOCOL = "Scored after the author, from a sheet holding only the chain text, so it never saw the author's answers."
 
@@ -135,6 +152,8 @@ def main() -> None:
         "sample": len(rows),
         **mine,
         "rubric": RUBRIC,
+        "criteria": {c: {"kind": KIND[c], "definition": DEFINITIONS[c]} for c in CRITERIA},
+        "headline_criterion": HEADLINE,
         "scorer": "The author.",
         "second_scorer": {"who": SECOND_SCORER, "protocol": BLIND_PROTOCOL, **theirs,
                           "scores_file": str(REVIEW_SCORES_MODEL.relative_to(ROOT)),

@@ -215,7 +215,7 @@ For each transaction Arm B queues, the graph store builds a structural reason an
 
 **Arm D cannot produce a chain.** Across the 1,530 transactions Arm D queued in both periods, its score depends on a median of 5 transactions within two hops, through learned weights. The traversal can list them but not say which mattered, and a post-hoc explainer would add an approximation, not a fact about the graph.
 
-Whether a chain is true, sufficient and actionable needs a human. A seeded sample of 30 chains from the pre-shift queue is scored by the author in `data/store/runs/evidence-chain-review.csv`, outside git because the chains name transactions; the scores are saved without them in [`05-evals-and-guardrails/evidence-chain-scores.csv`](05-evals-and-guardrails/evidence-chain-scores.csv). Not yet scored. Source: `results/evidence-chain-review.json`.
+Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an investigator needs a human. A seeded sample of 30 chains from the pre-shift queue is scored by the author in `data/store/runs/evidence-chain-review.csv`, outside git because the chains name transactions; the scores are saved without them in [`05-evals-and-guardrails/evidence-chain-scores.csv`](05-evals-and-guardrails/evidence-chain-scores.csv). Not yet scored. Source: `results/evidence-chain-review.json`.
 <!-- end generated:evidence-chains -->
 
 ---
@@ -276,7 +276,7 @@ Separated deliberately into three categories.
 - **Generalisation from one dataset.** One graph, one regime shift, one label distribution.
 - **Whether a different GNN would close the gap.** Arm D is one architecture with one search space, fixed before any result and given the same trial count as the tree models. A deeper model, other aggregators or the <!-- value:aggregate-features -->72<!-- end value --> aggregate features as input are not tested.
 - **What a longer project would test.** This was a two-day discovery sprint. A second dataset, other model families, adversarial behaviour and the unsupervised arm are untested, and the [Phase 5 plan](#planned-extension-phase-5) names what would come next.
-- **Whether the evidence chains help an investigator.** They are checked as true by code. Whether they are sufficient and actionable needs a person, and the review sample has not yet been scored.
+- **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator needs a person, and the review sample has not yet been scored.
 
 **Prior work.** The headline comparison on this dataset has been published: Weber, M. et al. (2019), *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*, KDD Workshop on Anomaly Detection in Finance. A random forest on the full feature set outperformed a two-layer graph convolutional network, and performance collapsed after the regime shift. This lab adds a cleanly separated baseline, a fixed alert budget, cost per true positive, a label-budget curve, and an equal documented tuning protocol.
 

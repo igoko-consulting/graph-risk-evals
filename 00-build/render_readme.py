@@ -33,6 +33,8 @@ VALUE_NAMES = (
     "runtime-target-minutes", "k-first-step", "k-last-step", "shift-step", "k", "engine-ratio-min", "engine-ratio-max",
 )
 PRIOR_WORK = "Weber et al., 2019"
+RULE_OR_HUMAN = ("Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an "
+                 "investigator needs a human.")
 
 
 @functools.cache
@@ -511,9 +513,9 @@ def evidence_block(e: dict, review: dict | None) -> str:
 
 def review_note(e: dict, r: dict | None) -> str:
     if r is None:
-        return (f"Whether a chain is sufficient and actionable needs a human. A seeded sample of {e['review']['sample']} "
+        return (f"{RULE_OR_HUMAN} A seeded sample of {e['review']['sample']} "
                 "is drawn for the author to score. Source: `results/evidence-chains.json`.")
-    where = (f"Whether a chain is true, sufficient and actionable needs a human. A seeded sample of {r['sample']} chains "
+    where = (f"{RULE_OR_HUMAN} A seeded sample of {r['sample']} chains "
              f"from the pre-shift queue is scored by the author in `{r['sheet']}`, outside git because the chains name "
              f"transactions; the scores are saved without them in [`{r['scores_file']}`]({r['scores_file']}). ")
     source = "Source: `results/evidence-chain-review.json`."
@@ -521,14 +523,15 @@ def review_note(e: dict, r: dict | None) -> str:
         return where + "Not yet scored. " + source
     yes = r["answered_yes"]
     so_far = f"{r['scored']} of {r['sample']} scored so far" if r["scored"] < r["sample"] else f"All {r['sample']} scored"
-    text = where + (f"{so_far}: {yes['true']} true, {yes['sufficient']} sufficient, {yes['actionable']} actionable, "
-                    f"{r['yes_to_all_three']} all three. ")
+    text = where + (f"{so_far}: {yes['actionable']} actionable, the one judgement; on the two checks, {yes['true']} true "
+                    f"and {yes['sufficient']} sufficient; {r['yes_to_all_three']} all three. ")
     second, agree = r.get("second_scorer"), r.get("agreement")
     if second and agree and agree["chains_scored_by_both"]:
         same = agree["same_answer"]
         text += (f"A second scorer, {second['who'][0].lower()}{second['who'][1:]}, scored the same chains without seeing "
                  f"the author's answers. On the {agree['chains_scored_by_both']} both scored, it gave the same answer on "
-                 f"{same['true']} for true, {same['sufficient']} for sufficient and {same['actionable']} for actionable. ")
+                 f"{same['actionable']} for actionable, the one criterion that measures judgement, and on {same['true']} "
+                 f"for true and {same['sufficient']} for sufficient, which the chain template decides. ")
         caveat = "Two scorers, one of them a model, and a small sample"
     else:
         caveat = "One scorer and a small sample"
