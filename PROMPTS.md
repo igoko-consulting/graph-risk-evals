@@ -1347,10 +1347,37 @@ where row is 1 to 30 in the order the chains appear in the file. Do not reproduc
 
 ## Evidence-chain review, peer scorer
 
-Instructions for a peer, a person who has seen no scorer's answers, to be sent with a copy of `evidence-chain-review-blind.csv`. The background paragraph, the three criteria and the note codes are word for word the models' prompt above; only the opening's last sentence and the output instructions are written for a person. Why a peer was added is in the correction of 2026-12-08 in [`change_log.md`](change_log.md).
+The message to the peer, a person who has seen no scorer's answers, to be sent with a copy of `evidence-chain-review-blind.csv`. The background paragraph, the three criteria and the note codes are word for word the models' prompt above. The rest is written for a person: ground rules, including no AI tools; what the terms in a chain mean; and how to fill in and return the file. The name and the deadline are filled in when it is sent. Why a peer was added is in the correction of 2026-12-08 in [`change_log.md`](change_log.md).
 
 ```text
-You are scoring 30 evidence chains from a fraud-detection evaluation. Each chain explains why a model queued a transaction for an investigator. Score each chain on three criteria, answering y or n. Use only the attached file and these instructions. Please do not look at anyone else's scores, or discuss the chains with anyone, until you have sent the file back.
+Subject: Could you score 30 short fraud-model explanations by Friday? About 40 minutes
+
+Hi [name],
+
+I'm finishing a public evaluation project on fraud detection with graph data, and I need one person to score a small sample independently. Two AI models have already scored it. What I need is a person who hasn't seen their answers or mine, so the comparison means something. It should take 30 to 45 minutes. Could you send it back by Friday 11 December, 12:00?
+
+Attached is evidence-chain-review-blind.csv: 30 rows, each with a short explanation (a "chain") of why a model put a transaction in an investigator's queue, and four empty columns for your answers.
+
+BEFORE YOU START
+
+- Score on your own, from the attached file and this message only. Please don't use ChatGPT, Claude or any other AI tool, don't look the project up, and don't discuss the chains with anyone until you've sent the file back.
+- Please don't share the file, and delete it once you've sent it back. The chains name transactions from a public dataset whose licence does not allow publishing them.
+
+READING A CHAIN
+
+These describe what a chain contains. They are not hints on how to score.
+
+- Transaction and step: each row is a transaction from a public Bitcoin transaction dataset. Transactions are grouped into time steps, and every rank compares a transaction only with others in the same step.
+- "ranked 42 of 102 by Arm B": Arm B, a model that uses the transaction graph, put this transaction 42nd in that step's queue of 102.
+- Links: payments between transactions in the same step. "pays" means money flows from the first transaction to the second; "receives from" means the reverse. "Within two hops" counts the transactions reachable through at most one other.
+- Arm A's model: a second model that looks only at each transaction's own features, not at the graph. "score" is its score from 0 to 1, and its rank places a transaction among all transactions in that step.
+- "Strongest link": the linked transaction that Arm A's model scores highest. "Next": that transaction's own highest-scored link, other than the flagged transaction. These are the first-hop and second-hop neighbours in the criteria below.
+
+SCORING INSTRUCTIONS
+
+The background, criteria and notes below are word for word what the two models were given.
+
+Each chain explains why a model queued a transaction for an investigator. Score each chain on three criteria, answering y or n.
 
 Background: Arm A and Arm B are two models. The queue size k is 102 per time step, so "in the top 102 of its step by Arm A's model" means queue-grade. A rank above 102 is outside the queue. The top k is queue capacity, not a risk threshold.
 
@@ -1364,7 +1391,19 @@ Actionable: y if an investigator would pull the named counterparty as their next
 
 Notes: only on an n, using short codes: "T: contradiction", "S: no hop in top k", "A: one of many links", "A: no reason to look further". Never include transaction IDs or any number of five digits or more in a note.
 
-What to send back: the attached file, with the true, sufficient, actionable and note columns filled in for every row. Leave the chain column exactly as it is and keep the rows in their order, and save it as CSV. Please do not share the file: the chains name transactions from a dataset whose licence does not allow publishing them.
+FILLING IN AND SENDING BACK
+
+- Open the file in Excel, Google Sheets or Numbers.
+- On every row, put y or n in each of the true, sufficient and actionable columns.
+- Use the note column only for an n, with the codes above. If a row has more than one n, separate the codes with a semicolon.
+- Leave the chain column exactly as it is, and don't sort, add or delete rows.
+- Save it as CSV. Excel: File > Save As, then "CSV UTF-8 (Comma delimited)". Google Sheets: File > Download > Comma-separated values. Numbers: File > Export To > CSV.
+- Email the file back to me by Friday 11 December, 12:00.
+
+If anything is unclear, score as best you can and tell me when you send the file back, rather than asking me first: any answer I gave could steer your scores.
+
+Thank you.
+[your name]
 ```
 
 ---
