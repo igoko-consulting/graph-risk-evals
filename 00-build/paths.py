@@ -23,4 +23,6 @@ REVIEW_SCORES = ROOT / "05-evals-and-guardrails" / "evidence-chain-scores.csv"
 SECOND_SCORER_SLUGS = ("gpt-6", "claude-sonnet-5-5")
 REVIEW_SCORES_MODELS = {s: ROOT / "05-evals-and-guardrails" / f"evidence-chain-scores-{s}.csv" for s in SECOND_SCORER_SLUGS}
 REVIEW_REPLIES = {s: RUNS / f"evidence-chain-review-{s}.csv" for s in SECOND_SCORER_SLUGS}
+REVIEW_SCORES_PEER = ROOT / "05-evals-and-guardrails" / "evidence-chain-scores-peer.csv"
+REVIEW_REPLY_PEER = RUNS / "evidence-chain-review-peer.csv"
 BUILD_DAYS = ROOT / "03-the-margin" / "build-days.csv"

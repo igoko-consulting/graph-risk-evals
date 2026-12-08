@@ -33,8 +33,8 @@ VALUE_NAMES = (
     "runtime-target-minutes", "k-first-step", "k-last-step", "shift-step", "k", "engine-ratio-min", "engine-ratio-max",
 )
 PRIOR_WORK = "Weber et al., 2019"
-RULE_OR_HUMAN = ("Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an "
-                 "investigator needs a human.")
+RULE_OR_JUDGEMENT = ("Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by "
+                     "an investigator is a judgement.")
 
 
 @functools.cache
@@ -513,9 +513,9 @@ def evidence_block(e: dict, review: dict | None) -> str:
 
 def review_note(e: dict, r: dict | None) -> str:
     if r is None:
-        return (f"{RULE_OR_HUMAN} A seeded sample of {e['review']['sample']} "
+        return (f"{RULE_OR_JUDGEMENT} A seeded sample of {e['review']['sample']} "
                 "is drawn for the author to score. Source: `results/evidence-chains.json`.")
-    where = (f"{RULE_OR_HUMAN} A seeded sample of {r['sample']} chains "
+    where = (f"{RULE_OR_JUDGEMENT} A seeded sample of {r['sample']} chains "
              f"from the pre-shift queue is scored by the author in `{r['sheet']}`, outside git because the chains name "
              f"transactions; the scores are saved without them in [`{r['scores_file']}`]({r['scores_file']}). ")
     source = "Source: `results/evidence-chain-review.json`."
@@ -534,11 +534,16 @@ def review_note(e: dict, r: dict | None) -> str:
         text += "The author's answers are not yet in. "
     if not pairs:
         return text + f"One scorer and a small sample, {limit}" + source
-    names = {"author": "the author", **{s: m["who"] for s, m in second["by_model"].items()}}
-    text += (f"{second['who']}, scored the same chains blind: {second['protocol']} On actionable, the one judgement, "
-             "the same answer came from " + joined([f"{names[a]} and {names[b]} on {p['same_answer']['actionable']} of "
-                                                     f"{p['chains_scored_by_both']}" for p in pairs
-                                                     for a, b in [p["between"]]]) + ". ")
+    names = {"author": "the author", "peer": "the peer", **{s: m["who"] for s, m in second["by_model"].items()}}
+    text += f"{second['who']}, scored the same chains blind: {second['protocol']} "
+    peer = r.get("peer")
+    if peer and peer["scored"]:
+        text += f"{peer['who']}, {peer['protocol']} "
+    text += ("On actionable, the one judgement, the same answer came from " + joined(
+        [f"{names[a]} and {names[b]} on {p['same_answer']['actionable']} of {p['chains_scored_by_both']}"
+         for p in pairs for a, b in [p["between"]]]) + ". ")
+    if any(p.get("independent") is False for p in pairs):
+        text += f"{r['independence']} "
     checks = [p for p in pairs if p["between"][0] == "author"]
     if checks:
         text += ("On true and sufficient, which the chain template decides, " + joined(

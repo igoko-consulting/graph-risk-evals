@@ -2,19 +2,19 @@
 
 [in review]
 
-Before a model's judgement counts for anything, compare it with a person's on the same items. The structure follows judge calibration in the AI Evals course (`igoko-consulting/ai-evals`, 03-eval-suites). Written on 2026-11-22. **Status: scored; agreement in `results/evidence-chain-review.json`.**
+Before a model's judgement counts for anything, compare it with a person's on the same items. The structure follows judge calibration in the AI Evals course (`igoko-consulting/ai-evals`, 03-eval-suites). Written on 2026-11-22. **Status: scored by the author and two models, with a peer's blind scores to come; agreement in `results/evidence-chain-review.json`.**
 
 ## Where a model judges in this repository
 
-- **The evidence-chain review.** The author scores a seeded sample of Arm B's evidence chains on three questions, from the PRD's rubric: is the reason true, sufficient, and actionable by an investigator. Two language models, GPT-6 and Claude Sonnet 5.5, score the same chains blind, as second scorers (`00-build/evidence_review.py`).
+- **The evidence-chain review.** The author scores a seeded sample of Arm B's evidence chains on three questions, from the PRD's rubric: is the reason true, sufficient, and actionable by an investigator. Two language models, GPT-6 and Claude Sonnet 5.5, score the same chains blind, as second scorers, and a peer, a person, fills in the same blind sheet by hand (`00-build/evidence_review.py`).
 - **The PRD review.** Two models reviewed PRD v1 independently ([`docs/prd-review.md`](../docs/prd-review.md), [`PROMPTS.md`](../PROMPTS.md)). Their findings were checked against the dataset documentation and the originating paper before any action, so they acted as reviewers whose points were verified, not as judges whose scores counted. Nothing to calibrate there.
 
 ## Protocol for the evidence-chain review
 
-1. **The author's answers are fixed first.** True and sufficient are filled by rule. The author's actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same definitions, reviewed by the author, and fixed before the author saw either model's reply, so neither reply could anchor them. They are entered in `data/store/runs/evidence-chain-review.csv`.
-2. **`make review` writes a blind sheet** holding only the chain text. GPT-6 and Claude Sonnet 5.5 each scored it with the same rubric and definitions, plus a background paragraph on k, in a fresh chat with memory off, and saw neither the author's answers nor each other's.
-3. **`make review` saves each reply** against each chain's fingerprint, in `evidence-chain-scores-gpt-6.csv` and `evidence-chain-scores-claude-sonnet-5-5.csv`, and records agreement per question for the author against each model and for the two models against each other, in `results/evidence-chain-review.json`.
-4. **The author's scores are the result.** The models' are reported beside them and decide nothing. Agreement on actionable, the headline, shows how far a model could stand in for the author on this task, on this sample.
+1. **The author's answers.** True and sufficient are filled by rule. The author's actionable answers were drafted by Claude Opus 5.5 from the same prompt and blind sheet as the models, then finalised by the author after both models' replies had been seen; the author changed some drafted answers, and how many was not recorded. They were planned to be fixed first, so no reply could anchor them; they were not (`change_log.md`, correction of 2026-12-08). They are entered in `data/store/runs/evidence-chain-review.csv`.
+2. **`make review` writes a blind sheet** holding only the chain text. GPT-6 and Claude Sonnet 5.5 each scored it with the same rubric and definitions, plus a background paragraph on k, in a fresh chat with memory off, and saw neither the author's answers nor each other's. A peer who has seen no scorer's answers fills in the same sheet by hand, from the same definitions and background paragraph, with instructions written for a person (`PROMPTS.md`).
+3. **`make review` saves each reply** against each chain's fingerprint, in `evidence-chain-scores-gpt-6.csv`, `evidence-chain-scores-claude-sonnet-5-5.csv` and `evidence-chain-scores-peer.csv`, and records agreement per question for every pair of scorers, and whether the pair is independent, meaning neither saw the other's answers before fixing their own, in `results/evidence-chain-review.json`.
+4. **The author's scores are the result.** The models' are reported beside them and decide nothing. Agreement on actionable, the headline, shows how far a model could stand in for the author on this task, on this sample. Because the author's answers came after the models' replies, the author's agreement with either model may overstate that; the peer's agreement with each model is the independent reading.
 
 ## Definitions, fixed before scoring
 
@@ -22,7 +22,7 @@ The author fixed one definition per criterion on 2026-12-08, before either score
 
 - **True and sufficient are rule-based checks.** The chain template decides them: it never mentions labels, every fact is generated by code and checked against SQL, and whether a neighbour is in Arm A's top k is stated in the text. Agreement on them shows only that both scorers read the template the same way.
 - **The author's two checks were filled by rule.** `00-build/prefill_checks.py` filled True and Sufficient in the author's sheet from the chain text, before the author scored Actionable (`change_log.md`, 2026-12-08).
-- **Actionable is the one human judgement.** It asks whether an investigator would pull the named counterparty first, with doubtful cases scored n. Its agreement is the headline figure, and it is expected to be lower than on the two checks.
+- **Actionable is the one judgement.** It asks whether an investigator would pull the named counterparty first, with doubtful cases scored n. Its agreement is the headline figure, and it is expected to be lower than on the two checks.
 
 ## What will be measured, and what it will not show
 
@@ -33,4 +33,4 @@ The author fixed one definition per criterion on 2026-12-08, before either score
 
 ## Status
 
-**Scored.** The author and both models have scored the sample, and `results/evidence-chain-review.json` holds the agreement for each pair, which the README's evidence-chain paragraph reports. Claude Opus 5.5 drafted the author's actionable answers and did not act as a second scorer. No figure is stated on this page.
+**Scored.** The author and both models have scored the sample, and `results/evidence-chain-review.json` holds the agreement for each pair, which the README's evidence-chain paragraph reports. Claude Opus 5.5 drafted the author's actionable answers and did not act as a second scorer. The author finalised them after both models' replies had been seen, so the author's pairs with the models are not independent. The peer's scores are to come. No figure is stated on this page.

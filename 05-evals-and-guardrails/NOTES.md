@@ -10,6 +10,7 @@ The rubric, from the PRD: is the reason true, sufficient, and actionable by an i
 - **Notes are published.** A note holding what looks like a transaction ID is refused.
 - **A blank sheet row keeps a saved score.** To withdraw one, edit the saved file.
 - **Two blind second scorers.** `make review` also writes `data/store/runs/evidence-chain-review-blind.csv`, which holds only the chain text. GPT-6 and Claude Sonnet 5.5 each score that sheet with the same rubric and definitions, plus a background paragraph on k (the prompt is in [`PROMPTS.md`](../PROMPTS.md)), in a fresh chat, without seeing the author's answers, and reply with columns `row,true,sufficient,actionable,note`. Save each reply as `data/store/runs/evidence-chain-review-gpt-6.csv` or `evidence-chain-review-claude-sonnet-5-5.csv`; the next `make review` checks it, saves it to [`evidence-chain-scores-gpt-6.csv`](evidence-chain-scores-gpt-6.csv) or [`evidence-chain-scores-claude-sonnet-5-5.csv`](evidence-chain-scores-claude-sonnet-5-5.csv), and counts how often each pair of scorers agrees.
+- **A blind peer.** A person who has seen no scorer's answers fills in a copy of `data/store/runs/evidence-chain-review-blind.csv`, from the instructions in [`PROMPTS.md`](../PROMPTS.md), and returns it. Save it unchanged as `data/store/runs/evidence-chain-review-peer.csv` and run `make review`; the run refuses the file if any chain text differs from the blind sheet's.
 
 ## Gates and failures
 
