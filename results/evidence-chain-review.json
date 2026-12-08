@@ -2,9 +2,9 @@
   "result": "evidence-chain-review",
   "provenance": {
     "generated_by": "evidence_review.py",
-    "generated_at": "2026-11-21T23:49:39+00:00",
+    "generated_at": "2026-12-08T15:27:08+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "432f13eac92c32c437e177404708837fd70ec8a7",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -32,8 +32,44 @@
       "actionable": 0
     },
     "yes_to_all_three": 0,
-    "rubric": "Is the reason true, sufficient, and actionable by an investigator. Each answered y or n by the author.",
-    "scorer": "The author alone; there is no second scorer.",
+    "rubric": "Is the reason true, sufficient, and actionable by an investigator. Each criterion answered y or n.",
+    "criteria": {
+      "true": {
+        "kind": "rule-based check",
+        "definition": "y if every fact in the chain is consistent with the rest of it and no claim goes beyond what the graph shows; n if any fact contradicts another or the chain implies a counterparty is known bad."
+      },
+      "sufficient": {
+        "kind": "rule-based check",
+        "definition": "y if the first-hop neighbour is in the top k of its step by Arm A's model, or, if it is not, the second-hop neighbour is; one hop is enough when the first is; n if no cited neighbour is queue-grade by Arm A, which means the chain does not reach the queue line, not that the neighbour is low risk."
+      },
+      "actionable": {
+        "kind": "human judgement",
+        "definition": "y if an investigator would pull the named counterparty as their next step, because it stands out among the transaction's links and so saves them time; n if the named counterparty is one of so many links that pulling it first is no better than pulling any other, or the chain gives no reason to look beyond the flagged transaction itself. If unsure, score n."
+      }
+    },
+    "headline_criterion": "actionable",
+    "scorer": "The author.",
+    "second_scorer": {
+      "who": "A language model, Claude Opus 5.5, given the same rubric",
+      "protocol": "Scored after the author, from a sheet holding only the chain text, so it never saw the author's answers.",
+      "scored": 0,
+      "answered_yes": {
+        "true": 0,
+        "sufficient": 0,
+        "actionable": 0
+      },
+      "yes_to_all_three": 0,
+      "scores_file": "05-evals-and-guardrails/evidence-chain-scores-model.csv",
+      "sheet": "data/store/runs/evidence-chain-review-blind.csv"
+    },
+    "agreement": {
+      "chains_scored_by_both": 0,
+      "same_answer": {
+        "true": 0,
+        "sufficient": 0,
+        "actionable": 0
+      }
+    },
     "drawn_from": "A seeded sample of Arm B's pre-shift queue, as recorded in results/evidence-chains.json.",
     "scores_file": "05-evals-and-guardrails/evidence-chain-scores.csv",
     "sheet": "data/store/runs/evidence-chain-review.csv"
