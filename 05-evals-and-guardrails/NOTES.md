@@ -10,3 +10,13 @@ The rubric, from the PRD: is the reason true, sufficient, and actionable by an i
 - **Notes are published.** A note holding what looks like a transaction ID is refused.
 - **A blank sheet row keeps a saved score.** To withdraw one, edit the saved file.
 - **Two blind second scorers.** `make review` also writes `data/store/runs/evidence-chain-review-blind.csv`, which holds only the chain text. GPT-6 and Claude Sonnet 5.5 each score that sheet with the same rubric and definitions, plus a background paragraph on k (the prompt is in [`PROMPTS.md`](../PROMPTS.md)), in a fresh chat, without seeing the author's answers, and reply with columns `row,true,sufficient,actionable,note`. Save each reply as `data/store/runs/evidence-chain-review-gpt-6.csv` or `evidence-chain-review-claude-sonnet-5-5.csv`; the next `make review` checks it, saves it to [`evidence-chain-scores-gpt-6.csv`](evidence-chain-scores-gpt-6.csv) or [`evidence-chain-scores-claude-sonnet-5-5.csv`](evidence-chain-scores-claude-sonnet-5-5.csv), and counts how often each pair of scorers agrees.
+
+## Gates and failures
+
+Added on 2026-11-22 from the AI Evals course structure (see `change_log.md`), all `[in review]`:
+
+- [failure-taxonomy.md](failure-taxonomy.md): every failure found so far, ranked, and what now catches it.
+- [gate-policy.md](gate-policy.md): Gate 1, Gate 2 and the other checks, which are hard and which advisory.
+- [coverage-matrix.md](coverage-matrix.md): what each check catches, what nothing catches, and the critical gap.
+- [judge-calibration.md](judge-calibration.md): the protocol for the two blind second scorers and how the author's answers were made.
+- [ship-hold-memo.md](ship-hold-memo.md): the Phase 4 gate decision, recommended as a hold.
