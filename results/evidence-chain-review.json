@@ -2,9 +2,9 @@
   "result": "evidence-chain-review",
   "provenance": {
     "generated_by": "evidence_review.py",
-    "generated_at": "2026-12-08T16:40:50+00:00",
+    "generated_at": "2026-12-08T17:21:58+00:00",
     "git": {
-      "commit": "34a6a36be6183ce085051d274a5b393540e46d54",
+      "commit": "028cdfd5414bd9cf1dbd9af4e264fdadd3d52b5e",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -43,13 +43,13 @@
         "definition": "y if the first-hop neighbour is in the top k of its step by Arm A's model, or, if it is not, the second-hop neighbour is; one hop is enough when the first is; n if no cited neighbour is queue-grade by Arm A, which means the chain does not reach the queue line, not that the neighbour is low risk."
       },
       "actionable": {
-        "kind": "human judgement",
+        "kind": "judgement",
         "definition": "y if an investigator would pull the named counterparty as their next step, because it stands out among the transaction's links and so saves them time; n if the named counterparty is one of so many links that pulling it first is no better than pulling any other, or the chain gives no reason to look beyond the flagged transaction itself. If unsure, score n."
       }
     },
     "headline_criterion": "actionable",
     "scorer": "The author.",
-    "author_protocol": "True and sufficient were filled by rule from the chain text; actionable was drafted by Claude Opus 5.5 in a separate chat, using the same definitions, and reviewed by the author.",
+    "author_protocol": "True and sufficient were filled by rule from the chain text. Actionable was drafted by Claude Opus 5.5 from the same prompt and blind sheet as the two models, then finalised by the author after both models' replies had been seen; the author changed some drafted answers, and how many was not recorded.",
     "second_scorers": {
       "who": "Two language models, GPT-6 and Claude Sonnet 5.5, given the same rubric and definitions, plus a background paragraph on k",
       "protocol": "each scored a sheet holding only the chain text, in a fresh chat with memory off, so neither saw the author's answers or the other model's.",
@@ -79,12 +79,27 @@
         }
       }
     },
+    "peer": {
+      "who": "A peer, a person who had seen no scorer's answers",
+      "protocol": "filled in the same blind sheet by hand, from the same definitions and background paragraph, with the output instructions written for a person.",
+      "sheet": "data/store/runs/evidence-chain-review-blind.csv",
+      "scored": 0,
+      "answered_yes": {
+        "true": 0,
+        "sufficient": 0,
+        "actionable": 0
+      },
+      "yes_to_all_three": 0,
+      "scores_file": "05-evals-and-guardrails/evidence-chain-scores-peer.csv"
+    },
+    "independence": "A pair is independent when neither scorer saw the other's answers before fixing their own. The author's actionable answers were finalised after both models' replies had been seen, so the author's agreement with either model is not independent.",
     "agreement": [
       {
         "between": [
           "author",
           "gpt-6"
         ],
+        "independent": false,
         "chains_scored_by_both": 30,
         "same_answer": {
           "true": 30,
@@ -97,6 +112,7 @@
           "author",
           "claude-sonnet-5-5"
         ],
+        "independent": false,
         "chains_scored_by_both": 30,
         "same_answer": {
           "true": 30,
@@ -106,14 +122,54 @@
       },
       {
         "between": [
+          "author",
+          "peer"
+        ],
+        "independent": true,
+        "chains_scored_by_both": 0,
+        "same_answer": {
+          "true": 0,
+          "sufficient": 0,
+          "actionable": 0
+        }
+      },
+      {
+        "between": [
           "gpt-6",
           "claude-sonnet-5-5"
         ],
+        "independent": true,
         "chains_scored_by_both": 30,
         "same_answer": {
           "true": 30,
           "sufficient": 30,
           "actionable": 14
+        }
+      },
+      {
+        "between": [
+          "gpt-6",
+          "peer"
+        ],
+        "independent": true,
+        "chains_scored_by_both": 0,
+        "same_answer": {
+          "true": 0,
+          "sufficient": 0,
+          "actionable": 0
+        }
+      },
+      {
+        "between": [
+          "claude-sonnet-5-5",
+          "peer"
+        ],
+        "independent": true,
+        "chains_scored_by_both": 0,
+        "same_answer": {
+          "true": 0,
+          "sufficient": 0,
+          "actionable": 0
         }
       }
     ],
