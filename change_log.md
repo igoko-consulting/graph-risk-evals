@@ -316,3 +316,7 @@ True and Sufficient filled by rule from the chain text, before the author scored
 - **True:** y unless one of these fails, else n with the note "T: contradiction": the first link's direction has a matching link count ("pays" needs an outgoing link, "receives from" an incoming one); the two-hop count is at least the larger of the two link counts; a better-ranked neighbour never shows a lower score; and the chain makes no claim that a counterparty is known bad or illicit.
 
 The script fills only empty cells, never changes the chain text, and leaves a chain that does not match the template for the author; all 30 matched. The author's answers on these two columns are therefore the rule's, so agreement on them shows only that the second scorer reads the template the same way. Actionable remains the one judgement.
+
+## 2026-12-08, the Kaggle route confirmed
+
+A fresh clone with no data ran the fetch step of `make data` (`00-build/fetch_data.py`) with `GRE_DATA_SOURCE=kaggle`. All three files matched the SHA-256 checksums pinned from the mirror, and the load contract passed. The mirror therefore serves the same bytes as the publisher's Kaggle copy, which closes the open item in `04-the-data/NOTES.md`. No result changes: every result was computed on these bytes. Where a Kaggle key is present, a fresh `make data` now fetches from Kaggle.

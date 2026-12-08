@@ -11,7 +11,7 @@
 
 `make data` fetches from Kaggle when a token exists (`~/.kaggle/kaggle.json` or `KAGGLE_USERNAME` and `KAGGLE_KEY`), and otherwise from the PyTorch Geometric public mirror (`data.pyg.org/datasets/elliptic`), which needs no login. Either way the three CSV files must match the SHA-256 checksums pinned in `loaders/elliptic.py`, so both routes are held to identical bytes. Force a route with `GRE_DATA_SOURCE=kaggle` or `GRE_DATA_SOURCE=mirror`.
 
-The checksums were pinned from the mirror. The Kaggle route has not yet been run, so the mirror has not yet been verified against the publisher's copy. The first Kaggle fetch either confirms the bytes are identical or fails loudly.
+The checksums were pinned from the mirror. On 2026-12-08 a fresh clone with no data fetched the dataset from Kaggle with `GRE_DATA_SOURCE=kaggle`; all three files matched the pinned checksums and the load contract passed. The mirror therefore serves the same bytes as the publisher's Kaggle copy.
 
 ## Canonical tables
 
