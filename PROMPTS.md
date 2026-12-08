@@ -1321,7 +1321,7 @@ row,true,sufficient,actionable,note
 
 ### How the author's answers were made
 
-True and Sufficient were filled by rule from the chain text, by `00-build/prefill_checks.py`. Actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same three definitions, then reviewed by the author before any model score was seen. Opus 5.5 did not act as a second scorer. That chat was sent the prompt below. It is word for word the same as the second scorers' prompt above.
+True and Sufficient were filled by rule from the chain text, by `00-build/prefill_checks.py`. Actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same three definitions, then reviewed by the author before any model score was seen. Opus 5.5 did not act as a second scorer. That chat was sent the prompt below, with `evidence-chain-review-blind.csv` attached, the same blind sheet the second scorers were given. The prompt is word for word the same as the second scorers' prompt above.
 
 ```text
 You are scoring 30 evidence chains from a fraud-detection evaluation. Each chain explains why a model queued a transaction for an investigator. Score each chain on three criteria, answering y or n. Use only the attached file and these instructions. Do not use any other context or prior conversation.
