@@ -5,14 +5,16 @@ the sheet the author reads and scores stays in data/store/runs/. Each score is s
 05-evals-and-guardrails/evidence-chain-scores.csv against a SHA-256 of the chain it judges, so a later run
 refills the sheet, and a chain that changes cannot inherit a score given to a different one.
 
-A second scorer, a language model, scores the same chains afterwards from a sheet that holds only the chain text, so
-it never sees the author's answers. Its scores are saved the same way, and the result counts how often the two agree.
+Two second scorers, language models, score the same chains from a sheet that holds only the chain text, so neither
+sees the author's answers. Each reply is saved the same way, and the result counts how often each pair of scorers agrees.
 """
 import csv
 import hashlib
 import re
+from itertools import combinations
 
-from paths import REVIEW_SCORES, REVIEW_SCORES_MODEL, REVIEW_SHEET, REVIEW_SHEET_BLIND, ROOT
+from paths import (REVIEW_REPLIES, REVIEW_SCORES, REVIEW_SCORES_MODELS, REVIEW_SHEET, REVIEW_SHEET_BLIND, ROOT,
+                   SECOND_SCORER_SLUGS)
 from protocol import require
 from results_io import write_result
 
@@ -21,6 +23,7 @@ ANSWERS = {"y": "y", "yes": "y", "n": "n", "no": "n", "": ""}
 SHEET_COLUMNS = ("node_id", "chain", *CRITERIA, "note")
 SCORE_COLUMNS = ("chain_sha256", *CRITERIA, "note")
 BLIND_COLUMNS = ("chain", *CRITERIA, "note")
+REPLY_COLUMNS = ("row", *CRITERIA, "note")
 RUBRIC = "Is the reason true, sufficient, and actionable by an investigator. Each criterion answered y or n."
 # Fixed by the author on 2026-12-08, before either scorer scored a chain. Changing them would change what a saved
 # score means, so a change needs a dated change_log entry and every chain rescored.
@@ -39,8 +42,14 @@ DEFINITIONS = {
 # scorers read the template alike; actionable is the one criterion that measures judgement.
 KIND = {"true": "rule-based check", "sufficient": "rule-based check", "actionable": "human judgement"}
 HEADLINE = "actionable"
-SECOND_SCORER = "A language model, Claude Opus 5.5, given the same rubric"
-BLIND_PROTOCOL = "Scored after the author, from a sheet holding only the chain text, so it never saw the author's answers."
+SECOND_SCORERS = {"gpt-6": "GPT-6", "claude-sonnet-5-5": "Claude Sonnet 5.5"}
+SECOND_SCORER = ("Two language models, GPT-6 and Claude Sonnet 5.5, given the same rubric and definitions, plus a "
+                 "background paragraph on k")
+BLIND_PROTOCOL = ("each scored a sheet holding only the chain text, in a fresh chat with memory off, so neither saw the "
+                  "author's answers or the other model's.")
+AUTHOR_PROTOCOL = ("True and sufficient were filled by rule from the chain text; actionable was drafted by Claude Opus 5.5 "
+                   "in a separate chat, using the same definitions, and reviewed by the author.")
+require(tuple(SECOND_SCORERS) == SECOND_SCORER_SLUGS, "second scorers in evidence_review.py and paths.py differ")
 
 
 def fingerprint(chain: str) -> str:
@@ -56,21 +65,31 @@ def read_saved(scores=REVIEW_SCORES) -> dict[str, dict]:
     return {r["chain_sha256"]: r for r in read_csv(scores)} if scores.is_file() else {}
 
 
+def parse_row(r: dict, chain: str, where: str) -> dict:
+    answers = {}
+    for c in CRITERIA:
+        raw = r.get(c) or ""
+        require(raw.strip().lower() in ANSWERS, f"{where}: {c} is {raw!r}; use y, n or leave it blank")
+        answers[c] = ANSWERS[raw.strip().lower()]
+    require(sum(map(bool, answers.values())) in (0, len(CRITERIA)), f"{where}: answer all three criteria or none")
+    note = (r.get("note") or "").strip()
+    require(not re.search(r"\d{5,}", note), f"{where}: the note holds what looks like a transaction ID, and notes are published")
+    return {"chain_sha256": fingerprint(chain), **answers, "note": note}
+
+
 def scores_from_sheet(sheet=REVIEW_SHEET) -> list[dict]:
-    rows = []
-    for line, r in enumerate(read_csv(sheet), start=2):
-        answers = {}
-        for c in CRITERIA:
-            raw = r.get(c) or ""
-            require(raw.strip().lower() in ANSWERS, f"{sheet.name} line {line}: {c} is {raw!r}; use y, n or leave it blank")
-            answers[c] = ANSWERS[raw.strip().lower()]
-        require(sum(map(bool, answers.values())) in (0, len(CRITERIA)),
-                f"{sheet.name} line {line}: answer all three criteria or none")
-        note = (r.get("note") or "").strip()
-        require(not re.search(r"\d{5,}", note),
-                f"{sheet.name} line {line}: the note holds what looks like a transaction ID, and notes are published")
-        rows.append({"chain_sha256": fingerprint(r["chain"]), **answers, "note": note})
-    return rows
+    return [parse_row(r, r["chain"], f"{sheet.name} line {line}") for line, r in enumerate(read_csv(sheet), start=2)]
+
+
+def scores_from_reply(reply, chains: list[str]) -> list[dict]:
+    """A second scorer's reply holds row numbers, not chains: row n judges the blind sheet's nth chain."""
+    with open(reply, newline="") as f:
+        reader = csv.DictReader(f)
+        require(tuple(reader.fieldnames or ()) == REPLY_COLUMNS, f"{reply.name} must have the columns {', '.join(REPLY_COLUMNS)}")
+        rows = list(reader)
+    require([r["row"].strip() for r in rows] == [str(n) for n in range(1, len(chains) + 1)],
+            f"{reply.name} must number its rows 1 to {len(chains)}, in the blind sheet's order")
+    return [parse_row(r, chain, f"{reply.name} row {r['row']}") for r, chain in zip(rows, chains)]
 
 
 def scored(row: dict) -> bool:
@@ -87,8 +106,12 @@ def refuse_stale(saved: dict, current: set, scores=REVIEW_SCORES) -> None:
 
 def sync(sheet=REVIEW_SHEET, scores=REVIEW_SCORES) -> list[dict]:
     """Save the sheet's scores in sheet order. A blank sheet row keeps a score already saved for that chain."""
+    return save(scores_from_sheet(sheet), scores)
+
+
+def save(rows: list[dict], scores) -> list[dict]:
     saved = read_saved(scores)
-    rows = [r if scored(r) else saved.get(r["chain_sha256"], r) for r in scores_from_sheet(sheet)]
+    rows = [r if scored(r) else saved.get(r["chain_sha256"], r) for r in rows]
     refuse_stale(saved, {r["chain_sha256"] for r in rows}, scores)
     with open(scores, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SCORE_COLUMNS, lineterminator="\n")
@@ -114,19 +137,27 @@ def write_sheet(sample: list[tuple[int, str]], sheet=REVIEW_SHEET, scores=REVIEW
         write_blind_sheet([chain for _, chain in sample])
 
 
-def write_blind_sheet(chains: list[str], sheet=REVIEW_SHEET_BLIND, scores=REVIEW_SCORES_MODEL) -> None:
-    """The second scorer's sheet: the chain text and its own saved answers, never the author's."""
-    if sheet.is_file():
-        sync(sheet, scores)
-    saved = read_saved(scores)
-    refuse_stale(saved, {fingerprint(chain) for chain in chains}, scores)
+def write_blind_sheet(chains: list[str], sheet=REVIEW_SHEET_BLIND) -> None:
+    """The second scorers' sheet: the chain text only, never any scorer's answers. Each replies by row number."""
+    current = {fingerprint(chain) for chain in chains}
+    for scores in REVIEW_SCORES_MODELS.values():
+        refuse_stale(read_saved(scores), current, scores)
     sheet.parent.mkdir(parents=True, exist_ok=True)
     with open(sheet, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(BLIND_COLUMNS)
         for chain in chains:
-            s = saved.get(fingerprint(chain), {})
-            w.writerow([chain, *(s.get(c, "") for c in CRITERIA), s.get("note", "")])
+            w.writerow([chain, *("" for _ in CRITERIA), ""])
+
+
+def second_scores(slug: str, chains: list[str]) -> list[dict]:
+    """Imports the scorer's reply if one is in data/store/runs/; otherwise keeps its saved scores."""
+    reply = REVIEW_REPLIES[slug]
+    if reply.is_file():
+        rows = scores_from_reply(reply, chains)
+    else:
+        rows = [{"chain_sha256": fingerprint(chain), **{c: "" for c in CRITERIA}, "note": ""} for chain in chains]
+    return save(rows, REVIEW_SCORES_MODELS[slug])
 
 
 def counts(rows: list[dict]) -> dict:
@@ -146,8 +177,12 @@ def main() -> None:
     rows = sync()
     if not REVIEW_SHEET_BLIND.is_file():
         write_blind_sheet([r["chain"] for r in read_csv(REVIEW_SHEET)])
-    second = sync(REVIEW_SHEET_BLIND, REVIEW_SCORES_MODEL)
-    mine, theirs = counts(rows), counts(second)
+    chains = [r["chain"] for r in read_csv(REVIEW_SHEET_BLIND)]
+    require(sorted(map(fingerprint, chains)) == sorted(r["chain_sha256"] for r in rows),
+            "the blind sheet holds different chains from the author's sheet; rerun `make all`")
+    scorers = {"author": rows, **{slug: second_scores(slug, chains) for slug in SECOND_SCORERS}}
+    pairs = [("author", slug) for slug in SECOND_SCORERS] + list(combinations(SECOND_SCORERS, 2))
+    mine = counts(rows)
     write_result("evidence-chain-review", {
         "sample": len(rows),
         **mine,
@@ -155,16 +190,21 @@ def main() -> None:
         "criteria": {c: {"kind": KIND[c], "definition": DEFINITIONS[c]} for c in CRITERIA},
         "headline_criterion": HEADLINE,
         "scorer": "The author.",
-        "second_scorer": {"who": SECOND_SCORER, "protocol": BLIND_PROTOCOL, **theirs,
-                          "scores_file": str(REVIEW_SCORES_MODEL.relative_to(ROOT)),
-                          "sheet": str(REVIEW_SHEET_BLIND.relative_to(ROOT))},
-        "agreement": agreement(rows, second),
+        "author_protocol": AUTHOR_PROTOCOL,
+        "second_scorers": {
+            "who": SECOND_SCORER, "protocol": BLIND_PROTOCOL, "sheet": str(REVIEW_SHEET_BLIND.relative_to(ROOT)),
+            "by_model": {slug: {"who": name, **counts(scorers[slug]),
+                                "scores_file": str(REVIEW_SCORES_MODELS[slug].relative_to(ROOT))}
+                         for slug, name in SECOND_SCORERS.items()},
+        },
+        "agreement": [{"between": [a, b], **agreement(scorers[a], scorers[b])} for a, b in pairs],
         "drawn_from": "A seeded sample of Arm B's pre-shift queue, as recorded in results/evidence-chains.json.",
         "scores_file": str(REVIEW_SCORES.relative_to(ROOT)),
         "sheet": str(REVIEW_SHEET.relative_to(ROOT)),
     })
-    print(f"evidence-chain review: author {mine['scored']} of {len(rows)} scored, second scorer {theirs['scored']}; "
-          f"scores saved to {REVIEW_SCORES.relative_to(ROOT)} and {REVIEW_SCORES_MODEL.relative_to(ROOT)}")
+    print(f"evidence-chain review: author {mine['scored']} of {len(rows)} scored; "
+          + ", ".join(f"{SECOND_SCORERS[s]} {counts(scorers[s])['scored']}" for s in SECOND_SCORERS)
+          + f"; scores saved under {REVIEW_SCORES.parent.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
