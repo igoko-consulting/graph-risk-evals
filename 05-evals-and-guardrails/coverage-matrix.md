@@ -12,7 +12,7 @@ Which failure modes each check catches, which nothing catches yet, and what the 
 | A changed pre-registration | Gate 1; `tests/test_prereg_gate.py` | Covered | None known |
 | Temporal leakage | Gate 2's future-edge test, every build | Partial | The tests run one reference configuration at the full training-label budget (README caveat). Gate 2's decision rule has no unit test of its own; it is exercised only by full runs |
 | Label-derived leakage | Gate 2's label-shuffle and own-label tests | Partial | As above |
-| Selection on test steps | The protocol code; k computed before any test step is read | Gap | No test fails if a later change reads a test step during tuning |
+| Selection on test steps | `selection_masks` and `compute_k.py` halt if a selection reaches a test step; `tests/test_no_selection_on_test_steps.py` | Covered | Tested on synthetic data; a selection written outside the shared search needs a test of its own |
 | Noise read as a win | Bootstrap intervals; generated wording that applies red line 6 | Partial | The intervals leave out seed-to-seed variation and may be too narrow (README caveat); hand-written text relies on review |
 | Results that do not reproduce | Clean-clone reruns; pinned versions; data checked against pinned checksums | Partial | Run on one machine type; the Kaggle route has never run, so the mirror is not yet confirmed against the publisher's copy (`04-the-data/NOTES.md`) |
 | Figures typed by hand | Value spans and generated blocks filled from `results/` | Partial | Hand-written prose outside generated blocks relies on review |
@@ -36,4 +36,5 @@ Which failure modes each check catches, which nothing catches yet, and what the 
 
 ## Critical gap
 
-- **Red line 4 has no failing test.** Red lines 1 to 3, which protect the experiment, are enforced in code, with tests. Red line 4 protects it just as much. "No threshold, hyperparameter or operating point is ever selected on test steps" holds by design, and the audit found no breach, but a later change that read a test step during tuning would pass every check. A test that runs tuning with test-step labels hidden, and fails if they are read, would close it. Proposed, not built: building it is a code change outside this page.
+- **Closed on 2026-12-08: red line 4 now has a failing test.** When this page was written, red line 4 held by design but had no test, so a later change that read a test step during tuning would have passed every check. `tests/test_no_selection_on_test_steps.py` now makes each selection twice, the second time with every test-step label flipped, and fails if anything changes. Five deliberate breaks were each caught (`change_log.md`, 2026-12-08).
+- **The next critical gap** is the author's call from the table above.
