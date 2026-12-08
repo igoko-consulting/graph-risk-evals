@@ -2,7 +2,7 @@
 
 [in review]
 
-Before a model's judgement counts for anything, compare it with a person's on the same items. The structure follows judge calibration in the AI Evals course (`igoko-consulting/ai-evals`, 03-eval-suites). Written on 2026-11-22. **Status: scored by the author and two models, with a peer's blind scores to come; agreement in `results/evidence-chain-review.json`.**
+Before a model's judgement counts for anything, compare it with a person's on the same items. The structure follows judge calibration in the AI Evals course (`igoko-consulting/ai-evals`, 03-eval-suites). Written on 2026-11-22. **Status: scored by the author, two models and a peer; agreement in `results/evidence-chain-review.json`.**
 
 ## Where a model judges in this repository
 
@@ -33,4 +33,4 @@ The author fixed one definition per criterion on 2026-12-08, before either score
 
 ## Status
 
-**Scored.** The author and both models have scored the sample, and `results/evidence-chain-review.json` holds the agreement for each pair, which the README's evidence-chain paragraph reports. Claude Opus 5.5 drafted the author's actionable answers and did not act as a second scorer. The author finalised them after both models' replies had been seen, so the author's pairs with the models are not independent. The peer's scores are to come. No figure is stated on this page.
+**Scored.** The author, both models and the peer have scored the sample, and `results/evidence-chain-review.json` holds the agreement for each pair, which the README's evidence-chain paragraph reports. Claude Opus 5.5 drafted the author's actionable answers and did not act as a second scorer. The author finalised them after both models' replies had been seen, so the author's pairs with the models are not independent. The peer scored all 30 chains blind (`change_log.md`, 2026-12-08). No figure is stated on this page.

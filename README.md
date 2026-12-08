@@ -241,7 +241,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 15 | Engine comparison appendix | 4 | Done | [`docs/engine-comparison.md`](docs/engine-comparison.md) |
 | 16 | Static charts | 4 | Done | [`site/charts/`](site/charts/) |
 | 17 | Failure taxonomy, gate policy and coverage matrix | All | In review | [`05-evals-and-guardrails/`](05-evals-and-guardrails/) |
-| 18 | Judge calibration for the evidence-chain review | 4 | In review; scored, a peer's blind scores to come | [`05-evals-and-guardrails/judge-calibration.md`](05-evals-and-guardrails/judge-calibration.md) |
+| 18 | Judge calibration for the evidence-chain review | 4 | In review; scored by the author, two models and a peer | [`05-evals-and-guardrails/judge-calibration.md`](05-evals-and-guardrails/judge-calibration.md) |
 | 19 | Phase 4 ship-or-hold memo | 4 | In review; recommends a hold | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
 | 20 | Business case, kill criteria and OKRs | All | In review | [`02-the-decision/`](02-the-decision/) |
 | 21 | Team charter | All | In review | [`docs/team-charter.md`](docs/team-charter.md) |
@@ -276,7 +276,7 @@ Separated deliberately into three categories.
 - **Generalisation from one dataset.** One graph, one regime shift, one label distribution.
 - **Whether a different GNN would close the gap.** Arm D is one architecture with one search space, fixed before any result and given the same trial count as the tree models. A deeper model, other aggregators or the <!-- value:aggregate-features -->72<!-- end value --> aggregate features as input are not tested.
 - **What a longer project would test.** This was a two-day discovery sprint. A second dataset, other model families, adversarial behaviour and the unsupervised arm are untested, and the [Phase 5 plan](#planned-extension-phase-5) names what would come next.
-- **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator is a judgement. The review sample is scored by the author and two models; the author's answers were drafted by a model and finalised after both models' replies had been seen, so the author's agreement with the models is not independent. Their agreement on actionable is under Evidence chains, raw and on a small sample, so it suggests at most.
+- **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator is a judgement. The review sample is scored by the author, two models and a peer; the author's answers were drafted by a model and finalised after both models' replies had been seen, so the author's agreement with the models is not independent. Their agreement on actionable is under Evidence chains, raw and on a small sample, so it suggests at most.
 
 **Prior work.** The headline comparison on this dataset has been published: Weber, M. et al. (2019), *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*, KDD Workshop on Anomaly Detection in Finance. A random forest on the full feature set outperformed a two-layer graph convolutional network, and performance collapsed after the regime shift. This lab adds a cleanly separated baseline, a fixed alert budget, cost per true positive, a label-budget curve, and an equal documented tuning protocol.
 

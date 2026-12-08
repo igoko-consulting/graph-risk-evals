@@ -1406,6 +1406,44 @@ Thank you.
 [your name]
 ```
 
+### Peer reply
+
+The answers came back pasted as columns, in the blind sheet's row order, not as the filled file. A first version was one row out of line from somewhere in rows 13 to 17, which the sufficient column showed: it is y exactly when a chain says "in the top", and from row 17 each answer matched the chain below. The peer found the skipped chain, scored it and re-sent the answers below, which match the chain text on sufficient in all 30 rows. They were copied into a fresh copy of the blind sheet for `make review`.
+
+```text
+true	sufficient	actionable	note
+y	y	y	
+y	n	y	S: no hop in top k
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	y	S: no hop in top k
+y	n	n	S: no hop in top k; A: no reason to look further
+y	y	y	
+y	n	n	S: no hop in top k; A: one of many links
+y	n	y	S: no hop in top k
+y	n	n	S: no hop in top k; A: no reason to look further
+y	y	y	
+y	n	y	S: no hop in top k
+y	y	y	
+y	y	y	
+y	y	y	
+y	y	y	
+y	y	y	
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	n	S: no hop in top k; A: no reason to look further
+y	n	n	S: no hop in top k; A: one of many links
+y	n	n	S: no hop in top k; A: no reason to look further
+y	y	y	
+y	y	y	
+y	n	n	S: no hop in top k; A: no reason to look further
+y	y	y	
+y	y	y	
+y	n	n	S: no hop in top k; A: no reason to look further
+y	y	y
+```
+
 ---
 
 ## Build prompts
