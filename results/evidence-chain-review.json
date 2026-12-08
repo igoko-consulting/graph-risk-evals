@@ -2,9 +2,9 @@
   "result": "evidence-chain-review",
   "provenance": {
     "generated_by": "evidence_review.py",
-    "generated_at": "2026-12-08T17:21:58+00:00",
+    "generated_at": "2026-12-08T20:27:31+00:00",
     "git": {
-      "commit": "028cdfd5414bd9cf1dbd9af4e264fdadd3d52b5e",
+      "commit": "5f5b09185374c007fb24743e0f60af4d6083e4ae",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -83,13 +83,13 @@
       "who": "A peer, a person who had seen no scorer's answers",
       "protocol": "filled in the same blind sheet by hand, from the same definitions and background paragraph, with the output instructions written for a person.",
       "sheet": "data/store/runs/evidence-chain-review-blind.csv",
-      "scored": 0,
+      "scored": 30,
       "answered_yes": {
-        "true": 0,
-        "sufficient": 0,
-        "actionable": 0
+        "true": 30,
+        "sufficient": 13,
+        "actionable": 17
       },
-      "yes_to_all_three": 0,
+      "yes_to_all_three": 13,
       "scores_file": "05-evals-and-guardrails/evidence-chain-scores-peer.csv"
     },
     "independence": "A pair is independent when neither scorer saw the other's answers before fixing their own. The author's actionable answers were finalised after both models' replies had been seen, so the author's agreement with either model is not independent.",
@@ -126,11 +126,11 @@
           "peer"
         ],
         "independent": true,
-        "chains_scored_by_both": 0,
+        "chains_scored_by_both": 30,
         "same_answer": {
-          "true": 0,
-          "sufficient": 0,
-          "actionable": 0
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 29
         }
       },
       {
@@ -152,11 +152,11 @@
           "peer"
         ],
         "independent": true,
-        "chains_scored_by_both": 0,
+        "chains_scored_by_both": 30,
         "same_answer": {
-          "true": 0,
-          "sufficient": 0,
-          "actionable": 0
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 18
         }
       },
       {
@@ -165,11 +165,11 @@
           "peer"
         ],
         "independent": true,
-        "chains_scored_by_both": 0,
+        "chains_scored_by_both": 30,
         "same_answer": {
-          "true": 0,
-          "sufficient": 0,
-          "actionable": 0
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 26
         }
       }
     ],
