@@ -2,9 +2,9 @@
   "result": "evidence-chain-review",
   "provenance": {
     "generated_by": "evidence_review.py",
-    "generated_at": "2026-12-08T15:27:08+00:00",
+    "generated_at": "2026-12-08T16:40:50+00:00",
     "git": {
-      "commit": "432f13eac92c32c437e177404708837fd70ec8a7",
+      "commit": "34a6a36be6183ce085051d274a5b393540e46d54",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -25,13 +25,13 @@
   },
   "data": {
     "sample": 30,
-    "scored": 0,
+    "scored": 30,
     "answered_yes": {
-      "true": 0,
-      "sufficient": 0,
-      "actionable": 0
+      "true": 30,
+      "sufficient": 13,
+      "actionable": 18
     },
-    "yes_to_all_three": 0,
+    "yes_to_all_three": 13,
     "rubric": "Is the reason true, sufficient, and actionable by an investigator. Each criterion answered y or n.",
     "criteria": {
       "true": {
@@ -49,27 +49,74 @@
     },
     "headline_criterion": "actionable",
     "scorer": "The author.",
-    "second_scorer": {
-      "who": "A language model, Claude Opus 5.5, given the same rubric",
-      "protocol": "Scored after the author, from a sheet holding only the chain text, so it never saw the author's answers.",
-      "scored": 0,
-      "answered_yes": {
-        "true": 0,
-        "sufficient": 0,
-        "actionable": 0
-      },
-      "yes_to_all_three": 0,
-      "scores_file": "05-evals-and-guardrails/evidence-chain-scores-model.csv",
-      "sheet": "data/store/runs/evidence-chain-review-blind.csv"
-    },
-    "agreement": {
-      "chains_scored_by_both": 0,
-      "same_answer": {
-        "true": 0,
-        "sufficient": 0,
-        "actionable": 0
+    "author_protocol": "True and sufficient were filled by rule from the chain text; actionable was drafted by Claude Opus 5.5 in a separate chat, using the same definitions, and reviewed by the author.",
+    "second_scorers": {
+      "who": "Two language models, GPT-6 and Claude Sonnet 5.5, given the same rubric and definitions, plus a background paragraph on k",
+      "protocol": "each scored a sheet holding only the chain text, in a fresh chat with memory off, so neither saw the author's answers or the other model's.",
+      "sheet": "data/store/runs/evidence-chain-review-blind.csv",
+      "by_model": {
+        "gpt-6": {
+          "who": "GPT-6",
+          "scored": 30,
+          "answered_yes": {
+            "true": 30,
+            "sufficient": 13,
+            "actionable": 27
+          },
+          "yes_to_all_three": 12,
+          "scores_file": "05-evals-and-guardrails/evidence-chain-scores-gpt-6.csv"
+        },
+        "claude-sonnet-5-5": {
+          "who": "Claude Sonnet 5.5",
+          "scored": 30,
+          "answered_yes": {
+            "true": 30,
+            "sufficient": 13,
+            "actionable": 13
+          },
+          "yes_to_all_three": 13,
+          "scores_file": "05-evals-and-guardrails/evidence-chain-scores-claude-sonnet-5-5.csv"
+        }
       }
     },
+    "agreement": [
+      {
+        "between": [
+          "author",
+          "gpt-6"
+        ],
+        "chains_scored_by_both": 30,
+        "same_answer": {
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 17
+        }
+      },
+      {
+        "between": [
+          "author",
+          "claude-sonnet-5-5"
+        ],
+        "chains_scored_by_both": 30,
+        "same_answer": {
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 25
+        }
+      },
+      {
+        "between": [
+          "gpt-6",
+          "claude-sonnet-5-5"
+        ],
+        "chains_scored_by_both": 30,
+        "same_answer": {
+          "true": 30,
+          "sufficient": 30,
+          "actionable": 14
+        }
+      }
+    ],
     "drawn_from": "A seeded sample of Arm B's pre-shift queue, as recorded in results/evidence-chains.json.",
     "scores_file": "05-evals-and-guardrails/evidence-chain-scores.csv",
     "sheet": "data/store/runs/evidence-chain-review.csv"

@@ -519,23 +519,35 @@ def review_note(e: dict, r: dict | None) -> str:
              f"from the pre-shift queue is scored by the author in `{r['sheet']}`, outside git because the chains name "
              f"transactions; the scores are saved without them in [`{r['scores_file']}`]({r['scores_file']}). ")
     source = "Source: `results/evidence-chain-review.json`."
-    if r["scored"] == 0:
+    limit = "so this suggests whether the chains would serve an investigator; it does not demonstrate it. "
+    second = r.get("second_scorers")
+    pairs = [p for p in r["agreement"] if p["chains_scored_by_both"]] if second else []
+    if r["scored"] == 0 and not pairs:
         return where + "Not yet scored. " + source
-    yes = r["answered_yes"]
-    so_far = f"{r['scored']} of {r['sample']} scored so far" if r["scored"] < r["sample"] else f"All {r['sample']} scored"
-    text = where + (f"{so_far}: {yes['actionable']} actionable, the one judgement; on the two checks, {yes['true']} true "
-                    f"and {yes['sufficient']} sufficient; {r['yes_to_all_three']} all three. ")
-    second, agree = r.get("second_scorer"), r.get("agreement")
-    if second and agree and agree["chains_scored_by_both"]:
-        same = agree["same_answer"]
-        text += (f"A second scorer, {second['who'][0].lower()}{second['who'][1:]}, scored the same chains without seeing "
-                 f"the author's answers. On the {agree['chains_scored_by_both']} both scored, it gave the same answer on "
-                 f"{same['actionable']} for actionable, the one criterion that measures judgement, and on {same['true']} "
-                 f"for true and {same['sufficient']} for sufficient, which the chain template decides. ")
-        caveat = "Two scorers, one of them a model, and a small sample"
+    text = where
+    if r["scored"]:
+        yes = r["answered_yes"]
+        so_far = f"{r['scored']} of {r['sample']} scored so far" if r["scored"] < r["sample"] else f"All {r['sample']} scored"
+        text += (f"{so_far}: {yes['actionable']} actionable, the one judgement; on the two checks, {yes['true']} true "
+                 f"and {yes['sufficient']} sufficient; {r['yes_to_all_three']} all three. {r.get('author_protocol', '')} ")
     else:
-        caveat = "One scorer and a small sample"
-    return text + f"{caveat}, so this suggests whether the chains would serve an investigator; it does not demonstrate it. " + source
+        text += "The author's answers are not yet in. "
+    if not pairs:
+        return text + f"One scorer and a small sample, {limit}" + source
+    names = {"author": "the author", **{s: m["who"] for s, m in second["by_model"].items()}}
+    text += (f"{second['who']}, scored the same chains blind: {second['protocol']} On actionable, the one judgement, "
+             "the same answer came from " + joined([f"{names[a]} and {names[b]} on {p['same_answer']['actionable']} of "
+                                                     f"{p['chains_scored_by_both']}" for p in pairs
+                                                     for a, b in [p["between"]]]) + ". ")
+    checks = [p for p in pairs if p["between"][0] == "author"]
+    if checks:
+        text += ("On true and sufficient, which the chain template decides, " + joined(
+            [f"{names[p['between'][1]]} matched the author on {p['same_answer']['true']} and "
+             f"{p['same_answer']['sufficient']} of {p['chains_scored_by_both']}" for p in checks]) + ". ")
+        if "Claude" in r.get("author_protocol", "") and any("Claude" in m["who"] for m in second["by_model"].values()):
+            text += ("The author's draft and one second scorer are both Claude models, so agreement between them may "
+                     "reflect a shared model family as much as shared judgement. ")
+    return text + f"Raw agreement, not corrected for chance, on a small sample, {limit}" + source
 
 
 def runtime_block(rt: dict) -> str:

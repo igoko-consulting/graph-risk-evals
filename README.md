@@ -12,7 +12,7 @@ Before the regime shift, adding graph features to a tuned tabular model raised p
 **Decision, for this Bitcoin dataset only: invest in graph-derived features, not graph models.** Costs are modelled, not measured. Nothing here transfers to payments without the account-level data this dataset lacks. Sources: `results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`.
 <!-- end generated:answer -->
 
-> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. Still with the author: reviewing the items marked [in review] and scoring the evidence-chain review sample. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
+> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. Still with the author: reviewing the items marked [in review]. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
 
 ---
 
@@ -215,7 +215,7 @@ For each transaction Arm B queues, the graph store builds a structural reason an
 
 **Arm D cannot produce a chain.** Across the 1,530 transactions Arm D queued in both periods, its score depends on a median of 5 transactions within two hops, through learned weights. The traversal can list them but not say which mattered, and a post-hoc explainer would add an approximation, not a fact about the graph.
 
-Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an investigator needs a human. A seeded sample of 30 chains from the pre-shift queue is scored by the author in `data/store/runs/evidence-chain-review.csv`, outside git because the chains name transactions; the scores are saved without them in [`05-evals-and-guardrails/evidence-chain-scores.csv`](05-evals-and-guardrails/evidence-chain-scores.csv). Not yet scored. Source: `results/evidence-chain-review.json`.
+Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an investigator needs a human. A seeded sample of 30 chains from the pre-shift queue is scored by the author in `data/store/runs/evidence-chain-review.csv`, outside git because the chains name transactions; the scores are saved without them in [`05-evals-and-guardrails/evidence-chain-scores.csv`](05-evals-and-guardrails/evidence-chain-scores.csv). All 30 scored: 18 actionable, the one judgement; on the two checks, 30 true and 13 sufficient; 13 all three. True and sufficient were filled by rule from the chain text; actionable was drafted by Claude Opus 5.5 in a separate chat, using the same definitions, and reviewed by the author. Two language models, GPT-6 and Claude Sonnet 5.5, given the same rubric and definitions, plus a background paragraph on k, scored the same chains blind: each scored a sheet holding only the chain text, in a fresh chat with memory off, so neither saw the author's answers or the other model's. On actionable, the one judgement, the same answer came from the author and GPT-6 on 17 of 30, the author and Claude Sonnet 5.5 on 25 of 30 and GPT-6 and Claude Sonnet 5.5 on 14 of 30. On true and sufficient, which the chain template decides, GPT-6 matched the author on 30 and 30 of 30 and Claude Sonnet 5.5 matched the author on 30 and 30 of 30. The author's draft and one second scorer are both Claude models, so agreement between them may reflect a shared model family as much as shared judgement. Raw agreement, not corrected for chance, on a small sample, so this suggests whether the chains would serve an investigator; it does not demonstrate it. Source: `results/evidence-chain-review.json`.
 <!-- end generated:evidence-chains -->
 
 ---
@@ -234,7 +234,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 8 | Label-budget curve | 3 | Done | `results/` |
 | 9 | Cost per true positive | 3 | Done, modelled; build days in review | `03-the-margin/` |
 | 10 | Decision matrix | 4 | In review, generated | this README |
-| 11 | Evidence chains | 4 | Done; human review pending | `results/evidence-chains.json` |
+| 11 | Evidence chains | 4 | Done; review sample scored | `results/evidence-chains.json` |
 | 12 | Entity resolution note | 4 | In review | [`docs/entity-resolution.md`](docs/entity-resolution.md) |
 | 13 | Governance and sovereignty note | 4 | In review | [`06-governance/governance-and-sovereignty.md`](06-governance/governance-and-sovereignty.md) |
 | 14 | Decision log | 4 | In review | [`07-decision-log/decision-log.md`](07-decision-log/decision-log.md) |
@@ -276,7 +276,7 @@ Separated deliberately into three categories.
 - **Generalisation from one dataset.** One graph, one regime shift, one label distribution.
 - **Whether a different GNN would close the gap.** Arm D is one architecture with one search space, fixed before any result and given the same trial count as the tree models. A deeper model, other aggregators or the <!-- value:aggregate-features -->72<!-- end value --> aggregate features as input are not tested.
 - **What a longer project would test.** This was a two-day discovery sprint. A second dataset, other model families, adversarial behaviour and the unsupervised arm are untested, and the [Phase 5 plan](#planned-extension-phase-5) names what would come next.
-- **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator needs a person, and the review sample has not yet been scored.
+- **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator needs a person. The review sample is scored by the author and two models; their agreement on actionable is under Evidence chains, raw and on a small sample, so it suggests at most.
 
 **Prior work.** The headline comparison on this dataset has been published: Weber, M. et al. (2019), *Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics*, KDD Workshop on Anomaly Detection in Finance. A random forest on the full feature set outperformed a two-layer graph convolutional network, and performance collapsed after the regime shift. This lab adds a cleanly separated baseline, a fixed alert budget, cost per true positive, a label-budget curve, and an equal documented tuning protocol.
 
