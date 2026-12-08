@@ -307,3 +307,12 @@ The coverage matrix (`05-evals-and-guardrails/coverage-matrix.md`) named this th
 - **Checked by breaking it.** Five deliberate breaks were each caught: k counting test steps, a validation mask reaching a test step, the tree search scoring on test labels, Arm D weighting classes from all labels, and a search script building its own masks.
 - **What it does not cover.** The tests use small synthetic data, not the store. The source check covers scripts that import the shared search; a selection written outside it would need a test of its own.
 - **No result should change.** The masks select the same nodes as before; the next clean-clone run checks this.
+
+## 2026-12-08, the two checks filled by rule
+
+True and Sufficient filled by rule from the chain text, before the author scored Actionable. `00-build/prefill_checks.py` applies the definitions fixed earlier the same day:
+
+- **Sufficient:** y if the chain says "in the top", else n with the note "S: no hop in top k".
+- **True:** y unless one of these fails, else n with the note "T: contradiction": the first link's direction has a matching link count ("pays" needs an outgoing link, "receives from" an incoming one); the two-hop count is at least the larger of the two link counts; a better-ranked neighbour never shows a lower score; and the chain makes no claim that a counterparty is known bad or illicit.
+
+The script fills only empty cells, never changes the chain text, and leaves a chain that does not match the template for the author; all 30 matched. The author's answers on these two columns are therefore the rule's, so agreement on them shows only that the second scorer reads the template the same way. Actionable remains the one judgement.
