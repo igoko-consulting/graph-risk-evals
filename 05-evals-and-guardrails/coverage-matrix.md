@@ -14,7 +14,7 @@ Which failure modes each check catches, which nothing catches yet, and what the 
 | Label-derived leakage | Gate 2's label-shuffle and own-label tests | Partial | As above |
 | Selection on test steps | `selection_masks` and `compute_k.py` halt if a selection reaches a test step; `tests/test_no_selection_on_test_steps.py` | Covered | Tested on synthetic data; a selection written outside the shared search needs a test of its own |
 | Noise read as a win | Bootstrap intervals; generated wording that applies red line 6 | Partial | The intervals leave out seed-to-seed variation and may be too narrow (README caveat); hand-written text relies on review |
-| Results that do not reproduce | Clean-clone reruns; pinned versions; data checked against pinned checksums | Partial | Run on one machine type; the Kaggle route has never run, so the mirror is not yet confirmed against the publisher's copy (`04-the-data/NOTES.md`) |
+| Results that do not reproduce | Clean-clone reruns; pinned versions; data checked against pinned checksums | Partial | Run on one machine type. The Kaggle route ran on 2026-12-08 and matched the pinned checksums, so the mirror is confirmed against the publisher's copy (`04-the-data/NOTES.md`) |
 | Figures typed by hand | Value spans and generated blocks filled from `results/` | Partial | Hand-written prose outside generated blocks relies on review |
 | Wrong facts in an evidence chain | Every fact rechecked in SQL against the columnar store | Covered | None known |
 | Chains that would not help an investigator | The author's review sample; the blind second scorer ([judge-calibration.md](judge-calibration.md)) | Gap until scored | Not yet scored; one human scorer |

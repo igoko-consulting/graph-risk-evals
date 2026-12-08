@@ -35,7 +35,7 @@ The author, in this order:
 | Evidence-chain usefulness | Not yet scored | `results/evidence-chain-review.json` |
 | Author's edit of the write-up | Open | Items marked `[in review]` |
 
-**Also open, not blocking:** the Kaggle route has never run, so the mirror's files are not yet confirmed against the publisher's copy (`04-the-data/NOTES.md`). The pinned checksums mean a mismatch would fail loudly rather than silently.
+**Closed on 2026-12-08:** the Kaggle route ran from a fresh clone, and the publisher's copy matched the checksums pinned from the mirror (`04-the-data/NOTES.md`).
 
 ## Risk if shipped now
 
