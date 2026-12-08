@@ -1321,7 +1321,27 @@ row,true,sufficient,actionable,note
 
 ### How the author's answers were made
 
-True and Sufficient were filled by rule from the chain text, by `00-build/prefill_checks.py`. Actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same three definitions, then reviewed by the author before any model score was seen. Opus 5.5 did not act as a second scorer. The prompt for that chat is not recorded here.
+True and Sufficient were filled by rule from the chain text, by `00-build/prefill_checks.py`. Actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same three definitions, then reviewed by the author before any model score was seen. Opus 5.5 did not act as a second scorer. That chat was sent the prompt below. It is word for word the same as the second scorers' prompt above.
+
+```text
+You are scoring 30 evidence chains from a fraud-detection evaluation. Each chain explains why a model queued a transaction for an investigator. Score each chain on three criteria, answering y or n. Use only the attached file and these instructions. Do not use any other context or prior conversation.
+
+Background: Arm A and Arm B are two models. The queue size k is 102 per time step, so "in the top 102 of its step by Arm A's model" means queue-grade. A rank above 102 is outside the queue. The top k is queue capacity, not a risk threshold.
+
+Criteria (apply exactly as written):
+
+True: y if every fact in the chain is consistent with the rest of it and no claim goes beyond what the graph shows; n if any fact contradicts another or the chain implies a counterparty is known bad.
+
+Sufficient: y if the first-hop neighbour is in the top k of its step by Arm A's model, or, if it is not, the second-hop neighbour is; one hop is enough when the first is; n if no cited neighbour is queue-grade by Arm A, which means the chain does not reach the queue line, not that the neighbour is low risk.
+
+Actionable: y if an investigator would pull the named counterparty as their next step, because it stands out among the transaction's links and so saves them time; n if the named counterparty is one of so many links that pulling it first is no better than pulling any other, or the chain gives no reason to look beyond the flagged transaction itself. If unsure, score n.
+
+Notes: only on an n, using short codes: "T: contradiction", "S: no hop in top k", "A: one of many links", "A: no reason to look further". Never include transaction IDs or any number of five digits or more in a note.
+
+Output: score every row in file order. Return only a CSV block with this header and exactly 30 rows, and no other text:
+row,true,sufficient,actionable,note
+where row is 1 to 30 in the order the chains appear in the file. Do not reproduce the chain text.
+```
 
 ---
 
