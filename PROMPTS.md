@@ -1216,6 +1216,115 @@ Ship with the changes above.
 
 ---
 
+## Evidence-chain review, blind second scorers
+
+Two second scorers for the evidence-chain review sample. Each was a new chat with memory off, sent the prompt below word for word, with only `evidence-chain-review-blind.csv` attached, which holds the chain text and nothing else. Agreement is in `results/evidence-chain-review.json`; the protocol is in the 2026-12-08 entry on two blind second scorers in [`change_log.md`](change_log.md).
+
+- **GPT-6:** ChatGPT, temporary chat, memory off.
+- **Claude Sonnet 5.5:** Claude, incognito chat, memory off.
+
+The replies are as copied from each chat, unedited, and match the reply files the scores were read from.
+
+### The prompt
+
+```text
+You are scoring 30 evidence chains from a fraud-detection evaluation. Each chain explains why a model queued a transaction for an investigator. Score each chain on three criteria, answering y or n. Use only the attached file and these instructions. Do not use any other context or prior conversation.
+
+Background: Arm A and Arm B are two models. The queue size k is 102 per time step, so "in the top 102 of its step by Arm A's model" means queue-grade. A rank above 102 is outside the queue. The top k is queue capacity, not a risk threshold.
+
+Criteria (apply exactly as written):
+
+True: y if every fact in the chain is consistent with the rest of it and no claim goes beyond what the graph shows; n if any fact contradicts another or the chain implies a counterparty is known bad.
+
+Sufficient: y if the first-hop neighbour is in the top k of its step by Arm A's model, or, if it is not, the second-hop neighbour is; one hop is enough when the first is; n if no cited neighbour is queue-grade by Arm A, which means the chain does not reach the queue line, not that the neighbour is low risk.
+
+Actionable: y if an investigator would pull the named counterparty as their next step, because it stands out among the transaction's links and so saves them time; n if the named counterparty is one of so many links that pulling it first is no better than pulling any other, or the chain gives no reason to look beyond the flagged transaction itself. If unsure, score n.
+
+Notes: only on an n, using short codes: "T: contradiction", "S: no hop in top k", "A: one of many links", "A: no reason to look further". Never include transaction IDs or any number of five digits or more in a note.
+
+Output: score every row in file order. Return only a CSV block with this header and exactly 30 rows, and no other text:
+row,true,sufficient,actionable,note
+where row is 1 to 30 in the order the chains appear in the file. Do not reproduce the chain text.
+```
+
+### GPT-6 reply
+
+```csv
+row,true,sufficient,actionable,note
+1,y,y,y,
+2,y,n,y,S: no hop in top k
+3,y,n,y,S: no hop in top k
+4,y,n,y,S: no hop in top k
+5,y,n,y,S: no hop in top k
+6,y,n,y,S: no hop in top k
+7,y,y,n,A: one of many links
+8,y,n,n,S: no hop in top k; A: one of many links
+9,y,n,y,S: no hop in top k
+10,y,n,y,S: no hop in top k
+11,y,y,y,
+12,y,n,y,S: no hop in top k
+13,y,y,y,
+14,y,y,y,
+15,y,y,y,
+16,y,y,y,
+17,y,y,y,
+18,y,n,y,S: no hop in top k
+19,y,n,y,S: no hop in top k
+20,y,n,y,S: no hop in top k
+21,y,n,y,S: no hop in top k
+22,y,n,n,S: no hop in top k; A: one of many links
+23,y,n,y,S: no hop in top k
+24,y,y,y,
+25,y,y,y,
+26,y,n,y,S: no hop in top k
+27,y,y,y,
+28,y,y,y,
+29,y,n,y,S: no hop in top k
+30,y,y,y,
+```
+
+### Claude Sonnet 5.5 reply
+
+```csv
+row,true,sufficient,actionable,note
+1,y,y,y,
+2,y,n,n,"S: no hop in top k; A: no reason to look further"
+3,y,n,n,"S: no hop in top k; A: no reason to look further"
+4,y,n,n,"S: no hop in top k; A: no reason to look further"
+5,y,n,n,"S: no hop in top k; A: one of many links"
+6,y,n,n,"S: no hop in top k; A: no reason to look further"
+7,y,y,y,
+8,y,n,n,"S: no hop in top k; A: one of many links"
+9,y,n,n,"S: no hop in top k; A: no reason to look further"
+10,y,n,n,"S: no hop in top k; A: no reason to look further"
+11,y,y,y,
+12,y,n,n,"S: no hop in top k; A: no reason to look further"
+13,y,y,y,
+14,y,y,y,
+15,y,y,y,
+16,y,y,y,
+17,y,y,y,
+18,y,n,n,"S: no hop in top k; A: no reason to look further"
+19,y,n,n,"S: no hop in top k; A: no reason to look further"
+20,y,n,n,"S: no hop in top k; A: no reason to look further"
+21,y,n,n,"S: no hop in top k; A: one of many links"
+22,y,n,n,"S: no hop in top k; A: one of many links"
+23,y,n,n,"S: no hop in top k; A: no reason to look further"
+24,y,y,y,
+25,y,y,y,
+26,y,n,n,"S: no hop in top k; A: no reason to look further"
+27,y,y,y,
+28,y,y,y,
+29,y,n,n,"S: no hop in top k; A: no reason to look further"
+30,y,y,y,
+```
+
+### How the author's answers were made
+
+True and Sufficient were filled by rule from the chain text, by `00-build/prefill_checks.py`. Actionable answers were drafted by Claude Opus 5.5 in a separate chat, using the same three definitions, then reviewed by the author before any model score was seen. Opus 5.5 did not act as a second scorer. The prompt for that chat is not recorded here.
+
+---
+
 ## Build prompts
 
 The prompts that started the build sessions are in [`docs/claude-code-prompt-session0.md`](docs/claude-code-prompt-session0.md) and [`docs/claude-code-prompt.md`](docs/claude-code-prompt.md). Session transcripts are not published: they are long and hold material outside this project.
