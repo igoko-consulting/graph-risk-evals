@@ -1,16 +1,14 @@
 # Governance and sovereignty
 
-[in review]
-
 The first half describes what this repository does with its data, and every line of it can be checked in the code. The second comes from the author's production work, not from the dataset, which has no geography, jurisdictions or account holders.
 
 ## Data handling in this repository
 
 - **Public data, bound by its licence.** The Elliptic Data Set is published under CC BY-NC-ND 4.0. It is never committed: `data/` is git-ignored and `loaders/` fetches it. See [`04-the-data/NOTES.md`](../04-the-data/NOTES.md).
-- **Aggregates only.** `results/` holds aggregate figures, never per-node features, scores or labels, because the licence does not allow redistribution.
+- **Aggregates only.** `results/` holds aggregate figures, never per-node features, scores or labels. The licence allows unmodified copies only for non-commercial use and forbids sharing adapted material, and per-node data would be one or the other, so nothing published here is a redistributed or adapted copy of the dataset.
 - **Fixed inputs.** Both fetch routes must match the SHA-256 checksums pinned in `loaders/elliptic.py`.
 - **Lineage as a file.** Every result records its commit, whether the working tree was clean, the pre-registration hash and each data file's checksum. In an enterprise this belongs in a data catalogue with lineage support. The repository names that boundary rather than building it.
-- **References by hash.** The author's evidence-chain scores are stored against a SHA-256 of each chain, not the chain itself, so the scores live in git while the transactions stay out. The hash is a reference, not anonymisation, which is the distinction drawn below.
+- **References by hash.** Every evidence-chain score file, the author's, both models' and the peer's, is stored against a SHA-256 of each chain, not the chain itself, so the scores live in git while the transactions stay out. The hash is a reference, not anonymisation, which is the distinction drawn below.
 
 ## Sovereignty and residency, from production
 
@@ -18,7 +16,7 @@ Drawn from work in green tech, telecoms, retail, travel, the creative industries
 
 - **The tension.** The edges that carry most signal often cross borders: between countries, regions and continents, and between specific sites such as offices. In travel, the booker, the supplier and the payment often sit in different jurisdictions, so every booking is a cross-border link, and that link is where fraud patterns show. Residency rules constrain where those edges may be joined.
 - **What could not move.** Customer data, finance records, behavioural records, telemetry, network usage, research and development data, employee data and general operational data.
-- **What teams did instead.** Raw data stayed where it was. Only data that had been anonymised, obfuscated, hashed or rolled up to aggregates crossed a boundary, checked first so that no customer details remained in readable form. Hashing used one consistent key, held centrally, so records still joined across regions, and in practice the result was often treated as de-identified.
+- **What teams did instead.** Raw data stayed where it was. Only data that had been anonymised, obfuscated, hashed or rolled up to aggregates crossed a boundary, checked first so that no customer details remained in readable form. Hashing used one consistent key, held centrally, so records still joined across regions. A common mistake is to treat a consistently keyed hash as de-identified.
 - **Why hashing is not anonymisation.** Under GDPR a hashed identifier is pseudonymised, not anonymised, so it is still personal data, and an unsalted hash of an email address or phone number can be reversed by lookup. A graph sharpens the tension: a key stable enough to join records across a border is stable enough to identify a person.
 - **What it cost.** Mostly time and organisation, rarely signal. Analysis took longer, each cross-border question needed extra process, and the safeguards needed new teams and workloads to run them. Signal was lost only at the edges, when an investigation could not follow a link back to the raw record across a border. That cuts against the specification, which frames residency as a limit on joining signal.
 - **Proving who could see what.** Who could was shown through role-based access levels with periodic access reviews, which proved who could not see data as well as who could. Who did was shown through processing and access logs, lineage and session replay, combined forensically to reconstruct what happened. The same logs surfaced key behaviours, fraud, errors, the limits of system boundaries, and breaches or attempted breaches, and fed system improvements.

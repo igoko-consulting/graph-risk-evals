@@ -32,7 +32,7 @@ The author, in this order:
 | Evidence-chain facts | All recomputed in SQL; none disagreed | README, Evidence chains |
 | Evidence-chain usefulness | Scored by the author, two models and a peer; raw agreement on a small sample, so it suggests and does not demonstrate | `results/evidence-chain-review.json` |
 | Independence of the author's answers | Not independent of the models' replies; recorded as a correction | `change_log.md`, correction of 2026-12-08 |
-| Author's edit of the write-up | Open: accepted on 2026-12-09, the README's four findings, this memo, the gate policy, the failure taxonomy, the judge calibration, the coverage matrix, the business case, the OKRs, the five go-to-market pages, the engine comparison, the entity resolution note and the team charter; the other page-level items remain | Items marked `[in review]`; `change_log.md`, 2026-12-09 |
+| Author's edit of the write-up | Open: accepted on 2026-12-09, the README's four findings, this memo, the gate policy, the failure taxonomy, the judge calibration, the coverage matrix, the business case, the OKRs, the five go-to-market pages, the engine comparison, the entity resolution note, the team charter and the governance note; the other page-level items remain | Items marked `[in review]`; `change_log.md`, 2026-12-09 |
 
 **Closed on 2026-12-08:** the Kaggle route ran from a fresh clone, and the publisher's copy matched the checksums pinned from the mirror (`04-the-data/NOTES.md`). The evidence-chain sample was scored, and checked against the README's claims about the chains, which say only that the review suggests they would serve an investigator; that check found no contradiction.
 
