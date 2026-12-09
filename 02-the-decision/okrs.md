@@ -34,7 +34,7 @@ Objectives and key results for this lab, in the form the Product Leadership cour
 | The pre-registration committed and tagged before any result, and enforced in code | Met | Tag `prereg-v1`; Gate 1 |
 | Leakage tests pass for every published result | Met | Gate 2; `results/leakage-tests.json`; its decision rule unit-tested in `tests/test_leakage_gate_decision.py` |
 | Every number in the write-up generated from `results/` | Met after the audit fixes | `change_log.md`, 2026-11-20 audit fixes |
-| One command on a clean clone reproduces every non-timing figure | Met at `b59fcc4`; a rerun from the Gate 2 fix (`eabac4d`) is under way | `change_log.md`, 2026-12-09 |
+| One command on a clean clone reproduces every non-timing figure | Met at `b59fcc4`, and again from the Gate 2 fix (`eabac4d`), where every non-timing figure matched exactly | `change_log.md`, 2026-12-09 |
 | The evidence-chain sample scored by the author, with a blind second score beside it | Met, with limits: scored by the author, two models and a peer, with chance-corrected agreement; the author's actionable answers are not independent of the models', and GPT-6's agreement with every other scorer is slight at best | [`05-evals-and-guardrails/judge-calibration.md`](../05-evals-and-guardrails/judge-calibration.md); README, Evidence chains |
 
 **What these key results miss.** They are binary milestones, not measured outcomes. Whether a practitioner or an engineer actually got what Objectives 2 and 3 promise is untested beyond one cold-reader review (`change_log.md`, 2026-11-20). Measured targets would need reader evidence the repository does not have, and red line 5 rules out typing targets that `results/` cannot produce.
@@ -48,5 +48,5 @@ Each phase is listed by the outcome it was meant to move, not the work it contai
 | 1, Foundations | A result can be trusted to have been pre-registered, on data that matches the PRD | Done |
 | 2, The ladder | Whether graph features add anything to a tuned local-feature model | Done |
 | 3, The expensive rung and the economics | Whether a graph neural network adds more, and at what **modelled** cost per true positive | Done |
-| 4, The argument | A reader arriving cold can follow the answer and its limits | Built; gate held ([ship-hold-memo.md](../05-evals-and-guardrails/ship-hold-memo.md)) |
+| 4, The argument | A reader arriving cold can follow the answer and its limits | Built; ship recommended, sign-off pending ([ship-hold-memo.md](../05-evals-and-guardrails/ship-hold-memo.md)) |
 | 5, Extension | Whether the findings hold on an actor-level graph | Not started |

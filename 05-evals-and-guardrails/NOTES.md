@@ -20,4 +20,4 @@ Added on 2026-11-22 from the AI Evals course structure (see `change_log.md`), an
 - [gate-policy.md](gate-policy.md): Gate 1, Gate 2 and the other checks, which are hard and which advisory.
 - [coverage-matrix.md](coverage-matrix.md): what each check catches, what nothing catches, and the critical gap.
 - [judge-calibration.md](judge-calibration.md): the protocol for the second scorers and the peer, how the author's answers were made, and chance-corrected agreement.
-- [ship-hold-memo.md](ship-hold-memo.md): the Phase 4 gate decision, recommended as a hold.
+- [ship-hold-memo.md](ship-hold-memo.md): the Phase 4 gate decision, recommended as a hold, then as ship once the rerun from the Gate 2 fix reproduced the results.

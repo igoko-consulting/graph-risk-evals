@@ -2,9 +2,9 @@
   "result": "leakage-tests",
   "provenance": {
     "generated_by": "leakage_gate.py",
-    "generated_at": "2026-12-08T20:15:51+00:00",
+    "generated_at": "2026-12-09T13:13:27+00:00",
     "git": {
-      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
+      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -135,8 +135,8 @@
       "damping": 0.85,
       "iterations": 100,
       "pagerank_final_max_change": 1.8487203413096454e-11,
-      "structural_features_seconds": 147.9
+      "structural_features_seconds": 157.9
     },
-    "seconds": 343.8
+    "seconds": 929.8
   }
 }

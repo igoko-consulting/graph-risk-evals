@@ -12,7 +12,7 @@ Before the regime shift, adding graph features to a tuned tabular model raised p
 **Decision, for this Bitcoin dataset only: invest in graph-derived features, not graph models.** Costs are modelled, not measured. Nothing here transfers to payments without the account-level data this dataset lacks. Sources: `results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`.
 <!-- end generated:answer -->
 
-> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. The author reviewed and accepted every item marked [in review] by 2026-12-09; Phase 4 sign-off waits on a clean-clone rerun from the Gate 2 fix. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
+> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. The author reviewed and accepted every item marked [in review] by 2026-12-09; a clean-clone rerun from the Gate 2 fix reproduced the results the same day, so Phase 4 waits only on the author's sign-off. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
 
 ---
 
@@ -112,7 +112,7 @@ The calls that most shape the result. Each states why it was made, what it costs
 
 ### Engineering
 
-- **Arm B's graph features are queries in an embedded graph store.** Cypher queries in [`graph/queries/`](graph/queries/), run in LadybugDB, rather than calls to a Python graph library. *Why:* working knowledge of graph query languages is a stated aim of the lab, and the queries become an artefact a reader can inspect. *Cost:* speed. The same workloads ran <!-- value:engine-ratio-min -->2.2<!-- end value --> to <!-- value:engine-ratio-max -->41.3<!-- end value --> times faster in a columnar store, as the [engine comparison](docs/engine-comparison.md) records.
+- **Arm B's graph features are queries in an embedded graph store.** Cypher queries in [`graph/queries/`](graph/queries/), run in LadybugDB, rather than calls to a Python graph library. *Why:* working knowledge of graph query languages is a stated aim of the lab, and the queries become an artefact a reader can inspect. *Cost:* speed. The same workloads ran <!-- value:engine-ratio-min -->2.3<!-- end value --> to <!-- value:engine-ratio-max -->46.7<!-- end value --> times faster in a columnar store, as the [engine comparison](docs/engine-comparison.md) records.
 - **The engine comparison was kept against review advice.** Both reviews recommended cutting it, because at this size it mostly times start-up and caching. *Why kept:* the learning was worth more to the author than the risk. It was timeboxed to half a day and states its confounds beside its table.
 - **Gradient-boosted trees from scikit-learn.** One fewer dependency to pin and reproduce than a dedicated boosting library. LightGBM and XGBoost also need a system library a stock Mac lacks, so scikit-learn's version runs from a clean clone with nothing installed by hand. *Cost:* the less common choice in practice, and possibly some speed; no claim is made about accuracy either way.
 - **Static, reproducible, one command.** Pinned versions, laptop CPU, no server. Datasets are fetched by script and never committed, and only aggregates are published, because the dataset's licence (CC BY-NC-ND 4.0) limits copies to non-commercial use and forbids sharing adapted material. *Cost:* no interactive explorer yet.
@@ -242,7 +242,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 16 | Static charts | 4 | Done | [`site/charts/`](site/charts/) |
 | 17 | Failure taxonomy, gate policy and coverage matrix | All | Accepted | [`05-evals-and-guardrails/`](05-evals-and-guardrails/) |
 | 18 | Judge calibration for the evidence-chain review | 4 | Accepted; scored by the author, two models and a peer, with chance-corrected agreement | [`05-evals-and-guardrails/judge-calibration.md`](05-evals-and-guardrails/judge-calibration.md) |
-| 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends a hold until the rerun from the Gate 2 fix reproduces the results | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
+| 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends ship, now that the rerun from the Gate 2 fix has reproduced the results | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
 | 20 | Business case, kill criteria and OKRs | All | Accepted | [`02-the-decision/`](02-the-decision/) |
 | 21 | Team charter | All | Accepted | [`docs/team-charter.md`](docs/team-charter.md) |
 | 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |
@@ -314,7 +314,7 @@ make all
 One command on a clean clone. Pinned versions, laptop CPU. Datasets are fetched by script and never committed. Needs [uv](https://docs.astral.sh/uv/) or Python 3.13; see `00-build/NOTES.md`.
 
 <!-- generated:runtime by 00-build/render_readme.py from results/; do not edit by hand -->
-The last clean-clone run of `make all` took 7.8 hours on an Apple M3 Pro with 6 performance cores, against the specification's target of 30 minutes. The target gave way to full tuning: every arm is tuned in full at every label budget, and that stage dominates. The figure includes install and download, which depend on the network. Source: `results/pipeline-runtime.json`.
+The last clean-clone run of `make all` took 8.5 hours on an Apple M3 Pro with 6 performance cores, against the specification's target of 30 minutes. The target gave way to full tuning: every arm is tuned in full at every label budget, and that stage dominates. The figure includes install and download, which depend on the network. Source: `results/pipeline-runtime.json`.
 <!-- end generated:runtime -->
 
 ---

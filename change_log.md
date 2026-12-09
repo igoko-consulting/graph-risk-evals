@@ -437,3 +437,12 @@ The production ranges in `03-the-margin/build-days.csv`, added on 2026-11-22 (`8
 ## 2026-12-09, the margin notes accepted, and the review closed
 
 The author accepted the margin notes once their production estimates were the author's own (entry above), so the last `[in review]` marker is removed. Every item marked `[in review]` has now been edited or accepted. The ship-hold memo still recommends a hold, now for one reason: the Gate 2 fix changed code that writes a result, so the clean-clone rerun from `eabac4d` must reproduce the results before Phase 4 is signed off. The memo, the README's status lines, the business case and the team charter are updated to say so.
+
+## 2026-12-09, clean-clone rerun from the Gate 2 fix
+
+A clean clone at `eabac4d`, the Gate 2 fix and the last commit to change pipeline code, ran `make all` to completion, fetching the data from Kaggle. Every result file records that commit with no uncommitted changes. The figures live in `results/` and the README; none is restated here.
+
+- **Every non-timing figure reproduced exactly.** Each result was compared field by field with the one committed at `eabac4d`, ignoring provenance. Apart from timings, only two kinds of figure moved, both derived from timings: the modelled cost per true positive, whose compute part is measured tuning time, and the engine comparison's speed ratios. No other value changed in any digit, so the floating-point noise seen in the run at `b59fcc4` did not recur. The fix moved no result, as expected.
+- **Copied into this tree, apart from build days.** The other 17 results now come from this run, the evidence-chain review included: unlike the clone at `b59fcc4`, this one held the peer's scores, and its review matched the committed one in every field but provenance. The README and the engine comparison were regenerated, which updated the runtime and the engine ratios. `results/build-days.json` stays as written at `d178f7c` from the author's estimates, which the clone predates; it is the one result that records the mirror as its data source, and the data checksums are identical.
+
+At the author's decision, the ship-hold memo now recommends ship and its rule refers to the clean-clone rerun at `eabac4d`; the rest of the rule is unchanged. Its steps are renumbered, the comparison is marked done, and its risk section now states the limits that remain rather than the missing run. README row 19, the OKRs and the evals notes say the same. Signing off Phase 4 is the author's next step.

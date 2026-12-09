@@ -2,9 +2,9 @@
   "result": "evaluation-phase-3",
   "provenance": {
     "generated_by": "evaluate_phase3.py",
-    "generated_at": "2026-12-08T21:59:55+00:00",
+    "generated_at": "2026-12-09T15:16:24+00:00",
     "git": {
-      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
+      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -13,7 +13,7 @@
       "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
     },
     "leakage_gate": {
-      "passed_at": "2026-12-08T20:15:51+00:00",
+      "passed_at": "2026-12-09T13:13:27+00:00",
       "dropped_features": []
     },
     "dataset": {

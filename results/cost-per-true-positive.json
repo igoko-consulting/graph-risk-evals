@@ -2,9 +2,9 @@
   "result": "cost-per-true-positive",
   "provenance": {
     "generated_by": "evaluate_phase3.py",
-    "generated_at": "2026-12-08T21:59:55+00:00",
+    "generated_at": "2026-12-09T15:16:24+00:00",
     "git": {
-      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
+      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -13,7 +13,7 @@
       "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
     },
     "leakage_gate": {
-      "passed_at": "2026-12-08T20:15:51+00:00",
+      "passed_at": "2026-12-09T13:13:27+00:00",
       "dropped_features": []
     },
     "dataset": {
@@ -38,9 +38,9 @@
       "compute_eur_per_vcpu_hour": 0.05,
       "compute": {
         "seconds": {
-          "A": 959.6,
-          "B": 2801.5,
-          "D": 3500.2
+          "A": 1557.9,
+          "B": 3999.4,
+          "D": 3436.1
         },
         "threads": 6,
         "note": "B includes Arm A's tuning, because its stage one is Arm A's tuned model, and the graph-store structural feature build. Score aggregation time is not included."
@@ -49,7 +49,7 @@
     "formula": "(alerts x analyst cost per alert + compute cost) / true positives in the top k, pooled over the period",
     "by_arm": {
       "A": {
-        "compute_eur": 0.07996666666666669,
+        "compute_eur": 0.12982500000000002,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 615,
@@ -59,11 +59,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 33.17086173441734,
-            "low": 16.585495880758806,
-            "high": 49.75622758807588
+            "central": 33.170942804878045,
+            "low": 16.58557695121951,
+            "high": 49.75630865853658
           },
-          "compute_share_of_cost": 3.919919274695524e-06
+          "compute_share_of_cost": 6.3639300883713876e-06
         },
         "post_shift_test": {
           "alerts": 714,
@@ -74,15 +74,15 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 510.0022847619048,
-            "low": 255.00228476190475,
-            "high": 765.0022847619048
+            "central": 510.0037092857143,
+            "low": 255.00370928571428,
+            "high": 765.0037092857143
           },
-          "compute_share_of_cost": 4.479905233813902e-06
+          "compute_share_of_cost": 7.2730563459641406e-06
         }
       },
       "B": {
-        "compute_eur": 0.23345833333333332,
+        "compute_eur": 0.3332833333333334,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 630,
@@ -92,11 +92,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 32.38132294973545,
-            "low": 16.19084675925926,
-            "high": 48.57179914021164
+            "central": 32.3814814021164,
+            "low": 16.191005211640213,
+            "high": 48.57195759259259
           },
-          "compute_share_of_cost": 1.1443904983252408e-05
+          "compute_share_of_cost": 1.6337151393777434e-05
         },
         "post_shift_test": {
           "alerts": 714,
@@ -107,15 +107,15 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 228.8491469017094,
-            "low": 114.42606997863248,
-            "high": 343.2722238247863
+            "central": 228.85042670940172,
+            "low": 114.42734978632478,
+            "high": 343.27350363247865
           },
-          "compute_share_of_cost": 1.307872717061546e-05
+          "compute_share_of_cost": 1.8670986588497844e-05
         }
       },
       "D": {
-        "compute_eur": 0.2916833333333333,
+        "compute_eur": 0.28634166666666666,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 522,
@@ -125,11 +125,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 39.081018550447,
-            "low": 19.540788665389528,
-            "high": 58.62124843550447
+            "central": 39.08100831736909,
+            "low": 19.54077843231162,
+            "high": 58.62123820242656
           },
-          "compute_share_of_cost": 1.4297998178704144e-05
+          "compute_share_of_cost": 1.403615919262009e-05
         },
         "post_shift_test": {
           "alerts": 714,
@@ -140,11 +140,11 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 595.0097227777777,
-            "low": 297.50972277777777,
-            "high": 892.5097227777777
+            "central": 595.0095447222222,
+            "low": 297.5095447222222,
+            "high": 892.5095447222222
           },
-          "compute_share_of_cost": 1.63405359703828e-05
+          "compute_share_of_cost": 1.604129262611768e-05
         }
       }
     }

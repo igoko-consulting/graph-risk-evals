@@ -2,9 +2,9 @@
   "result": "arm-d-tuning",
   "provenance": {
     "generated_by": "run_arm_d.py",
-    "generated_at": "2026-12-08T21:59:19+00:00",
+    "generated_at": "2026-12-09T15:15:46+00:00",
     "git": {
-      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
+      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -13,7 +13,7 @@
       "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
     },
     "leakage_gate": {
-      "passed_at": "2026-12-08T20:15:51+00:00",
+      "passed_at": "2026-12-09T13:13:27+00:00",
       "dropped_features": []
     },
     "dataset": {
@@ -40,7 +40,7 @@
       4
     ],
     "trials_total": 200,
-    "fit_seconds_total": 3500.2,
+    "fit_seconds_total": 3436.1,
     "cpu_count": 12,
     "omp_num_threads": "6",
     "per_seed": [
@@ -55,8 +55,8 @@
           "class_weight": null
         },
         "best_validation_average_precision": 0.949825565009208,
-        "tuning_fit_seconds": 729.96,
-        "final_fit_seconds": 38.05,
+        "tuning_fit_seconds": 690.22,
+        "final_fit_seconds": 38.96,
         "trials": [
           {
             "config": {
@@ -68,7 +68,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9388719930274969,
-            "fit_seconds": 29.407343625091016
+            "fit_seconds": 25.179438959341496
           },
           {
             "config": {
@@ -80,7 +80,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.932508229483842,
-            "fit_seconds": 28.630715207662433
+            "fit_seconds": 24.660445750225335
           },
           {
             "config": {
@@ -92,7 +92,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9251473976992283,
-            "fit_seconds": 22.384911624714732
+            "fit_seconds": 19.23690125020221
           },
           {
             "config": {
@@ -104,7 +104,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8915695042323816,
-            "fit_seconds": 4.2603576658293605
+            "fit_seconds": 3.791002041194588
           },
           {
             "config": {
@@ -116,7 +116,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9184615924431537,
-            "fit_seconds": 7.5724960416555405
+            "fit_seconds": 6.772386875003576
           },
           {
             "config": {
@@ -128,7 +128,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9266062717572378,
-            "fit_seconds": 23.570420333184302
+            "fit_seconds": 20.08414262533188
           },
           {
             "config": {
@@ -140,7 +140,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9286671468066099,
-            "fit_seconds": 39.12864929204807
+            "fit_seconds": 34.78131758375093
           },
           {
             "config": {
@@ -152,7 +152,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8908682296896345,
-            "fit_seconds": 12.461123833898455
+            "fit_seconds": 11.123136959038675
           },
           {
             "config": {
@@ -164,7 +164,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9099875179305578,
-            "fit_seconds": 14.60013487515971
+            "fit_seconds": 12.80141070811078
           },
           {
             "config": {
@@ -176,7 +176,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9350355210424804,
-            "fit_seconds": 19.25182095821947
+            "fit_seconds": 17.28761487500742
           },
           {
             "config": {
@@ -188,7 +188,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9187210118870691,
-            "fit_seconds": 14.46352079231292
+            "fit_seconds": 13.135228290688246
           },
           {
             "config": {
@@ -200,7 +200,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9404043828100049,
-            "fit_seconds": 12.201719499658793
+            "fit_seconds": 10.745566082652658
           },
           {
             "config": {
@@ -212,7 +212,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.901220780674988,
-            "fit_seconds": 19.700494999997318
+            "fit_seconds": 17.316927750129253
           },
           {
             "config": {
@@ -224,7 +224,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8933783839681784,
-            "fit_seconds": 14.988815791904926
+            "fit_seconds": 13.894980708137155
           },
           {
             "config": {
@@ -236,7 +236,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9060513382139674,
-            "fit_seconds": 16.024318708106875
+            "fit_seconds": 14.256476833019406
           },
           {
             "config": {
@@ -248,7 +248,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9239314726966046,
-            "fit_seconds": 32.822013000026345
+            "fit_seconds": 28.659149499610066
           },
           {
             "config": {
@@ -260,7 +260,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9229064761026078,
-            "fit_seconds": 13.647750708740205
+            "fit_seconds": 11.938083000015467
           },
           {
             "config": {
@@ -272,7 +272,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9166313547156812,
-            "fit_seconds": 20.62690016720444
+            "fit_seconds": 18.28942362498492
           },
           {
             "config": {
@@ -284,7 +284,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.941988884582173,
-            "fit_seconds": 14.684184666723013
+            "fit_seconds": 13.393610707949847
           },
           {
             "config": {
@@ -296,7 +296,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9126932749908516,
-            "fit_seconds": 13.81417683325708
+            "fit_seconds": 13.627289624884725
           },
           {
             "config": {
@@ -308,7 +308,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.949825565009208,
-            "fit_seconds": 37.88491320936009
+            "fit_seconds": 36.96987354243174
           },
           {
             "config": {
@@ -320,7 +320,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9264575404037068,
-            "fit_seconds": 20.952117667067796
+            "fit_seconds": 20.6503785001114
           },
           {
             "config": {
@@ -332,7 +332,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9418935808376575,
-            "fit_seconds": 20.388709334190935
+            "fit_seconds": 20.54969633417204
           },
           {
             "config": {
@@ -344,7 +344,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.89958735835004,
-            "fit_seconds": 14.45014875009656
+            "fit_seconds": 14.52343533327803
           },
           {
             "config": {
@@ -356,7 +356,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9171465029771214,
-            "fit_seconds": 11.204507665708661
+            "fit_seconds": 11.549127332866192
           },
           {
             "config": {
@@ -368,7 +368,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9045555338652838,
-            "fit_seconds": 36.852584125008434
+            "fit_seconds": 37.92261491669342
           },
           {
             "config": {
@@ -380,7 +380,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9221424071402985,
-            "fit_seconds": 4.679224708117545
+            "fit_seconds": 4.732276917435229
           },
           {
             "config": {
@@ -392,7 +392,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9493667542485358,
-            "fit_seconds": 10.77388674998656
+            "fit_seconds": 10.942915249615908
           },
           {
             "config": {
@@ -404,7 +404,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.892478387551223,
-            "fit_seconds": 14.445756957866251
+            "fit_seconds": 14.794886167161167
           },
           {
             "config": {
@@ -416,7 +416,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9421191725728324,
-            "fit_seconds": 13.92178879212588
+            "fit_seconds": 14.315118667203933
           },
           {
             "config": {
@@ -428,7 +428,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9169371668302876,
-            "fit_seconds": 13.16882820893079
+            "fit_seconds": 13.66332249995321
           },
           {
             "config": {
@@ -440,7 +440,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.942889414376764,
-            "fit_seconds": 22.522016708739102
+            "fit_seconds": 23.25824520783499
           },
           {
             "config": {
@@ -452,7 +452,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9314722301580006,
-            "fit_seconds": 22.341984583996236
+            "fit_seconds": 22.46282949997112
           },
           {
             "config": {
@@ -464,7 +464,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9446637415254877,
-            "fit_seconds": 7.8213455830700696
+            "fit_seconds": 7.705146749969572
           },
           {
             "config": {
@@ -476,7 +476,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8776524050934191,
-            "fit_seconds": 11.64200520887971
+            "fit_seconds": 11.30207895906642
           },
           {
             "config": {
@@ -488,7 +488,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9382578932923862,
-            "fit_seconds": 9.04470158368349
+            "fit_seconds": 9.041727667208761
           },
           {
             "config": {
@@ -500,7 +500,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9003382554047783,
-            "fit_seconds": 9.648987374734133
+            "fit_seconds": 9.460636499803513
           },
           {
             "config": {
@@ -512,7 +512,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9483974639405603,
-            "fit_seconds": 11.347035958897322
+            "fit_seconds": 11.31394112482667
           },
           {
             "config": {
@@ -524,7 +524,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9382394281921783,
-            "fit_seconds": 23.613634584005922
+            "fit_seconds": 24.069653834216297
           },
           {
             "config": {
@@ -536,7 +536,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9250712337052774,
-            "fit_seconds": 39.01314162509516
+            "fit_seconds": 40.02056329231709
           }
         ]
       },
@@ -551,8 +551,8 @@
           "class_weight": null
         },
         "best_validation_average_precision": 0.9536484748138022,
-        "tuning_fit_seconds": 644.39,
-        "final_fit_seconds": 15.26,
+        "tuning_fit_seconds": 654.45,
+        "final_fit_seconds": 15.5,
         "trials": [
           {
             "config": {
@@ -564,7 +564,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9536484748138022,
-            "fit_seconds": 14.961948125157505
+            "fit_seconds": 15.510576874949038
           },
           {
             "config": {
@@ -576,7 +576,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8874280129890129,
-            "fit_seconds": 11.688335959333926
+            "fit_seconds": 11.755161250010133
           },
           {
             "config": {
@@ -588,7 +588,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9272338464996447,
-            "fit_seconds": 4.34483908303082
+            "fit_seconds": 4.427635500207543
           },
           {
             "config": {
@@ -600,7 +600,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9281396597145904,
-            "fit_seconds": 21.524959875270724
+            "fit_seconds": 21.974215916357934
           },
           {
             "config": {
@@ -612,7 +612,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9081459802621835,
-            "fit_seconds": 15.98055116692558
+            "fit_seconds": 16.58261787518859
           },
           {
             "config": {
@@ -624,7 +624,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9118085204928166,
-            "fit_seconds": 11.055107084102929
+            "fit_seconds": 11.402392624877393
           },
           {
             "config": {
@@ -636,7 +636,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8992791993756482,
-            "fit_seconds": 18.177872749976814
+            "fit_seconds": 18.65823462512344
           },
           {
             "config": {
@@ -648,7 +648,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9049799776775599,
-            "fit_seconds": 13.114163958001882
+            "fit_seconds": 13.420194750186056
           },
           {
             "config": {
@@ -660,7 +660,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9241236160265651,
-            "fit_seconds": 6.608386582694948
+            "fit_seconds": 6.732533750124276
           },
           {
             "config": {
@@ -672,7 +672,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9287925518846211,
-            "fit_seconds": 12.146355375181884
+            "fit_seconds": 12.473253417294472
           },
           {
             "config": {
@@ -684,7 +684,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9064412366676251,
-            "fit_seconds": 14.901548291090876
+            "fit_seconds": 15.420497624669224
           },
           {
             "config": {
@@ -696,7 +696,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9260274619444864,
-            "fit_seconds": 26.699598541948944
+            "fit_seconds": 27.377124041784555
           },
           {
             "config": {
@@ -708,7 +708,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8329838144398153,
-            "fit_seconds": 9.266983875073493
+            "fit_seconds": 9.670459957793355
           },
           {
             "config": {
@@ -720,7 +720,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9327559062094088,
-            "fit_seconds": 35.146755875088274
+            "fit_seconds": 33.62485975027084
           },
           {
             "config": {
@@ -732,7 +732,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9376548540404878,
-            "fit_seconds": 12.472506707999855
+            "fit_seconds": 12.042705624829978
           },
           {
             "config": {
@@ -744,7 +744,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9391291739191979,
-            "fit_seconds": 6.714449333958328
+            "fit_seconds": 6.27971174987033
           },
           {
             "config": {
@@ -756,7 +756,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9371411549411003,
-            "fit_seconds": 22.04031154187396
+            "fit_seconds": 23.352789499796927
           },
           {
             "config": {
@@ -768,7 +768,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9157704209866819,
-            "fit_seconds": 12.30757583398372
+            "fit_seconds": 13.297053792048246
           },
           {
             "config": {
@@ -780,7 +780,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9422858460493497,
-            "fit_seconds": 6.928269332740456
+            "fit_seconds": 8.631780666764826
           },
           {
             "config": {
@@ -792,7 +792,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9463063616475831,
-            "fit_seconds": 12.965150041040033
+            "fit_seconds": 13.525231207720935
           },
           {
             "config": {
@@ -804,7 +804,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8924149262366211,
-            "fit_seconds": 12.172555374912918
+            "fit_seconds": 12.532389749772847
           },
           {
             "config": {
@@ -816,7 +816,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.939952258310401,
-            "fit_seconds": 13.148659292142838
+            "fit_seconds": 13.54963874956593
           },
           {
             "config": {
@@ -828,7 +828,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9412949355378694,
-            "fit_seconds": 12.585464958101511
+            "fit_seconds": 12.721509583760053
           },
           {
             "config": {
@@ -840,7 +840,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9417135108023054,
-            "fit_seconds": 21.51610212493688
+            "fit_seconds": 21.576118083205074
           },
           {
             "config": {
@@ -852,7 +852,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9155403753205779,
-            "fit_seconds": 39.84884316613898
+            "fit_seconds": 40.577156875282526
           },
           {
             "config": {
@@ -864,7 +864,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.931279966313401,
-            "fit_seconds": 5.428211166989058
+            "fit_seconds": 5.681672750040889
           },
           {
             "config": {
@@ -876,7 +876,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9433381124631108,
-            "fit_seconds": 8.84879545820877
+            "fit_seconds": 8.907305124681443
           },
           {
             "config": {
@@ -888,7 +888,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9531434096271966,
-            "fit_seconds": 27.085500166751444
+            "fit_seconds": 25.27272625034675
           },
           {
             "config": {
@@ -900,7 +900,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8301280601390251,
-            "fit_seconds": 5.254298000130802
+            "fit_seconds": 5.393982750363648
           },
           {
             "config": {
@@ -912,7 +912,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.886155276700467,
-            "fit_seconds": 5.873143707867712
+            "fit_seconds": 5.963913999963552
           },
           {
             "config": {
@@ -924,7 +924,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.948341283134516,
-            "fit_seconds": 32.79598149983212
+            "fit_seconds": 32.994151207618415
           },
           {
             "config": {
@@ -936,7 +936,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.868125243060388,
-            "fit_seconds": 10.60281025012955
+            "fit_seconds": 11.080675416160375
           },
           {
             "config": {
@@ -948,7 +948,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9369364928610483,
-            "fit_seconds": 25.243178457953036
+            "fit_seconds": 25.720047042239457
           },
           {
             "config": {
@@ -960,7 +960,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.919620692600082,
-            "fit_seconds": 18.817891790997237
+            "fit_seconds": 19.509903625119478
           },
           {
             "config": {
@@ -972,7 +972,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8983366200682404,
-            "fit_seconds": 20.971251083072275
+            "fit_seconds": 21.641590957995504
           },
           {
             "config": {
@@ -984,7 +984,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8975361723310953,
-            "fit_seconds": 23.331231124699116
+            "fit_seconds": 24.187701291870326
           },
           {
             "config": {
@@ -996,7 +996,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9420320362372601,
-            "fit_seconds": 11.381885250099003
+            "fit_seconds": 11.571929458994418
           },
           {
             "config": {
@@ -1008,7 +1008,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9297801612504641,
-            "fit_seconds": 17.908476250246167
+            "fit_seconds": 18.31310737505555
           },
           {
             "config": {
@@ -1020,7 +1020,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9224344542804361,
-            "fit_seconds": 20.99161445815116
+            "fit_seconds": 21.193114624824375
           },
           {
             "config": {
@@ -1032,7 +1032,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9050768790445015,
-            "fit_seconds": 21.53900675009936
+            "fit_seconds": 19.906255000270903
           }
         ]
       },
@@ -1047,8 +1047,8 @@
           "class_weight": null
         },
         "best_validation_average_precision": 0.9493048901687904,
-        "tuning_fit_seconds": 651.09,
-        "final_fit_seconds": 15.87,
+        "tuning_fit_seconds": 640.04,
+        "final_fit_seconds": 16.38,
         "trials": [
           {
             "config": {
@@ -1060,7 +1060,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9193486053133282,
-            "fit_seconds": 18.01190929207951
+            "fit_seconds": 18.20972333336249
           },
           {
             "config": {
@@ -1072,7 +1072,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9493048901687904,
-            "fit_seconds": 16.086385500151664
+            "fit_seconds": 16.37008162494749
           },
           {
             "config": {
@@ -1084,7 +1084,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9066650035785826,
-            "fit_seconds": 12.37190708424896
+            "fit_seconds": 11.896340084262192
           },
           {
             "config": {
@@ -1096,7 +1096,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9183869455128179,
-            "fit_seconds": 36.20775445876643
+            "fit_seconds": 36.93802274996415
           },
           {
             "config": {
@@ -1108,7 +1108,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9032358102712866,
-            "fit_seconds": 13.055938999634236
+            "fit_seconds": 13.257307374849916
           },
           {
             "config": {
@@ -1120,7 +1120,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9448414680029239,
-            "fit_seconds": 16.73898316733539
+            "fit_seconds": 17.046182458288968
           },
           {
             "config": {
@@ -1132,7 +1132,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9194900026420506,
-            "fit_seconds": 18.346122541930526
+            "fit_seconds": 18.700780250132084
           },
           {
             "config": {
@@ -1144,7 +1144,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9395761291000149,
-            "fit_seconds": 23.847042832989246
+            "fit_seconds": 23.758121999911964
           },
           {
             "config": {
@@ -1156,7 +1156,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.945181526873432,
-            "fit_seconds": 15.186919041909277
+            "fit_seconds": 15.556668958161026
           },
           {
             "config": {
@@ -1168,7 +1168,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9073557701688522,
-            "fit_seconds": 13.029731791932136
+            "fit_seconds": 13.283360125031322
           },
           {
             "config": {
@@ -1180,7 +1180,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9231569732705458,
-            "fit_seconds": 12.100852833129466
+            "fit_seconds": 12.342564208433032
           },
           {
             "config": {
@@ -1192,7 +1192,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9002708171275431,
-            "fit_seconds": 7.802711958065629
+            "fit_seconds": 7.96863374998793
           },
           {
             "config": {
@@ -1204,7 +1204,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9214405075867055,
-            "fit_seconds": 12.87711950019002
+            "fit_seconds": 12.685469625052065
           },
           {
             "config": {
@@ -1216,7 +1216,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9182504534759398,
-            "fit_seconds": 20.210931291803718
+            "fit_seconds": 20.07851995807141
           },
           {
             "config": {
@@ -1228,7 +1228,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.7407017196013876,
-            "fit_seconds": 5.680887583643198
+            "fit_seconds": 5.3163054580800235
           },
           {
             "config": {
@@ -1240,7 +1240,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9186686713332775,
-            "fit_seconds": 14.063047375064343
+            "fit_seconds": 13.64318758295849
           },
           {
             "config": {
@@ -1252,7 +1252,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.92565569731429,
-            "fit_seconds": 33.01001212466508
+            "fit_seconds": 32.33470670925453
           },
           {
             "config": {
@@ -1264,7 +1264,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8886209285932244,
-            "fit_seconds": 12.962575041688979
+            "fit_seconds": 12.975181334186345
           },
           {
             "config": {
@@ -1276,7 +1276,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9457161714789302,
-            "fit_seconds": 18.937635459005833
+            "fit_seconds": 19.093482166994363
           },
           {
             "config": {
@@ -1288,7 +1288,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8819637222738841,
-            "fit_seconds": 13.819536000024527
+            "fit_seconds": 13.862981625366956
           },
           {
             "config": {
@@ -1300,7 +1300,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.924061913338019,
-            "fit_seconds": 23.339401291217655
+            "fit_seconds": 23.891033082734793
           },
           {
             "config": {
@@ -1312,7 +1312,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9439363151312887,
-            "fit_seconds": 21.7172303753905
+            "fit_seconds": 21.707548667211086
           },
           {
             "config": {
@@ -1324,7 +1324,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9296535138552993,
-            "fit_seconds": 16.32652908284217
+            "fit_seconds": 15.732054624706507
           },
           {
             "config": {
@@ -1336,7 +1336,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9471494379731359,
-            "fit_seconds": 12.169837915804237
+            "fit_seconds": 11.43677733419463
           },
           {
             "config": {
@@ -1348,7 +1348,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9363084487603759,
-            "fit_seconds": 27.190646292176098
+            "fit_seconds": 25.312631708569825
           },
           {
             "config": {
@@ -1360,7 +1360,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8987720971774052,
-            "fit_seconds": 10.326358458958566
+            "fit_seconds": 9.5479393331334
           },
           {
             "config": {
@@ -1372,7 +1372,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9330003980004938,
-            "fit_seconds": 4.614324999973178
+            "fit_seconds": 4.296363666653633
           },
           {
             "config": {
@@ -1384,7 +1384,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9061376336472333,
-            "fit_seconds": 11.150678084231913
+            "fit_seconds": 10.380915833171457
           },
           {
             "config": {
@@ -1396,7 +1396,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9279754685484817,
-            "fit_seconds": 34.97444787528366
+            "fit_seconds": 32.44663591589779
           },
           {
             "config": {
@@ -1408,7 +1408,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9126299813042105,
-            "fit_seconds": 21.50200637523085
+            "fit_seconds": 20.105607375036925
           },
           {
             "config": {
@@ -1420,7 +1420,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9252104069126774,
-            "fit_seconds": 15.79309945832938
+            "fit_seconds": 15.063586042262614
           },
           {
             "config": {
@@ -1432,7 +1432,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8994460472605221,
-            "fit_seconds": 13.597709499765188
+            "fit_seconds": 13.16133620776236
           },
           {
             "config": {
@@ -1444,7 +1444,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8954587712138657,
-            "fit_seconds": 9.535341791808605
+            "fit_seconds": 9.286094707902521
           },
           {
             "config": {
@@ -1456,7 +1456,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9048133131096536,
-            "fit_seconds": 8.977733624633402
+            "fit_seconds": 8.592899708077312
           },
           {
             "config": {
@@ -1468,7 +1468,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9195642060476109,
-            "fit_seconds": 12.331132458057255
+            "fit_seconds": 11.398474417161196
           },
           {
             "config": {
@@ -1480,7 +1480,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9448641117928458,
-            "fit_seconds": 18.39719941606745
+            "fit_seconds": 17.489247417077422
           },
           {
             "config": {
@@ -1492,7 +1492,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.902574858834649,
-            "fit_seconds": 14.694795332849026
+            "fit_seconds": 14.752629375085235
           },
           {
             "config": {
@@ -1504,7 +1504,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9448740759489657,
-            "fit_seconds": 16.13019333407283
+            "fit_seconds": 16.353028541896492
           },
           {
             "config": {
@@ -1516,7 +1516,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9249388526919511,
-            "fit_seconds": 13.418229958042502
+            "fit_seconds": 13.757244999986142
           },
           {
             "config": {
@@ -1528,7 +1528,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.895464699975252,
-            "fit_seconds": 10.550856499932706
+            "fit_seconds": 10.014961165841669
           }
         ]
       },
@@ -1543,8 +1543,8 @@
           "class_weight": null
         },
         "best_validation_average_precision": 0.9505024077536697,
-        "tuning_fit_seconds": 620.66,
-        "final_fit_seconds": 21.6,
+        "tuning_fit_seconds": 623.4,
+        "final_fit_seconds": 21.95,
         "trials": [
           {
             "config": {
@@ -1556,7 +1556,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8981254567039353,
-            "fit_seconds": 12.50827033398673
+            "fit_seconds": 12.760169375222176
           },
           {
             "config": {
@@ -1568,7 +1568,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.893384830950593,
-            "fit_seconds": 12.251617041882128
+            "fit_seconds": 12.351332707796246
           },
           {
             "config": {
@@ -1580,7 +1580,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8416533153168305,
-            "fit_seconds": 5.365361250005662
+            "fit_seconds": 5.358657083008438
           },
           {
             "config": {
@@ -1592,7 +1592,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.888323856156891,
-            "fit_seconds": 11.587755167391151
+            "fit_seconds": 11.88118112506345
           },
           {
             "config": {
@@ -1604,7 +1604,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.907294147152743,
-            "fit_seconds": 18.589584874920547
+            "fit_seconds": 18.883373124990612
           },
           {
             "config": {
@@ -1616,7 +1616,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8731394702915458,
-            "fit_seconds": 7.155641624704003
+            "fit_seconds": 6.8246378330513835
           },
           {
             "config": {
@@ -1628,7 +1628,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8546223703927861,
-            "fit_seconds": 13.783527667168528
+            "fit_seconds": 13.19285966688767
           },
           {
             "config": {
@@ -1640,7 +1640,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8747064799144788,
-            "fit_seconds": 11.74907650006935
+            "fit_seconds": 11.250335707794875
           },
           {
             "config": {
@@ -1652,7 +1652,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.936799986948069,
-            "fit_seconds": 7.684473041910678
+            "fit_seconds": 7.667540750000626
           },
           {
             "config": {
@@ -1664,7 +1664,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9492770359518921,
-            "fit_seconds": 37.63920687511563
+            "fit_seconds": 38.06174958264455
           },
           {
             "config": {
@@ -1676,7 +1676,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9411686508838089,
-            "fit_seconds": 32.91319870809093
+            "fit_seconds": 33.33557954104617
           },
           {
             "config": {
@@ -1688,7 +1688,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9417865914401716,
-            "fit_seconds": 20.09591120807454
+            "fit_seconds": 20.29558983305469
           },
           {
             "config": {
@@ -1700,7 +1700,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9341688183790285,
-            "fit_seconds": 21.27001016587019
+            "fit_seconds": 21.10807029204443
           },
           {
             "config": {
@@ -1712,7 +1712,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8677880372019368,
-            "fit_seconds": 9.134140207897872
+            "fit_seconds": 8.787577833049
           },
           {
             "config": {
@@ -1724,7 +1724,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.888278482628978,
-            "fit_seconds": 10.72518758289516
+            "fit_seconds": 10.843998583033681
           },
           {
             "config": {
@@ -1736,7 +1736,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8891082830689968,
-            "fit_seconds": 10.172647959087044
+            "fit_seconds": 9.903122541960329
           },
           {
             "config": {
@@ -1748,7 +1748,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9388865841848906,
-            "fit_seconds": 19.884784624911845
+            "fit_seconds": 19.78439208306372
           },
           {
             "config": {
@@ -1760,7 +1760,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8800759510176737,
-            "fit_seconds": 9.960437499918044
+            "fit_seconds": 9.980389040894806
           },
           {
             "config": {
@@ -1772,7 +1772,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8668845073885455,
-            "fit_seconds": 7.589123583864421
+            "fit_seconds": 7.56515745818615
           },
           {
             "config": {
@@ -1784,7 +1784,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9386760726724155,
-            "fit_seconds": 34.881807915866375
+            "fit_seconds": 35.174341250211
           },
           {
             "config": {
@@ -1796,7 +1796,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8854170944320505,
-            "fit_seconds": 12.193672874942422
+            "fit_seconds": 12.231928125023842
           },
           {
             "config": {
@@ -1808,7 +1808,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9271825165901173,
-            "fit_seconds": 11.092035166919231
+            "fit_seconds": 11.25811158400029
           },
           {
             "config": {
@@ -1820,7 +1820,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9182994514444,
-            "fit_seconds": 8.120021915994585
+            "fit_seconds": 8.223232040647417
           },
           {
             "config": {
@@ -1832,7 +1832,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.7789237664796909,
-            "fit_seconds": 6.509939542040229
+            "fit_seconds": 6.719770041294396
           },
           {
             "config": {
@@ -1844,7 +1844,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9382258608245401,
-            "fit_seconds": 21.597094957716763
+            "fit_seconds": 22.06305408384651
           },
           {
             "config": {
@@ -1856,7 +1856,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8909890341256078,
-            "fit_seconds": 11.26923375017941
+            "fit_seconds": 11.573200666811317
           },
           {
             "config": {
@@ -1868,7 +1868,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9309206918180792,
-            "fit_seconds": 15.253126666415483
+            "fit_seconds": 15.129228875041008
           },
           {
             "config": {
@@ -1880,7 +1880,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9497317724243902,
-            "fit_seconds": 30.916916667018086
+            "fit_seconds": 31.3763052909635
           },
           {
             "config": {
@@ -1892,7 +1892,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9307973922344643,
-            "fit_seconds": 14.39647241588682
+            "fit_seconds": 14.822989542037249
           },
           {
             "config": {
@@ -1904,7 +1904,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9407557237656052,
-            "fit_seconds": 11.451221792027354
+            "fit_seconds": 11.522065083961934
           },
           {
             "config": {
@@ -1916,7 +1916,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9505024077536697,
-            "fit_seconds": 21.779822832904756
+            "fit_seconds": 22.014575249981135
           },
           {
             "config": {
@@ -1928,7 +1928,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9169233704192182,
-            "fit_seconds": 9.527408166322857
+            "fit_seconds": 9.949815707746893
           },
           {
             "config": {
@@ -1940,7 +1940,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9404694550160978,
-            "fit_seconds": 38.03941445844248
+            "fit_seconds": 36.840670791920274
           },
           {
             "config": {
@@ -1952,7 +1952,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.929570044071952,
-            "fit_seconds": 22.631540833041072
+            "fit_seconds": 22.74186774995178
           },
           {
             "config": {
@@ -1964,7 +1964,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9459723919773976,
-            "fit_seconds": 22.385434875264764
+            "fit_seconds": 23.0774569590576
           },
           {
             "config": {
@@ -1976,7 +1976,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8855235435533783,
-            "fit_seconds": 14.271656125318259
+            "fit_seconds": 14.40401095803827
           },
           {
             "config": {
@@ -1988,7 +1988,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9295706885830082,
-            "fit_seconds": 6.051344207953662
+            "fit_seconds": 6.072896332945675
           },
           {
             "config": {
@@ -2000,7 +2000,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8554345309542255,
-            "fit_seconds": 11.768596999812871
+            "fit_seconds": 11.810386209283024
           },
           {
             "config": {
@@ -2012,7 +2012,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9038220391899512,
-            "fit_seconds": 12.089742208831012
+            "fit_seconds": 12.13583091692999
           },
           {
             "config": {
@@ -2024,7 +2024,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8035364636133298,
-            "fit_seconds": 4.368869166821241
+            "fit_seconds": 4.42299066670239
           }
         ]
       },
@@ -2039,8 +2039,8 @@
           "class_weight": null
         },
         "best_validation_average_precision": 0.9540016955612084,
-        "tuning_fit_seconds": 739.55,
-        "final_fit_seconds": 23.78,
+        "tuning_fit_seconds": 712.42,
+        "final_fit_seconds": 22.8,
         "trials": [
           {
             "config": {
@@ -2052,7 +2052,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9451791110905909,
-            "fit_seconds": 38.34961541602388
+            "fit_seconds": 39.03153608413413
           },
           {
             "config": {
@@ -2064,7 +2064,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9002290223779489,
-            "fit_seconds": 17.8358791670762
+            "fit_seconds": 18.556535833049566
           },
           {
             "config": {
@@ -2076,7 +2076,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9179527652308886,
-            "fit_seconds": 10.434004082810134
+            "fit_seconds": 10.712710999883711
           },
           {
             "config": {
@@ -2088,7 +2088,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.934333424514785,
-            "fit_seconds": 27.16323933424428
+            "fit_seconds": 27.74314395757392
           },
           {
             "config": {
@@ -2100,7 +2100,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9373313683995612,
-            "fit_seconds": 8.989278958179057
+            "fit_seconds": 9.299857874866575
           },
           {
             "config": {
@@ -2112,7 +2112,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9038131303660376,
-            "fit_seconds": 20.956865458283573
+            "fit_seconds": 21.767752000130713
           },
           {
             "config": {
@@ -2124,7 +2124,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9189614892885288,
-            "fit_seconds": 22.892692417372018
+            "fit_seconds": 23.745040374808013
           },
           {
             "config": {
@@ -2136,7 +2136,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9285340559893026,
-            "fit_seconds": 23.46787895821035
+            "fit_seconds": 22.949380416888744
           },
           {
             "config": {
@@ -2148,7 +2148,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9012144131716557,
-            "fit_seconds": 9.893443250097334
+            "fit_seconds": 9.18124070810154
           },
           {
             "config": {
@@ -2160,7 +2160,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9402889785991102,
-            "fit_seconds": 24.58363787503913
+            "fit_seconds": 24.53736275015399
           },
           {
             "config": {
@@ -2172,7 +2172,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9024400434061332,
-            "fit_seconds": 15.113587582949549
+            "fit_seconds": 15.319064791779965
           },
           {
             "config": {
@@ -2184,7 +2184,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9258110269395395,
-            "fit_seconds": 11.729646541643888
+            "fit_seconds": 12.170916666276753
           },
           {
             "config": {
@@ -2196,7 +2196,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9230960634753342,
-            "fit_seconds": 13.596888541709632
+            "fit_seconds": 13.945518750231713
           },
           {
             "config": {
@@ -2208,7 +2208,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9258935295015499,
-            "fit_seconds": 35.91363620804623
+            "fit_seconds": 36.446799125056714
           },
           {
             "config": {
@@ -2220,7 +2220,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9056622531271027,
-            "fit_seconds": 8.581938332878053
+            "fit_seconds": 8.834779041819274
           },
           {
             "config": {
@@ -2232,7 +2232,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9540016955612084,
-            "fit_seconds": 25.403255084063858
+            "fit_seconds": 24.027937791775912
           },
           {
             "config": {
@@ -2244,7 +2244,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9084028004166822,
-            "fit_seconds": 14.662176207639277
+            "fit_seconds": 13.510915624909103
           },
           {
             "config": {
@@ -2256,7 +2256,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9071197742302627,
-            "fit_seconds": 11.728665249887854
+            "fit_seconds": 11.075698374770582
           },
           {
             "config": {
@@ -2268,7 +2268,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.893984605100005,
-            "fit_seconds": 12.659659749828279
+            "fit_seconds": 11.843936291057616
           },
           {
             "config": {
@@ -2280,7 +2280,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9398802899910378,
-            "fit_seconds": 12.69066858291626
+            "fit_seconds": 11.814922375138849
           },
           {
             "config": {
@@ -2292,7 +2292,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8980061239520876,
-            "fit_seconds": 11.905302582774311
+            "fit_seconds": 12.463605375029147
           },
           {
             "config": {
@@ -2304,7 +2304,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9004055219211826,
-            "fit_seconds": 10.390356999821961
+            "fit_seconds": 10.338430291973054
           },
           {
             "config": {
@@ -2316,7 +2316,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9032240527711826,
-            "fit_seconds": 16.8409356251359
+            "fit_seconds": 16.83493254194036
           },
           {
             "config": {
@@ -2328,7 +2328,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8915529953799216,
-            "fit_seconds": 5.12928658304736
+            "fit_seconds": 4.660236583091319
           },
           {
             "config": {
@@ -2340,7 +2340,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9016859065712254,
-            "fit_seconds": 15.876089666970074
+            "fit_seconds": 15.79303912492469
           },
           {
             "config": {
@@ -2352,7 +2352,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9489578487707179,
-            "fit_seconds": 32.917606165632606
+            "fit_seconds": 32.30343933403492
           },
           {
             "config": {
@@ -2364,7 +2364,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9408479829379169,
-            "fit_seconds": 19.00860254233703
+            "fit_seconds": 18.836060042027384
           },
           {
             "config": {
@@ -2376,7 +2376,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9370733239637915,
-            "fit_seconds": 20.074302124790847
+            "fit_seconds": 18.400493749883026
           },
           {
             "config": {
@@ -2388,7 +2388,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9356118151717833,
-            "fit_seconds": 26.544149457942694
+            "fit_seconds": 24.763323791790754
           },
           {
             "config": {
@@ -2400,7 +2400,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9130496736569598,
-            "fit_seconds": 11.427177499979734
+            "fit_seconds": 10.044259458780289
           },
           {
             "config": {
@@ -2412,7 +2412,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9033029373004505,
-            "fit_seconds": 34.17977887485176
+            "fit_seconds": 29.80782112525776
           },
           {
             "config": {
@@ -2424,7 +2424,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8973564228457322,
-            "fit_seconds": 17.995326416101307
+            "fit_seconds": 15.374947541859001
           },
           {
             "config": {
@@ -2436,7 +2436,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9484300770581494,
-            "fit_seconds": 35.32507950020954
+            "fit_seconds": 30.978588041849434
           },
           {
             "config": {
@@ -2448,7 +2448,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9265694699294637,
-            "fit_seconds": 12.153692541643977
+            "fit_seconds": 11.724865834228694
           },
           {
             "config": {
@@ -2460,7 +2460,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.9054021269767056,
-            "fit_seconds": 8.448709999676794
+            "fit_seconds": 7.840101832989603
           },
           {
             "config": {
@@ -2472,7 +2472,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9054780712363962,
-            "fit_seconds": 18.828767249826342
+            "fit_seconds": 16.48319400008768
           },
           {
             "config": {
@@ -2484,7 +2484,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.9317566998622323,
-            "fit_seconds": 36.604086792096496
+            "fit_seconds": 33.57549716671929
           },
           {
             "config": {
@@ -2496,7 +2496,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.8887383137559451,
-            "fit_seconds": 12.508033249992877
+            "fit_seconds": 11.313533458393067
           },
           {
             "config": {
@@ -2508,7 +2508,7 @@
               "class_weight": "balanced"
             },
             "validation_average_precision": 0.848844924151172,
-            "fit_seconds": 13.791670124977827
+            "fit_seconds": 12.421918832696974
           },
           {
             "config": {
@@ -2520,7 +2520,7 @@
               "class_weight": null
             },
             "validation_average_precision": 0.8337571908871367,
-            "fit_seconds": 12.95374779170379
+            "fit_seconds": 11.94721258385107
           }
         ]
       }
