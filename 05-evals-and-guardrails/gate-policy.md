@@ -1,14 +1,12 @@
 # Gate policy
 
-[in review]
-
-What blocks a result, a phase or a publication in this repository, and who can override it. The structure follows the CI gate policy in the AI Evals course (`igoko-consulting/ai-evals`, 04-eval-gates). There is no continuous integration here (deferred in the PRD), so "hard" means the code halts the run, not that a pull request is blocked. Written on 2026-11-22 from the code in `00-build/` and the record; checked against the code and updated on 2026-12-08.
+What blocks a result, a phase or a publication in this repository, and who can override it. The structure follows the CI gate policy in the AI Evals course (`igoko-consulting/ai-evals`, 04-eval-gates). There is no continuous integration here (deferred in the PRD), so "hard" means the code halts the run, not that a pull request is blocked. Written on 2026-11-22 from the code in `00-build/` and the record; checked against the code and updated on 2026-12-08 and 2026-12-09.
 
 ## Gates and their last result
 
 | Check | Method | Gate | Fails when | Last result |
 |---|---|---|---|---|
-| Unit tests | `make test`, which `make all` runs before anything else | Hard | Any test fails | Passed on 2026-12-08 |
+| Unit tests | `make test`, which `make all` runs before anything else | Hard | Any test fails | Passed on 2026-12-09 |
 | Gate 1, the pre-registration | `00-build/prereg_gate.py`: SHA-256 of `01-the-bet/pre-registration.md` against the same file in the commit tagged `prereg-v1`, run by `results_io.write_result` before every write to `results/` | Hard | The hashes differ; the tag is missing or not annotated; the file is missing | Every result file records the tag commit and the hash it matched |
 | Data checksums and load contract | `loaders/elliptic.py` checks the three CSV files against pinned SHA-256 values, whichever source they came from; `loaders/contract.py` checks the tables, the feature groups and the counts against the PRD | Hard | A checksum differs; a feature group holds an identifier or the time step; a count or label share is outside the PRD's tolerance | Passed on 2026-12-08: the Kaggle copy matched every pinned checksum (`change_log.md`, 2026-12-08, the Kaggle route confirmed) |
 | Gate 2, leakage | `00-build/leakage_gate.py` runs the future-edge, label-shuffle and own-label tests; `results_io.py` refuses any feature-derived result unless the gate passed at the current commit, on the same data | Hard | Any feature moves beyond the tolerance under the future-edge or label-shuffle test; Arm D's reference scores move; the shuffle changed no label, so tested nothing; the gate ran at another commit or on other data | Passed; nothing dropped (`results/leakage-tests.json`) |

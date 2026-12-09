@@ -1,7 +1,5 @@
 # Ship or hold: the Phase 4 gate
 
-[in review]
-
 > **Decision: HOLD**, until the author's review is done. Recommended on 2026-11-22 and brought up to date on 2026-12-09; the decision is the author's.
 
 The form follows the ship-hold memo in the AI Evals course (`igoko-consulting/ai-evals`, 06-culture), under the rules in [gate-policy.md](gate-policy.md). "Ship" here means the author signs off Phase 4 and the write-up loses its `[in review]` markers. The results are already public.
@@ -12,7 +10,7 @@ Hold the Phase 4 sign-off until the author has edited every item marked `[in rev
 
 ## The arguments
 
-1. **The numbers are ready; the words are not.** Every result passed Gate 1 and Gate 2, and a clean-clone rerun at commit `b59fcc4`, the current pipeline code, reproduced every non-timing figure within the stated tolerance. The code changes since the results were written, including the red line 4 guards in the arms' selection code, moved no result. The prose that interprets the numbers is marked `[in review]`, and the README tells readers so.
+1. **The numbers are ready; the words are not.** Every result passed Gate 1 and Gate 2, and a clean-clone rerun at commit `b59fcc4`, the current pipeline code, reproduced every non-timing figure within the stated tolerance. The code changes since the results were written, including the red line 4 guards in the arms' selection code, moved no result. The README's findings were accepted on 2026-12-09; the pages that interpret them further are still marked `[in review]`, and the README tells readers so.
 2. **The evidence chains are checked for truth, and a sample is now scored for usefulness.** Every fact in them was recomputed in SQL and none disagreed. Whether a chain is true and sufficient is checked by rule; whether it is actionable is a judgement, scored on a seeded sample by the author, two models and a peer who saw no other scorer's answers. The author's answers were finalised after the models' replies had been seen, so the pairs with the peer are the independent ones (`change_log.md`, 2026-12-08). Agreement is raw and on a small sample, so it suggests whether the chains would serve an investigator and does not demonstrate it ([judge-calibration.md](judge-calibration.md)).
 3. **Holding costs little.** This is a learning project with no user waiting on a release. The results are public and reproduce; what the hold delays is the claim that the write-up is final.
 
@@ -34,7 +32,7 @@ The author, in this order:
 | Evidence-chain facts | All recomputed in SQL; none disagreed | README, Evidence chains |
 | Evidence-chain usefulness | Scored by the author, two models and a peer; raw agreement on a small sample, so it suggests and does not demonstrate | `results/evidence-chain-review.json` |
 | Independence of the author's answers | Not independent of the models' replies; recorded as a correction | `change_log.md`, correction of 2026-12-08 |
-| Author's edit of the write-up | Open | Items marked `[in review]` |
+| Author's edit of the write-up | Open: accepted on 2026-12-09, the README's four findings, this memo and the gate policy; the other page-level items remain | Items marked `[in review]`; `change_log.md`, 2026-12-09 |
 
 **Closed on 2026-12-08:** the Kaggle route ran from a fresh clone, and the publisher's copy matched the checksums pinned from the mirror (`04-the-data/NOTES.md`). The evidence-chain sample was scored, and checked against the README's claims about the chains, which say only that the review suggests they would serve an investigator; that check found no contradiction.
 
@@ -46,4 +44,4 @@ A reader would take draft interpretation as the author's considered view. That c
 
 ## What would change the decision
 
-Both blocking items closed and a clean-clone check that leaves the tree unchanged: ship. A failed reproduction, or a scored sample that contradicts a published claim, keeps it held and is recorded in `change_log.md`.
+Every `[in review]` item edited or accepted, and no code that writes a result changed since the clean-clone rerun at `b59fcc4`: ship. A failed reproduction after such a change, or a scored sample that contradicts a published claim, keeps it held and is recorded in `change_log.md`.
