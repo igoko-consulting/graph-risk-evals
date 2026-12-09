@@ -13,7 +13,7 @@ Every failure found in this repository so far, grouped by mode, ranked, and trac
 |---|---|---|---|---|
 | 1 | Contaminated baseline | Invalidating | One of two model reviewers of PRD v1 | It would have made H1 wrong by construction and every graph-against-baseline comparison meaningless |
 | 2 | Label-derived leakage | Invalidating | The same reviewer | It would have inflated Arm B's score and voided the comparison |
-| 3 | A gate weaker than its rule | Weakening | Independent audit, after publication | The only weakening failure that reached shipped code: Gate 2 claimed more than it enforced |
+| 3 | A gate weaker than its rule | Weakening | Independent audit, after publication | The worst failure that reached shipped code: Gate 2 claimed more than it enforced, and the published run passed only because no feature happened to move |
 
 ## #1 risk: impact statement
 
@@ -33,6 +33,7 @@ Every failure found in this repository so far, grouped by mode, ranked, and trac
 | Undefined review rubric | The evidence-chain rubric came from the PRD without definitions, and the chain template decided two of its three answers, so agreement on those would show only that a scorer can read the template | Weakening | Checking the draft definitions against the chain template, before any chain was scored | Definitions in `00-build/evidence_review.py`; true and sufficient filled by rule and reported as rule-based checks | `change_log.md`, 2026-12-08 definitions and rule-based entries |
 | A record claiming independence it lacked | The decision log said the author's actionable answers were fixed before either model's reply was seen; they were finalised after both | Weakening | The author, asked how the answers were made; the file times confirmed it | Each agreement pair records whether it is independent; a blind peer scored the sample | `change_log.md`, 2026-12-08 correction |
 | Pasted answers out of line | The peer's first answers, pasted as columns, had lost one row within rows 13 to 17, so every later answer sat against the wrong chain | Weakening, caught before any result | The rule-based sufficient column, which no longer matched the chain text | A filled sheet's chain text is checked row by row; pasted columns are still checked only through the sufficient column | `change_log.md`, 2026-12-08, the peer's scores |
+| A gate blind to infinite values | An infinite feature value at the same transaction in both runs made Gate 2's difference measure NaN, which never exceeds the tolerance, so a real move elsewhere in that feature would have passed. Latent: no current feature can be infinite | Weakening, latent | Writing Gate 2's first unit tests | `max_diff` counts equal values as no change; `tests/test_leakage_gate_decision.py` | `change_log.md`, 2026-12-09 Gate 2 entry |
 | Figures typed by hand | Assumptions, counts and settings were typed into prose, where they could drift from the run | Presentation | Independent audit | Value spans and generated blocks filled from `results/`; the renderer refuses to claim equal tuning if the arms differ | `change_log.md`, 2026-11-20 audit fixes |
 | Text claiming more than the code | The README said no result is written if any test fails; k was described as computed from the wrong steps; a smoke-run disclosure understated what was known | Presentation | Independent audit and its review | Corrected text, and caveats placed beside each claim | `change_log.md`, 2026-11-20 audit follow-up and its review |
 | Exact claims that do not reproduce | Values below the leakage tolerance differ between identical runs, so a claim of exactly zero movement would not survive a rerun | Presentation | Overnight clean-clone rerun | The leakage sentence always states the tolerance | Commits `48b2fdf` and `8970cd1` |
@@ -53,6 +54,6 @@ Every failure found in this repository so far, grouped by mode, ranked, and trac
 
 - **Review before code caught the worst failures.** The contaminated baseline, label leakage, unclaimed prior work and untestable predictions were found before any code existed.
 - **The audit after publication found weaker guarantees and drifting text, not wrong results.** No audit finding changed a published result (`change_log.md`, 2026-11-20 entries).
-- **Everything found since 2026-11-22 sat in the record, the rubric or the wording, not in a result.** None changed a number, and none was found by a test: each surfaced when a claim was read against the record or the data.
+- **Everything found since 2026-11-22 sat in the record, the rubric or the wording, not in a result.** None changed a number. All but one surfaced when a claim was read against the record or the data; the exception, a latent hole in Gate 2, was found by writing the gate's first unit tests.
 
 What nothing catches yet is in [coverage-matrix.md](coverage-matrix.md).

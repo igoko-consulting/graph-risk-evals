@@ -38,7 +38,11 @@ def max_diff(a: np.ndarray, b: np.ndarray, where: np.ndarray) -> float:
     both_nan = np.isnan(x) & np.isnan(y)
     if (np.isnan(x) != np.isnan(y)).any():
         return float("inf")
-    return float(np.max(np.abs(x[~both_nan] - y[~both_nan]), initial=0.0))
+    x, y = x[~both_nan], y[~both_nan]
+    # inf - inf is NaN, which never exceeds the tolerance and would hide a real move elsewhere, so equal values count
+    # as no change before any difference is taken.
+    with np.errstate(invalid="ignore"):
+        return float(np.max(np.where(x == y, 0.0, np.abs(x - y)), initial=0.0))
 
 
 SCOPING_TESTS = ("future_edge_max_change_earlier_steps", "label_shuffle_max_change")

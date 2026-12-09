@@ -395,3 +395,12 @@ The judge-calibration page warned that raw agreement "will look high even if the
 - **Added after the scores were read.** The page had planned kappa as a possible change; it was made because the warning came true. It changes no score, count or headline criterion. On 30 chains kappa is imprecise and has no interval, which the README says.
 
 The author then accepted the judge-calibration page, so its `[in review]` marker is removed.
+
+## 2026-12-09, Gate 2's decision rule tested, and a hole in it fixed
+
+The coverage matrix's next critical gap, named by the author: Gate 2's decision rule had no unit test, so a change that weakened it again would have passed every test whenever the real features happened not to move.
+
+- **The tests.** `tests/test_leakage_gate_decision.py` pins the rule: any movement beyond the tolerance under the future-edge or label-shuffle test fails the gate and is not dropped; only an own-label move is dropped; tests that tested nothing, or a moved Arm D, fail it; a change that cannot be measured counts as movement. The two tests are named in the test file, not imported, so a gate that stopped checking one fails. The tolerance is pinned too; it was set in code with Gate 2 (`0fb842e`), not in the pre-registration.
+- **Checked by breaking it.** Eight deliberate breaks were each caught: passing despite a moved feature, dropping a moved feature, no longer checking the label shuffle, a looser tolerance, comparing against ten times the tolerance, ignoring Arm D, ignoring tests that tested nothing, and treating an unmeasurable change as none.
+- **A hole found by the tests.** An infinite value at the same transaction in both runs made `max_diff` return NaN, which never exceeds the tolerance, so a real move elsewhere in that feature would have passed. It is latent: the stored structural features hold no infinite or missing value, and the score aggregates are means of probabilities. `max_diff` now counts equal values as no change before taking differences, and a test that fails without the fix pins it.
+- **A rerun.** The fix changes code that writes a result, so under the ship rule a clean-clone run from the fixed commit must reproduce the results before Phase 4 is signed off. It was started the same evening. No result is expected to change.
