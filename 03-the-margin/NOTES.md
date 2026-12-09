@@ -28,8 +28,6 @@ For each arm and each test period:
 
 ## Build days per arm
 
-[in review]
-
 <!-- generated:build-days by 00-build/render_readme.py from results/; do not edit by hand -->
 | Arm | Lab build time, minutes (estimated from git) | Production estimate, engineer-days (modelled) | Basis |
 |---|---|---|---|

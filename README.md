@@ -12,7 +12,7 @@ Before the regime shift, adding graph features to a tuned tabular model raised p
 **Decision, for this Bitcoin dataset only: invest in graph-derived features, not graph models.** Costs are modelled, not measured. Nothing here transfers to payments without the account-level data this dataset lacks. Sources: `results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`.
 <!-- end generated:answer -->
 
-> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. Still with the author: reviewing the items marked [in review]. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
+> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. The author reviewed and accepted every item marked [in review] by 2026-12-09; Phase 4 sign-off waits on a clean-clone rerun from the Gate 2 fix. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
 
 ---
 
@@ -41,7 +41,7 @@ If you want to check the work:
 - **One public dataset.** The Elliptic Bitcoin transaction graph: transactions as nodes, anonymised features, and most transactions unlabelled. It is not payments data. Nothing here should be read as a claim about payments without the account-level data this dataset lacks.
 - **What the time box left out, on purpose.** An unsupervised arm, graph algorithms beyond Arm B's features, the interactive threshold explorer, a second dataset, continuous integration and adversarial tests. Each is deferred in the roadmap, not ruled out. See [Phase 5](#planned-extension-phase-5).
 - **What it kept, despite the time box.** Pre-registration, leakage tests and equal tuning for every arm. Dropping any of them would have been quicker, and would have left a result nobody could trust. The price was runtime: the full protocol takes hours rather than the <!-- value:runtime-target-minutes -->30<!-- end value --> minutes the specification targeted.
-- **How to read the drafts.** Text marked [in review] is not yet in its final form. The numbers inside it are generated and final; the wording around them is not.
+- **No drafts remain.** Text was marked [in review] until the author had checked it against the code and `results/`; every such item was edited or accepted by 2026-12-09 (`change_log.md`).
 
 ---
 
@@ -232,7 +232,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 6 | Leakage tests | 2 | Done | `00-build/leakage_gate.py`, `tests/` |
 | 7 | Arm D, GraphSAGE | 3 | Done | `00-build/` |
 | 8 | Label-budget curve | 3 | Done | `results/` |
-| 9 | Cost per true positive | 3 | Done, modelled; build days in review | `03-the-margin/` |
+| 9 | Cost per true positive | 3 | Done, modelled; build days accepted, with the author's production estimates | `03-the-margin/` |
 | 10 | Decision matrix | 4 | Done, generated; accepted on 2026-12-09 | this README |
 | 11 | Evidence chains | 4 | Done; review sample scored | `results/evidence-chains.json` |
 | 12 | Entity resolution note | 4 | Accepted | [`docs/entity-resolution.md`](docs/entity-resolution.md) |
@@ -242,7 +242,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 16 | Static charts | 4 | Done | [`site/charts/`](site/charts/) |
 | 17 | Failure taxonomy, gate policy and coverage matrix | All | Accepted | [`05-evals-and-guardrails/`](05-evals-and-guardrails/) |
 | 18 | Judge calibration for the evidence-chain review | 4 | Accepted; scored by the author, two models and a peer, with chance-corrected agreement | [`05-evals-and-guardrails/judge-calibration.md`](05-evals-and-guardrails/judge-calibration.md) |
-| 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends a hold until the remaining items are reviewed | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
+| 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends a hold until the rerun from the Gate 2 fix reproduces the results | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
 | 20 | Business case, kill criteria and OKRs | All | Accepted | [`02-the-decision/`](02-the-decision/) |
 | 21 | Team charter | All | Accepted | [`docs/team-charter.md`](docs/team-charter.md) |
 | 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |

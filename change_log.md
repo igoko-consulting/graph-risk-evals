@@ -433,3 +433,7 @@ The production ranges in `03-the-margin/build-days.csv`, added on 2026-11-22 (`8
 
 - **Supersedes** the line in the 2026-11-19 Phase 3 protocol entry that build days are recorded in the margin notes by the author and not generated: they are generated from the author's CSV by `make build-days`.
 - **No code changed**, so the ship rule needs no further rerun. The clean-clone run from `eabac4d` still carries the earlier ranges in its `results/build-days.json`; that difference is expected and is not a failed reproduction.
+
+## 2026-12-09, the margin notes accepted, and the review closed
+
+The author accepted the margin notes once their production estimates were the author's own (entry above), so the last `[in review]` marker is removed. Every item marked `[in review]` has now been edited or accepted. The ship-hold memo still recommends a hold, now for one reason: the Gate 2 fix changed code that writes a result, so the clean-clone rerun from `eabac4d` must reproduce the results before Phase 4 is signed off. The memo, the README's status lines, the business case and the team charter are updated to say so.
