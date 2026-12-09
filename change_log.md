@@ -385,3 +385,13 @@ The ship-hold memo's rule read "both blocking items closed and a clean-clone che
 PRD v2.5 was written into `prds/prd-v2.md` on 2026-11-20 (`f55b090`), against "PRDs are versioned, never overwritten". The author accepts this as a recorded exception rather than splitting the file. v2.4 is intact in git at `f55b090^`, the PRD has not changed since, and a split would mean repointing `CLAUDE.md` and every reference to the working specification. The rule stands: any later change to the PRD goes into a new file.
 
 The author then accepted the failure taxonomy, updated with the six failures found since 2026-11-22, so its `[in review]` marker is removed.
+
+## 2026-12-09, chance-corrected agreement in the evidence-chain review
+
+The judge-calibration page warned that raw agreement "will look high even if the model answers without reading". Reviewing the page showed it had: GPT-6 answered yes to actionable on most chains, so its raw agreement with every other scorer is about what chance would give. The README's paragraph now reports Cohen's kappa for each pair on actionable, beside the raw counts.
+
+- **Computed from `results/`.** `render_readme.py` derives kappa from each scorer's yes count and the pair's same-answer count, which `results/evidence-chain-review.json` already holds. It is exact for yes/no answers when both scorers scored the same chains, and is left out otherwise. `evidence_review.py` is unchanged, so no result changes and, under the ship rule, no rerun is needed.
+- **One named band.** A scorer whose every pair is at or below 0.20 is named as slight agreement on Landis and Koch's published scale, which was not fitted to this sample.
+- **Added after the scores were read.** The page had planned kappa as a possible change; it was made because the warning came true. It changes no score, count or headline criterion. On 30 chains kappa is imprecise and has no interval, which the README says.
+
+The author then accepted the judge-calibration page, so its `[in review]` marker is removed.

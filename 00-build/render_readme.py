@@ -23,6 +23,8 @@ the H1, H4 and evidence wording was reworded. None of it states or changes an ou
 After the author's review on 2026-12-09: the matrix caption says where its rows come from, the Phase 3 finding gives
 the post-shift intervals and Arm D's tuning edge, and the post-shift fall says which differences are separable.
 None of it states or changes an outcome.
+The evidence-chain paragraph's Cohen's kappa was added the same day, after the scores were read, because raw
+agreement made one scorer look informative; it states no arm's outcome.
 """
 import functools
 import math
@@ -38,6 +40,8 @@ VALUE_NAMES = (
     "runtime-target-minutes", "k-first-step", "k-last-step", "shift-step", "k", "engine-ratio-min", "engine-ratio-max",
 )
 PRIOR_WORK = "Weber et al., 2019"
+# Landis and Koch (1977): kappa of 0.20 or below is "slight" agreement. A published band, not one fitted to this sample.
+SLIGHT_AGREEMENT = 0.20
 RULE_OR_JUDGEMENT = ("Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by "
                      "an investigator is a judgement.")
 
@@ -583,6 +587,23 @@ def review_note(e: dict, r: dict | None) -> str:
          for p in pairs for a, b in [p["between"]]]) + ". ")
     if any(p.get("independent") is False for p in pairs):
         text += f"{r['independence']} "
+    yes_counts = {"author": (r["answered_yes"]["actionable"], r["scored"]),
+                  **{s: (m["answered_yes"]["actionable"], m["scored"]) for s, m in second["by_model"].items()}}
+    if peer and peer["scored"]:
+        yes_counts["peer"] = (peer["answered_yes"]["actionable"], peer["scored"])
+    kappas = [(a, b, cohen_kappa(p, yes_counts.get(a), yes_counts.get(b))) for p in pairs for a, b in [p["between"]]]
+    corrected = all(k is not None for _, _, k in kappas)
+    if corrected:
+        text += ("Corrected for chance with Cohen's kappa, where 0 is what chance alone would give and 1 is full "
+                 "agreement, actionable agreement was " + joined([f"{k:.2f} for {names[a]} and {names[b]}"
+                                                                  for a, b, k in kappas]) + ". ")
+        for s in yes_counts:
+            mine = [k for a, b, k in kappas if s in (a, b)]
+            if mine and max(mine) <= SLIGHT_AGREEMENT:
+                text += (f"Every pair with {names[s]} is at or below {SLIGHT_AGREEMENT:.2f}, slight agreement on Landis "
+                         f"and Koch's scale: {names[s]} answered yes to actionable on {yes_counts[s][0]} of "
+                         f"{yes_counts[s][1]} chains, so its raw agreement with the others is close to what chance "
+                         "would give. ")
     checks = [p for p in pairs if p["between"][0] == "author"]
     if checks:
         text += ("On true and sufficient, which the chain template decides, " + joined(
@@ -591,7 +612,20 @@ def review_note(e: dict, r: dict | None) -> str:
         if "Claude" in r.get("author_protocol", "") and any("Claude" in m["who"] for m in second["by_model"].values()):
             text += ("The author's draft and one second scorer are both Claude models, so agreement between them may "
                      "reflect a shared model family as much as shared judgement. ")
+    if corrected:
+        return text + f"Kappa on so few chains is imprecise and is given here without an interval, {limit}" + source
     return text + f"Raw agreement, not corrected for chance, on a small sample, {limit}" + source
+
+
+def cohen_kappa(pair: dict, a: tuple | None, b: tuple | None) -> float | None:
+    """Actionable agreement corrected for chance, from each scorer's yes count and the pair's same-answer count. Exact for
+    yes/no answers only when both scorers scored exactly the pair's chains, so it is left out otherwise."""
+    n = pair["chains_scored_by_both"]
+    if not (a and b and n and a[1] == n == b[1]):
+        return None
+    pa, pb = a[0] / n, b[0] / n
+    chance = pa * pb + (1 - pa) * (1 - pb)
+    return None if chance == 1 else (pair["same_answer"]["actionable"] / n - chance) / (1 - chance)
 
 
 def runtime_block(rt: dict) -> str:
