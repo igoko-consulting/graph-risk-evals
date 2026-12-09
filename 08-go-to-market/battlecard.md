@@ -1,7 +1,5 @@
 # Battlecard: this lab against the published comparisons
 
-[in review]
-
 **An applied exercise.** The structure follows the battlecard in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 02-competitive-intel). The "competitors" are the published comparisons a practitioner would otherwise read. Written on 2026-11-22.
 
 **Source and date.** Every claim about prior work comes from [`prds/prd-v2.md`](../prds/prd-v2.md), Prior results and what this adds (v2.5, 2026-11-20), which cites the dataset's own paper (Weber et al., 2019). The papers were not re-read for this exercise.
@@ -26,6 +24,7 @@
 
 - **One dataset, anonymised.** The findings do not transfer to payments without account-level data this dataset lacks (README, Limitations).
 - **A short time box.** Adversarial behaviour, other model families and a second dataset are untested (README, What a longer project would test).
+- **The graph neural network's search may have been too narrow.** In some seeds its chosen learning rate or number of epochs sat in the top tenth of the values tried, so a wider search might narrow its gap to the graph features, the gap behind the decision to invest in features rather than models (README, Results, Phase 3 finding).
 - **Slower to run.** The full protocol takes hours on a laptop, against the specification's target (README, What kind of project this is).
 
 ## Why a reader picks it

@@ -1,7 +1,5 @@
 # Messaging pillars
 
-[in review]
-
 **An applied exercise.** The structure follows the messaging pillars in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 04-messaging): the shift in what readers ask, then pillars per audience, each with a proof point from this repository. Written on 2026-11-22.
 
 ## From and to
@@ -23,9 +21,9 @@
 | Pillar | Proof point |
 |---|---|
 | The answer was committed before the result | Pre-registration tagged `prereg-v1` and hash-checked before every write (Gate 1) |
-| No leakage passed silently | Gate 2's future-edge, label-shuffle and own-label tests, run at the current commit, on the same data |
+| No leakage passed silently | Gate 2's future-edge, label-shuffle and own-label tests, run at the current commit, on the same data; its decision rule unit-tested |
 | Every number traces to a run | Generated blocks and value spans from `results/`, each result carrying its commit and data checksums |
-| It reproduces from one command | `make all` on a clean clone reproduced every non-timing figure (commit `b59fcc4`) |
+| It reproduces from one command | `make all` on a clean clone reproduced every non-timing figure (commit `b59fcc4`); a rerun from the Gate 2 fix (`eabac4d`) is under way |
 
 ## Words to avoid
 

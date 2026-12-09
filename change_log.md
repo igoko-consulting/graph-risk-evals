@@ -410,3 +410,7 @@ The author then accepted the coverage matrix, with this gap closed, so its `[in 
 ## 2026-12-09, the business case and OKRs accepted
 
 Both pages were written on 2026-11-22 and had gone stale. Edited before acceptance: the business case now says it was written after Phase 4 was built, not after Phase 4, adds the review work of 8 and 9 December and the hold, and names the peer scorer. The OKRs mark the README's two key results accepted, cite Gate 2's unit tests, give the reproduction as met at `b59fcc4` with a rerun from `eabac4d` under way, and move the evidence-chain key result from open to met with its limits. Whether the work after the two-day sprint counts against the project's time frame is left as the author's call. The author accepted both pages and their `[in review]` markers are removed.
+
+## 2026-12-09, the go-to-market pages accepted
+
+Checked against the PRD, `PROMPTS.md`, the README and `results/`, then edited before acceptance. Two claims went further than the record: positioning said the decision matrix was generated from the results, when only the row that applies is chosen by code and the matrix was adapted from GPT-6's review; and the strategy and notes credited "the cross-model review" with the hiring-manager point, which Claude Opus 5.5 raised and GPT-6 did not. The battlecard now lists Arm D's possibly narrow search among the lab's weaknesses, beside the decision it bears on. Messaging cites Gate 2's unit tests and the rerun from `eabac4d`. The author accepted all five pages and their `[in review]` markers are removed.

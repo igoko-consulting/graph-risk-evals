@@ -245,7 +245,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends a hold until the remaining items are reviewed | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
 | 20 | Business case, kill criteria and OKRs | All | Accepted | [`02-the-decision/`](02-the-decision/) |
 | 21 | Team charter | All | In review | [`docs/team-charter.md`](docs/team-charter.md) |
-| 22 | Readers, positioning and messaging, as an exercise | After 4 | In review | [`08-go-to-market/`](08-go-to-market/) |
+| 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |
 
 ---
 

@@ -1,7 +1,5 @@
 # Go-to-market strategy
 
-[in review]
-
 **An applied exercise, not a launch.** The lab is free and public, sells nothing, and has no launch plan. This page asks who should read the findings and how they would find them, in the structure of the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 01-gtm-strategy). Written on 2026-11-22 from the record and the author's answers given that day (owner input). Channels, sequence and metrics are proposed, not done.
 
 ## 1. Goal
@@ -24,7 +22,7 @@ The repository is the product, and readers arrive through links to it. No paid o
 
 ## 4. The assumption this page pushes back on
 
-**That a public lab should say who it is for in order to be found.** PRD v1 did that, in a user journey written for a hiring manager. The cross-model review called it out (a public lab that names its hiring audience reads as marketing, `PROMPTS.md`), and PRD v2 removed it because it reframes every honesty commitment as positioning (`prds/prd-v2.md`, Critical user journeys). So this exercise positions the findings, never the author. The readers above are named for what they would do with the findings, not for what they could do for the author.
+**That a public lab should say who it is for in order to be found.** PRD v1 did that, in a user journey written for a hiring manager. In the cross-model review, Claude Opus 5.5 called it out (a public lab that names its hiring audience reads as marketing, `PROMPTS.md`); GPT-6 did not raise it (`docs/prd-review.md`). PRD v2 removed it because it reframes every honesty commitment as positioning (`prds/prd-v2.md`, Critical user journeys). So this exercise positions the findings, never the author. The readers above are named for what they would do with the findings, not for what they could do for the author.
 
 ## 5. One-pager
 

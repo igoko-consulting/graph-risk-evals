@@ -1,7 +1,5 @@
 # Positioning
 
-[in review]
-
 **An applied exercise.** The structure follows the positioning framework in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 03-positioning): six components, then one statement. It positions the findings, not the author ([gtm-strategy.md](gtm-strategy.md), section 4). Written on 2026-11-22.
 
 ## Framework
@@ -10,7 +8,7 @@
 |---|---|---|
 | For | Who, specifically? | Product leaders, senior product manager to VP, deciding whether graph methods are worth building for fraud or AML detection (owner input, 2026-11-22) |
 | Who need | What problem? | To know what a graph adds over a well-tuned model without it, and what the extra alerts cost, before committing a team |
-| We offer | What is it? | A pre-registered, reproducible experiment on a public Bitcoin transaction graph, from local features to graph features to a graph neural network, with a decision matrix generated from its results |
+| We offer | What is it? | A pre-registered, reproducible experiment on a public Bitcoin transaction graph, from local features to graph features to a graph neural network, with a decision matrix whose applicable row is chosen by code from its results |
 | Because of | The outcome | A decision made on evidence whose hypotheses, leakage tests and numbers can all be checked |
 | Despite | The honest shortcoming | One dataset with anonymised features and no account-level links: it is not payments data, and nothing transfers to payments directly |
 | Better than | Why this, for this reader | Published comparisons that keep neighbour aggregates in the baseline and report model scores without a cost ([battlecard.md](battlecard.md)) |
