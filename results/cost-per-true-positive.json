@@ -2,9 +2,9 @@
   "result": "cost-per-true-positive",
   "provenance": {
     "generated_by": "evaluate_phase3.py",
-    "generated_at": "2026-11-21T23:49:27+00:00",
+    "generated_at": "2026-12-08T21:59:55+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -13,12 +13,12 @@
       "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
     },
     "leakage_gate": {
-      "passed_at": "2026-11-21T22:08:26+00:00",
+      "passed_at": "2026-12-08T20:15:51+00:00",
       "dropped_features": []
     },
     "dataset": {
       "name": "elliptic",
-      "source": "mirror",
+      "source": "kaggle",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
@@ -38,9 +38,9 @@
       "compute_eur_per_vcpu_hour": 0.05,
       "compute": {
         "seconds": {
-          "A": 891.5,
-          "B": 2660.5,
-          "D": 3480.2
+          "A": 959.6,
+          "B": 2801.5,
+          "D": 3500.2
         },
         "threads": 6,
         "note": "B includes Arm A's tuning, because its stage one is Arm A's tuned model, and the graph-store structural feature build. Score aggregation time is not included."
@@ -49,7 +49,7 @@
     "formula": "(alerts x analyst cost per alert + compute cost) / true positives in the top k, pooled over the period",
     "by_arm": {
       "A": {
-        "compute_eur": 0.07429166666666667,
+        "compute_eur": 0.07996666666666669,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 615,
@@ -59,11 +59,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 33.17085250677507,
-            "low": 16.58548665311653,
-            "high": 49.75621836043361
+            "central": 33.17086173441734,
+            "low": 16.585495880758806,
+            "high": 49.75622758807588
           },
-          "compute_share_of_cost": 3.6417351037302086e-06
+          "compute_share_of_cost": 3.919919274695524e-06
         },
         "post_shift_test": {
           "alerts": 714,
@@ -74,15 +74,15 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 510.00212261904767,
-            "low": 255.00212261904758,
-            "high": 765.0021226190477
+            "central": 510.0022847619048,
+            "low": 255.00228476190475,
+            "high": 765.0022847619048
           },
-          "compute_share_of_cost": 4.161980810430007e-06
+          "compute_share_of_cost": 4.479905233813902e-06
         }
       },
       "B": {
-        "compute_eur": 0.22170833333333337,
+        "compute_eur": 0.23345833333333332,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 630,
@@ -92,11 +92,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 32.3813042989418,
-            "low": 16.190828108465606,
-            "high": 48.57178048941799
+            "central": 32.38132294973545,
+            "low": 16.19084675925926,
+            "high": 48.57179914021164
           },
-          "compute_share_of_cost": 1.0867937442207661e-05
+          "compute_share_of_cost": 1.1443904983252408e-05
         },
         "post_shift_test": {
           "alerts": 714,
@@ -107,15 +107,15 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 228.84899626068378,
-            "low": 114.42591933760683,
-            "high": 343.2720731837607
+            "central": 228.8491469017094,
+            "low": 114.42606997863248,
+            "high": 343.2722238247863
           },
-          "compute_share_of_cost": 1.2420480650379225e-05
+          "compute_share_of_cost": 1.307872717061546e-05
         }
       },
       "D": {
-        "compute_eur": 0.29001666666666664,
+        "compute_eur": 0.2916833333333333,
         "pre_shift_test": {
           "alerts": 816,
           "true_positives": 522,
@@ -125,11 +125,11 @@
             "high": 30600.0
           },
           "cost_per_true_positive_eur": {
-            "central": 39.08101535759898,
-            "low": 19.540785472541504,
-            "high": 58.62124524265645
+            "central": 39.081018550447,
+            "low": 19.540788665389528,
+            "high": 58.62124843550447
           },
-          "compute_share_of_cost": 1.4216301161881929e-05
+          "compute_share_of_cost": 1.4297998178704144e-05
         },
         "post_shift_test": {
           "alerts": 714,
@@ -140,11 +140,11 @@
             "high": 26775.0
           },
           "cost_per_true_positive_eur": {
-            "central": 595.0096672222222,
-            "low": 297.5096672222222,
-            "high": 892.5096672222222
+            "central": 595.0097227777777,
+            "low": 297.50972277777777,
+            "high": 892.5097227777777
           },
-          "compute_share_of_cost": 1.6247168331488202e-05
+          "compute_share_of_cost": 1.63405359703828e-05
         }
       }
     }

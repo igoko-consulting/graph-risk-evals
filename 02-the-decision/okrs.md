@@ -36,7 +36,7 @@ Objectives and key results for this lab, in the form the Product Leadership cour
 | The pre-registration committed and tagged before any result, and enforced in code | Met | Tag `prereg-v1`; Gate 1 |
 | Leakage tests pass for every published result | Met | Gate 2; `results/leakage-tests.json` |
 | Every number in the write-up generated from `results/` | Met after the audit fixes | `change_log.md`, 2026-11-20 audit fixes |
-| One command on a clean clone reproduces every non-timing figure | Met | Commit `8970cd1` |
+| One command on a clean clone reproduces every non-timing figure | Met | Commit `b59fcc4`, rerun on 2026-12-09 |
 | The evidence-chain sample scored by the author, with a blind second score beside it | Open | [`05-evals-and-guardrails/judge-calibration.md`](../05-evals-and-guardrails/judge-calibration.md) |
 
 **What these key results miss.** They are binary milestones, not measured outcomes. Whether a practitioner or an engineer actually got what Objectives 2 and 3 promise is untested beyond one cold-reader review (`change_log.md`, 2026-11-20). Measured targets would need reader evidence the repository does not have, and red line 5 rules out typing targets that `results/` cannot produce.

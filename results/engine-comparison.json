@@ -2,9 +2,9 @@
   "result": "engine-comparison",
   "provenance": {
     "generated_by": "engine_comparison.py",
-    "generated_at": "2026-11-21T23:59:26+00:00",
+    "generated_at": "2026-12-08T22:09:57+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -15,7 +15,7 @@
     "leakage_gate": "not applicable: no model feature values are used or written",
     "dataset": {
       "name": "elliptic",
-      "source": "mirror",
+      "source": "kaggle",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
@@ -30,100 +30,100 @@
         "max_difference_between_engines": 0.0,
         "seconds": {
           "ladybug": {
-            "first_run": 4.235,
-            "median_of_repeats": 4.174,
+            "first_run": 4.269,
+            "median_of_repeats": 4.262,
             "repeats": [
-              4.163,
-              4.174,
-              4.177
+              4.235,
+              4.277,
+              4.262
             ]
           },
           "duckdb": {
-            "first_run": 0.424,
-            "median_of_repeats": 0.419,
+            "first_run": 0.429,
+            "median_of_repeats": 0.421,
             "repeats": [
-              0.414,
-              0.419,
-              0.42
+              0.416,
+              0.421,
+              0.424
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 9.958022927087738
+        "ratio_ladybug_to_duckdb": 10.125499169704812
       },
       "two_hop": {
         "description": "Traversal: distinct transactions within two hops, ignoring direction, one query per step",
         "max_difference_between_engines": 0.0,
         "seconds": {
           "ladybug": {
-            "first_run": 10.769,
-            "median_of_repeats": 10.929,
+            "first_run": 10.926,
+            "median_of_repeats": 10.991,
             "repeats": [
-              10.95,
-              10.886,
-              10.929
+              11.047,
+              10.991,
+              10.965
             ]
           },
           "duckdb": {
-            "first_run": 0.432,
-            "median_of_repeats": 0.415,
+            "first_run": 0.455,
+            "median_of_repeats": 0.428,
             "repeats": [
-              0.42,
-              0.405,
-              0.415
+              0.428,
+              0.41,
+              0.43
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 26.316572561611387
+        "ratio_ladybug_to_duckdb": 25.650788405483187
       },
       "neighbour_scores": {
         "description": "Aggregation over a join: mean and maximum neighbour score, both directions, whole graph",
-        "max_difference_between_engines": 5.551115123125783e-16,
+        "max_difference_between_engines": 4.996003610813204e-16,
         "seconds": {
           "ladybug": {
-            "first_run": 0.519,
-            "median_of_repeats": 0.524,
+            "first_run": 0.544,
+            "median_of_repeats": 0.533,
             "repeats": [
-              0.524,
-              0.52,
-              0.542
+              0.521,
+              0.533,
+              0.555
             ]
           },
           "duckdb": {
-            "first_run": 0.239,
-            "median_of_repeats": 0.235,
+            "first_run": 0.245,
+            "median_of_repeats": 0.239,
             "repeats": [
-              0.231,
-              0.235,
-              0.235
+              0.236,
+              0.239,
+              0.242
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 2.232151222929817
+        "ratio_ladybug_to_duckdb": 2.2258843999947624
       },
       "pagerank": {
         "description": "Iterative: PageRank within each step, 100 fixed iterations, whole graph",
         "max_difference_between_engines": 5.898059818321144e-17,
         "seconds": {
           "ladybug": {
-            "first_run": 126.461,
-            "median_of_repeats": 126.823,
+            "first_run": 126.938,
+            "median_of_repeats": 126.926,
             "repeats": [
-              126.823,
-              126.569,
-              126.879
+              127.33,
+              126.516,
+              126.926
             ]
           },
           "duckdb": {
-            "first_run": 2.879,
-            "median_of_repeats": 2.817,
+            "first_run": 3.28,
+            "median_of_repeats": 3.07,
             "repeats": [
-              2.817,
-              2.732,
-              2.832
+              3.07,
+              2.977,
+              3.109
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 45.020575057672815
+        "ratio_ladybug_to_duckdb": 41.3427546471883
       }
     },
     "graph": {

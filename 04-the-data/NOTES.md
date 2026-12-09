@@ -30,7 +30,7 @@ A second dataset plugs in by implementing `fetch` and `load` to produce these ta
 
 ## Day-one checks
 
-Source: `mirror`. Files verified against pinned SHA-256 checksums.
+Source: `kaggle`. Files verified against pinned SHA-256 checksums.
 
 | Check | PRD | Observed | Within tolerance |
 |---|---|---|---|

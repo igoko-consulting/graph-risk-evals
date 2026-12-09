@@ -2,9 +2,9 @@
   "result": "leakage-tests",
   "provenance": {
     "generated_by": "leakage_gate.py",
-    "generated_at": "2026-11-21T22:08:26+00:00",
+    "generated_at": "2026-12-08T20:15:51+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -15,7 +15,7 @@
     "leakage_gate": "not applicable: no model feature values are used or written",
     "dataset": {
       "name": "elliptic",
-      "source": "mirror",
+      "source": "kaggle",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
@@ -93,7 +93,7 @@
         "passed": true
       },
       "pagerank": {
-        "future_edge_max_change_earlier_steps": 3.469446951953614e-18,
+        "future_edge_max_change_earlier_steps": 5.551115123125783e-17,
         "label_shuffle_max_change": 0.0,
         "passed": true
       },
@@ -135,8 +135,8 @@
       "damping": 0.85,
       "iterations": 100,
       "pagerank_final_max_change": 1.8487203413096454e-11,
-      "structural_features_seconds": 169.2
+      "structural_features_seconds": 147.9
     },
-    "seconds": 419.0
+    "seconds": 343.8
   }
 }

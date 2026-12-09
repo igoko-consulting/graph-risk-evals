@@ -2,9 +2,9 @@
   "result": "evaluation-arms-a-b",
   "provenance": {
     "generated_by": "evaluate_arms.py",
-    "generated_at": "2026-11-21T22:50:41+00:00",
+    "generated_at": "2026-12-08T21:00:49+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -13,12 +13,12 @@
       "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
     },
     "leakage_gate": {
-      "passed_at": "2026-11-21T22:08:26+00:00",
+      "passed_at": "2026-12-08T20:15:51+00:00",
       "dropped_features": []
     },
     "dataset": {
       "name": "elliptic",
-      "source": "mirror",
+      "source": "kaggle",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",

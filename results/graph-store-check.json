@@ -2,9 +2,9 @@
   "result": "graph-store-check",
   "provenance": {
     "generated_by": "build_graph_store.py",
-    "generated_at": "2026-11-21T22:01:18+00:00",
+    "generated_at": "2026-12-08T20:09:58+00:00",
     "git": {
-      "commit": "68c1dae3008f7be6e050acb040697ba6fddc63d2",
+      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -15,7 +15,7 @@
     "leakage_gate": "not applicable: no model feature values are used or written",
     "dataset": {
       "name": "elliptic",
-      "source": "mirror",
+      "source": "kaggle",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
@@ -33,8 +33,8 @@
     "edges_crossing_time_steps": 0,
     "nodes_where_in_degree_disagrees_with_columnar_store": 0,
     "timing_seconds": {
-      "load": 0.377,
-      "in_degree_all_steps": 2.594
+      "load": 0.342,
+      "in_degree_all_steps": 2.5
     },
     "timing_note": "Wall-clock on the machine that ran the build. Not a benchmark.",
     "machine": "Darwin arm64"
