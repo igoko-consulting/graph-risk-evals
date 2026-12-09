@@ -1,7 +1,5 @@
 # OKRs and outcome roadmap
 
-[in review]
-
 Objectives and key results for this lab, in the form the Product Leadership course uses (`igoko-consulting/product-leadership`, 01-strategy for OKRs, 02-roadmap for the outcome roadmap). **They were written after the build**, on 2026-11-22, from the author's stated objective and readers (owner input) and the PRD's goals. They record what was aimed at, scored against the record. They were not a plan set in advance.
 
 ## Where it plays, and the one hard no
@@ -23,8 +21,8 @@ Objectives and key results for this lab, in the form the Product Leadership cour
 
 | Key result | Status | Evidence |
 |---|---|---|
-| The README leads with the answer and the decision row that applies, both generated from `results/` | Met; in review until the author edits it | README, The answer and The decision matrix |
-| Each material decision gives its reasoning, cost and alternatives | Met; in review | README, Key decisions; PRD v2, requirement 21 |
+| The README leads with the answer and the decision row that applies, both generated from `results/` | Met; accepted on 2026-12-09 | README, The answer and The decision matrix |
+| Each material decision gives its reasoning, cost and alternatives | Met; accepted on 2026-12-09 | README, Key decisions; PRD v2, requirement 21 |
 | Limitations separated into demonstrated, suggested and cannot be established | Met | README, Limitations |
 | Cost expressed per true positive, **modelled**, with analyst time as the dominant term | Met | [`03-the-margin/NOTES.md`](../03-the-margin/NOTES.md); `results/cost-per-true-positive.json` |
 | Production decisions mapped to the same ladder, by industry, never by company | In review | [`07-decision-log/decision-log.md`](../07-decision-log/decision-log.md) |
@@ -34,10 +32,10 @@ Objectives and key results for this lab, in the form the Product Leadership cour
 | Key result | Status | Evidence |
 |---|---|---|
 | The pre-registration committed and tagged before any result, and enforced in code | Met | Tag `prereg-v1`; Gate 1 |
-| Leakage tests pass for every published result | Met | Gate 2; `results/leakage-tests.json` |
+| Leakage tests pass for every published result | Met | Gate 2; `results/leakage-tests.json`; its decision rule unit-tested in `tests/test_leakage_gate_decision.py` |
 | Every number in the write-up generated from `results/` | Met after the audit fixes | `change_log.md`, 2026-11-20 audit fixes |
-| One command on a clean clone reproduces every non-timing figure | Met | Commit `b59fcc4`, rerun on 2026-12-09 |
-| The evidence-chain sample scored by the author, with a blind second score beside it | Open | [`05-evals-and-guardrails/judge-calibration.md`](../05-evals-and-guardrails/judge-calibration.md) |
+| One command on a clean clone reproduces every non-timing figure | Met at `b59fcc4`; a rerun from the Gate 2 fix (`eabac4d`) is under way | `change_log.md`, 2026-12-09 |
+| The evidence-chain sample scored by the author, with a blind second score beside it | Met, with limits: scored by the author, two models and a peer, with chance-corrected agreement; the author's actionable answers are not independent of the models', and GPT-6's agreement with every other scorer is slight at best | [`05-evals-and-guardrails/judge-calibration.md`](../05-evals-and-guardrails/judge-calibration.md); README, Evidence chains |
 
 **What these key results miss.** They are binary milestones, not measured outcomes. Whether a practitioner or an engineer actually got what Objectives 2 and 3 promise is untested beyond one cold-reader review (`change_log.md`, 2026-11-20). Measured targets would need reader evidence the repository does not have, and red line 5 rules out typing targets that `results/` cannot produce.
 

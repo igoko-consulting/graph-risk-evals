@@ -406,3 +406,7 @@ The coverage matrix's next critical gap, named by the author: Gate 2's decision 
 - **A rerun.** The fix changes code that writes a result, so under the ship rule a clean-clone run from the fixed commit must reproduce the results before Phase 4 is signed off. It was started the same evening. No result is expected to change.
 
 The author then accepted the coverage matrix, with this gap closed, so its `[in review]` marker is removed. Every page in `05-evals-and-guardrails/` is now accepted.
+
+## 2026-12-09, the business case and OKRs accepted
+
+Both pages were written on 2026-11-22 and had gone stale. Edited before acceptance: the business case now says it was written after Phase 4 was built, not after Phase 4, adds the review work of 8 and 9 December and the hold, and names the peer scorer. The OKRs mark the README's two key results accepted, cite Gate 2's unit tests, give the reproduction as met at `b59fcc4` with a rerun from `eabac4d` under way, and move the evidence-chain key result from open to met with its limits. Whether the work after the two-day sprint counts against the project's time frame is left as the author's call. The author accepted both pages and their `[in review]` markers are removed.
