@@ -422,3 +422,7 @@ Edited before acceptance. The engine comparison gave its half-day time box as do
 ## 2026-12-09, the governance note accepted
 
 Checked against the code, `results/`, the PRD and the licence's deed and legal code, then edited before acceptance. The note and the README both said the dataset's licence does not allow redistribution; CC BY-NC-ND 4.0 allows unmodified copies for non-commercial use and forbids sharing adapted material, so both now say that, as `04-the-data/NOTES.md` already did. The choice to publish only aggregates is unchanged. The hash line now covers all four evidence-chain score files. In the production half, a line saying hashed data was in practice often treated as de-identified read as an admission about past employers, so it is now stated as a common mistake. The author accepted the note and its `[in review]` marker is removed.
+
+## 2026-12-09, the decision log accepted
+
+Checked against the README, `results/`, the code and the safety rules: every rung, arm and repository claim matched, and the entries name only the industries `CLAUDE.md` prescribes. Two caveats were added beside the claims they qualify. Entry 7 now carries the README's note that Arm D's search may have been too narrow. The "Suggested" line now says the entries were chosen on 2026-11-22, after the Phase 3 result was known, so their match with it may partly reflect the choosing. The author accepted the log and its `[in review]` marker is removed; the OKR and messaging lines that called it in review are updated.

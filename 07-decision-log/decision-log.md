@@ -1,7 +1,5 @@
 # Decision log
 
-[in review]
-
 Production decisions from the author's work, anonymised: industries are named, employers are not. Each is mapped to the rung of the [escalation ladder](../README.md#the-escalation-ladder) it concerns, and to where this repository tests the same question. They are experience, not findings. Nothing here was measured in this repository, and none of it comes from the dataset, which is a Bitcoin transaction graph rather than payments data.
 
 | # | Rung | Industry | Decision | Tested here |
@@ -91,7 +89,7 @@ Production decisions from the author's work, anonymised: industries are named, e
 - **Choice and why.** The boosted model with graph features. It came close on quality, cost less to serve, met the latency budget, and its decisions could be explained feature by feature.
 - **Cost.** Whatever the graph neural network would have found that hand-built features miss stays unmeasured.
 - **Outcome.** The graph neural network was paused, not ruled out.
-- **In this repo.** Arm D, a GraphSAGE model, against Arm B. On this dataset Arm D ranked below Arm B; the README gives the figures and their intervals. That says nothing about how much a stronger graph neural network might add.
+- **In this repo.** Arm D, a GraphSAGE model, against Arm B. On this dataset Arm D ranked below Arm B; the README gives the figures and their intervals. In some seeds Arm D's chosen learning rate or number of epochs sat in the top tenth of the values tried, so a wider search might narrow the gap (README, Results, Phase 3 finding). Nor does it say how much a stronger graph neural network might add.
 
 ---
 
@@ -100,5 +98,5 @@ Production decisions from the author's work, anonymised: industries are named, e
 Each decision climbs only as far as the rung below justified, and most stop short of a graph database or a graph neural network. The reasons recur: explainability to a regulator, an analyst or a sales team; the cost of new infrastructure; and the finding that the valuable queries were aggregates.
 
 - **Demonstrated.** Nothing in this log. None of it was measured here.
-- **Suggested.** A pattern of practice that matches this repository's result on its dataset: graph-derived features earned their place, and the graph neural network did not.
+- **Suggested.** A pattern of practice that matches this repository's result on its dataset: graph-derived features earned their place, and the graph neural network did not. The entries were chosen on 2026-11-22, after the Phase 3 result was known (`change_log.md`, 2026-11-20), so the match may partly reflect which decisions were chosen.
 - **Cannot be established here.** How common these decisions are. They are one author's experience, selected by that author.

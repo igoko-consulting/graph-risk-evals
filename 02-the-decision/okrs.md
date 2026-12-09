@@ -25,7 +25,7 @@ Objectives and key results for this lab, in the form the Product Leadership cour
 | Each material decision gives its reasoning, cost and alternatives | Met; accepted on 2026-12-09 | README, Key decisions; PRD v2, requirement 21 |
 | Limitations separated into demonstrated, suggested and cannot be established | Met | README, Limitations |
 | Cost expressed per true positive, **modelled**, with analyst time as the dominant term | Met | [`03-the-margin/NOTES.md`](../03-the-margin/NOTES.md); `results/cost-per-true-positive.json` |
-| Production decisions mapped to the same ladder, by industry, never by company | In review | [`07-decision-log/decision-log.md`](../07-decision-log/decision-log.md) |
+| Production decisions mapped to the same ladder, by industry, never by company | Met; accepted on 2026-12-09 | [`07-decision-log/decision-log.md`](../07-decision-log/decision-log.md) |
 
 ## Objective 3: an engineer can trust and build on the method
 

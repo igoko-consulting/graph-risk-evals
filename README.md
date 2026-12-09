@@ -237,7 +237,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 11 | Evidence chains | 4 | Done; review sample scored | `results/evidence-chains.json` |
 | 12 | Entity resolution note | 4 | Accepted | [`docs/entity-resolution.md`](docs/entity-resolution.md) |
 | 13 | Governance and sovereignty note | 4 | Accepted | [`06-governance/governance-and-sovereignty.md`](06-governance/governance-and-sovereignty.md) |
-| 14 | Decision log | 4 | In review | [`07-decision-log/decision-log.md`](07-decision-log/decision-log.md) |
+| 14 | Decision log | 4 | Accepted | [`07-decision-log/decision-log.md`](07-decision-log/decision-log.md) |
 | 15 | Engine comparison appendix | 4 | Done | [`docs/engine-comparison.md`](docs/engine-comparison.md) |
 | 16 | Static charts | 4 | Done | [`site/charts/`](site/charts/) |
 | 17 | Failure taxonomy, gate policy and coverage matrix | All | Accepted | [`05-evals-and-guardrails/`](05-evals-and-guardrails/) |

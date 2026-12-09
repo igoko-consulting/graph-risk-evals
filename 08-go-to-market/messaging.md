@@ -14,7 +14,7 @@
 | The answer leads, with its limits beside it | The README opens with a generated answer and the decision row that applies; limitations are split into demonstrated, suggested and cannot be established |
 | The decision turns on alert quality, not compute | **Modelled** cost per true positive, with analyst time as the dominant term (`03-the-margin/NOTES.md`, `results/cost-per-true-positive.json`) |
 | A null result would have been published too | The pre-registration's kill criteria, committed before any result (`01-the-bet/pre-registration.md`) |
-| Production decisions sit on the same ladder | The decision log, by industry, never by company (`07-decision-log/decision-log.md`, in review) |
+| Production decisions sit on the same ladder | The decision log, by industry, never by company (`07-decision-log/decision-log.md`) |
 
 ## Audience 2: engineers
 
