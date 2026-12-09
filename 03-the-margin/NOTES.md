@@ -44,4 +44,4 @@ For each arm and each test period:
 Source: `results/build-days.json`.
 <!-- end generated:build-days -->
 
-The author's production estimates live in `03-the-margin/build-days.csv`. After editing it, run `make build-days`.
+The author's production estimates live in `03-the-margin/build-days.csv`, in hands-on engineer-days from an approved project to a first production version, excluding waiting time, with on-call counted as setup only. After editing it, commit it, then run `make build-days`, so the result records a clean tree.

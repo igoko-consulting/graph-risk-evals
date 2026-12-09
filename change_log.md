@@ -426,3 +426,10 @@ Checked against the code, `results/`, the PRD and the licence's deed and legal c
 ## 2026-12-09, the decision log accepted
 
 Checked against the README, `results/`, the code and the safety rules: every rung, arm and repository claim matched, and the entries name only the industries `CLAUDE.md` prescribes. Two caveats were added beside the claims they qualify. Entry 7 now carries the README's note that Arm D's search may have been too narrow. The "Suggested" line now says the entries were chosen on 2026-11-22, after the Phase 3 result was known, so their match with it may partly reflect the choosing. The author accepted the log and its `[in review]` marker is removed; the OKR and messaging lines that called it in review are updated.
+
+## 2026-12-09, production estimates replaced with the author's
+
+The production ranges in `03-the-margin/build-days.csv`, added on 2026-11-22 (`8c33621`), were suggested by the coding assistant, which red line 5 forbids, while the margin notes and `build_days.py` called them the author's. Found in the review of the margin notes. The author has replaced them with their own estimates, each with its basis: A from omnichannel retail payments fraud work; B partly extrapolated from a columnar-store build; D extrapolated from B, with no production graph store or graph neural network experience behind it, so its range is deliberately wide. The figures and their reasoning are the author's. The wording of each basis was anonymised with Claude from the author's text, so it names an industry, not the employer, project or vendor. The unit is now stated in the margin notes. The figures are in `results/build-days.json`, not here.
+
+- **Supersedes** the line in the 2026-11-19 Phase 3 protocol entry that build days are recorded in the margin notes by the author and not generated: they are generated from the author's CSV by `make build-days`.
+- **No code changed**, so the ship rule needs no further rerun. The clean-clone run from `eabac4d` still carries the earlier ranges in its `results/build-days.json`; that difference is expected and is not a failed reproduction.

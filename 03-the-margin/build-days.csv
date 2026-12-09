@@ -1,4 +1,4 @@
 arm,production_days_low,production_days_high,basis
-A,20,40,"Engineer-days for a first production version: feature pipeline from existing data, tuned boosted model, batch scoring, monitoring and model governance. Unsourced range suggested by the coding assistant."
-B,40,80,"Added to A: link features or a graph store, kept fresh and computed point-in-time so they cannot leak, and operational on-call. Unsourced range suggested by the coding assistant."
-D,60,120,"Added to A: a GNN training pipeline, scoring new nodes as they arrive, explanations for investigators and model risk review. Unsourced range suggested by the coding assistant."
+A,30,36,"Author's estimate from omnichannel retail payments fraud work: a predictive payments model took 10 to 12 weeks from concept to a working first version, with two staff engineers at about 30% of their time."
+B,120,180,"Author's estimate, partly extrapolated. At an omnichannel retailer a graph database was evaluated for fraud and payments, and a columnar store chosen for its latency and wider use. Freshness and real-time parts (60–90) sized from a 4-week, 3-engineer columnar-store build, scaled to 90 for a cold start; graph build, point-in-time features and leakage testing (60–90) estimated as comparable effort."
+D,180,360,"Author's estimate, extrapolated as 1.5 to 2 times B: no production graph store or GNN experience, so the range is deliberately wide."
