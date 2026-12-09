@@ -1,7 +1,5 @@
 # Team charter
 
-[in review]
-
 Who builds this lab, who decides what, and what the author has signed off. The form follows the team charter in the Product Leadership course (`igoko-consulting/product-leadership`, 03-team-charter). Here the team is one author and the Claude Code sessions that build under the author's rules. Written on 2026-11-22 from the record.
 
 **Why it sits in `docs/`.** It governs every phase rather than one module, and it sits beside the build prompts it refers to. `00-build/` holds the pipeline and its running notes, so a charter there would read as part of the code.
@@ -19,7 +17,7 @@ Who builds this lab, who decides what, and what the author has signed off. The f
 | Author | The repository owner | Scope; sign-off at each phase gate; interpretation; removing `[in review]`; the production-experience content (governance note, decision log); the evidence-chain scores | |
 | Build sessions | Claude Code sessions working under [`CLAUDE.md`](../CLAUDE.md). Session 0 set up the repository from [`claude-code-prompt-session0.md`](claude-code-prompt-session0.md); session 1 built the thin slice from [`claude-code-prompt.md`](claude-code-prompt.md). No prompt is committed for later phases | How to implement the PRD within the red lines | Anything that would change a result, a red line or the pre-registration: they stop and ask |
 | Reviewers | Two models reviewing PRD v1 ([`prd-review.md`](prd-review.md)); an independent read-only audit; a cold-reader review; personal reviewers, family and colleagues (owner input, 2026-11-22) | Nothing: they raise findings | Whether a finding is acted on |
-| Second scorer | A language model scoring the evidence-chain sample blind | Nothing: its scores are reported beside the author's | |
+| Second scorers | GPT-6 and Claude Sonnet 5.5, scoring the evidence-chain sample from a blind sheet; a peer, scoring the same sheet by hand without seeing any other answers | Nothing: their scores are reported beside the author's | |
 
 ## 3. How we decide
 
@@ -42,8 +40,15 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-11-20 | README restructured for a cold reader (PRD v2.5, requirement 21) | `change_log.md`, queue-size chart and the write-up |
 | 2026-11-20 | Gate 2 tightened to the PRD's rule | `change_log.md`, Gate 2 entry |
 | 2026-11-22 | Objective, project kill criterion, readers in order and reviewers, for the course-structure pages | `change_log.md`, course-structure entry |
+| 2026-12-08 | Definitions for the three evidence-chain questions, written before any chain was scored | `change_log.md`, evidence-chain definitions |
+| 2026-12-08 | The author's evidence-chain scores. Actionable was drafted with Claude Opus 5.5 and finalised after both models' replies had been seen, so not before the second scores | `change_log.md`, two blind second scorers, and its correction |
+| 2026-12-09 | The ship rule restated, so that a timing change cannot fail it | `change_log.md`, the ship rule restated |
+| 2026-12-09 | PRD v2.5 kept in place, as a recorded exception | `change_log.md`, PRD v2.5 kept in place |
+| 2026-12-09 | Chance-corrected agreement added to the evidence-chain review, after the scores had been read | `change_log.md`, chance-corrected agreement |
+| 2026-12-09 | Gate 2's untested decision rule named as the next critical gap; the hole its tests found fixed, and the pipeline rerun rather than the hole recorded as latent | `change_log.md`, Gate 2's decision rule tested |
+| 2026-12-09 | Pages accepted and their `[in review]` markers removed: the README's findings, every evals page, the business case, the OKRs, the go-to-market pages, and the engine comparison, entity resolution note and this charter | `change_log.md`, 2026-12-09 entries |
 
-**Not yet signed off:** the Phase 4 gate ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)); every item marked `[in review]`; the evidence-chain scores; and two questions the audit left open, whether PRD v2.5 moves to its own file and the tone flagged in the PRD.
+**Not yet signed off:** the Phase 4 gate ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)); every item still marked `[in review]`; and the tone the audit flagged in the PRD.
 
 ## 5. Stakeholders and updates
 

@@ -235,7 +235,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 9 | Cost per true positive | 3 | Done, modelled; build days in review | `03-the-margin/` |
 | 10 | Decision matrix | 4 | Done, generated; accepted on 2026-12-09 | this README |
 | 11 | Evidence chains | 4 | Done; review sample scored | `results/evidence-chains.json` |
-| 12 | Entity resolution note | 4 | In review | [`docs/entity-resolution.md`](docs/entity-resolution.md) |
+| 12 | Entity resolution note | 4 | Accepted | [`docs/entity-resolution.md`](docs/entity-resolution.md) |
 | 13 | Governance and sovereignty note | 4 | In review | [`06-governance/governance-and-sovereignty.md`](06-governance/governance-and-sovereignty.md) |
 | 14 | Decision log | 4 | In review | [`07-decision-log/decision-log.md`](07-decision-log/decision-log.md) |
 | 15 | Engine comparison appendix | 4 | Done | [`docs/engine-comparison.md`](docs/engine-comparison.md) |
@@ -244,7 +244,7 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 18 | Judge calibration for the evidence-chain review | 4 | Accepted; scored by the author, two models and a peer, with chance-corrected agreement | [`05-evals-and-guardrails/judge-calibration.md`](05-evals-and-guardrails/judge-calibration.md) |
 | 19 | Phase 4 ship-or-hold memo | 4 | Accepted; recommends a hold until the remaining items are reviewed | [`05-evals-and-guardrails/ship-hold-memo.md`](05-evals-and-guardrails/ship-hold-memo.md) |
 | 20 | Business case, kill criteria and OKRs | All | Accepted | [`02-the-decision/`](02-the-decision/) |
-| 21 | Team charter | All | In review | [`docs/team-charter.md`](docs/team-charter.md) |
+| 21 | Team charter | All | Accepted | [`docs/team-charter.md`](docs/team-charter.md) |
 | 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |
 
 ---

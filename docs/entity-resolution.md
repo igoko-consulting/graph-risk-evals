@@ -1,6 +1,6 @@
 # Entity resolution: the layer beneath the graph
 
-[in review]
+_Drafted by a build session on 2026-11-20 for the author to edit (`change_log.md`, Phase 4 build), and accepted by the author on 2026-12-09. It is reasoning from practice, not a finding from this dataset, and it cites no source._
 
 ## Why it comes first
 

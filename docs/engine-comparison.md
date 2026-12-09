@@ -1,6 +1,6 @@
 # Engine comparison appendix
 
-[in review] _Timeboxed to half a day, as the specification requires._
+_The specification limits it to half a day (PRD v2, requirement 17)._
 
 ## What it asks
 
