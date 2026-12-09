@@ -1,7 +1,5 @@
 # Coverage matrix
 
-[in review]
-
 Which failure modes each check catches, which nothing catches yet, and what the checks cost to run. The structure follows the coverage matrix in the AI Evals course (`igoko-consulting/ai-evals`, 05-scale). The modes come from [failure-taxonomy.md](failure-taxonomy.md) and from the risks the README names as untested. Written on 2026-11-22 from the code and the record; updated on 2026-12-09.
 
 ## Coverage
