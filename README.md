@@ -85,7 +85,7 @@ Each row pairs a possible finding with the product decision it would support. Th
 | The GNN adds material value beyond graph features | Investigate whether the operational burden is justified | No | D minus B: -13.2 pts (-15.6 pts to -10.2 pts), B higher, outside the noise band. H2 stands: the GNN does not clear the bar |
 | All arms perform similarly | Do not invest further on the basis of this dataset | No | No: B minus A, D minus B and D minus A are outside the noise band |
 
-[in review] _Which row applies is decided by code from `results/`, using rules written before Arm D ran. The product decisions are the PRD's; they are about this dataset and do not transfer to payments without the account-level data this dataset lacks._
+_Which row applies is decided by code from `results/`, using rules written before Arm D ran. The findings and decisions are adapted from GPT-6's review of the PRD (`PROMPTS.md`), adopted with the matrix in `docs/prd-review.md`; they are about this dataset and do not transfer to payments without the account-level data this dataset lacks._
 <!-- end generated:decision-matrix -->
 
 ---
@@ -158,7 +158,7 @@ Sources: `results/evaluation-phase-3.json`, `results/cost-per-true-positive.json
 
 ![Precision at k by test step, all arms](site/charts/precision-at-k-all-arms.svg)
 
-**Phase 3 finding.** [in review] Before the regime shift, on point estimates, the arms ranked B, then A, then D on precision at k. B minus A was +1.8 pts (+0.6 pts to +3.2 pts), B higher, outside the noise band; D minus B -13.2 pts (-15.6 pts to -10.2 pts), B higher, outside the noise band; D minus A -11.4 pts (-13.5 pts to -8.6 pts), A higher, outside the noise band. Given A's local features plus the transaction graph, the GNN still ranked below A. That matches the direction of the published comparison (Weber et al., 2019). After the shift at step 43, precision at k was 4.9% for A, 10.9% for B and 4.2% for D, against a ceiling of 23.7% set by the number of illicit labels. This is one Bitcoin transaction graph with anonymised features. It says nothing directly about account-level payments graphs. Arm D's search space was fixed before any result and was not widened afterwards.
+**Phase 3 finding.** Before the regime shift, on point estimates, the arms ranked B, then A, then D on precision at k. B minus A was +1.8 pts (+0.6 pts to +3.2 pts), B higher, outside the noise band; D minus B -13.2 pts (-15.6 pts to -10.2 pts), B higher, outside the noise band; D minus A -11.4 pts (-13.5 pts to -8.6 pts), A higher, outside the noise band. Given A's local features plus the transaction graph, the GNN still ranked below A. That matches the direction of the published comparison (Weber et al., 2019). After the shift at step 43, precision at k was 4.9% for A, 10.9% for B and 4.2% for D, against a ceiling of 23.7% set by the number of illicit labels. B minus A was +6.0 pts (+4.2 pts to +7.7 pts), B higher, outside the noise band; D minus B -6.7 pts (-9.2 pts to -4.6 pts), B higher, outside the noise band; D minus A -0.7 pts (-2.8 pts to +1.0 pts), within the noise band. This is one Bitcoin transaction graph with anonymised features. It says nothing directly about account-level payments graphs. Arm D's search space was fixed before any result and was not widened afterwards, although in 3 of 5 seeds the chosen learning rate or number of epochs sat in the top tenth of the values tried, so a wider search might narrow the gap.
 <!-- end generated:results -->
 
 ### Hypotheses
@@ -211,7 +211,7 @@ For each transaction Arm B queues, the graph store builds a structural reason an
 | Also queued by Arm A, without graph features | 83.1% | 93.2% | 48.9% |
 | Median transactions within two hops | 9 | 10 | 7 |
 
-[in review] Every chain is built with `graph/queries/`, and all 8,950 facts in them were recomputed in SQL from the columnar store; none disagreed. 83.1% of the queue would have been queued by Arm A without any graph feature, so for most queued transactions the chain is context rather than the reason they were queued. A chain can never cite a counterparty whose label was known at scoring time: edges never cross time steps, and there are no links from a queued transaction to steps 1 to 34. On payments data the strongest evidence is often a link to a confirmed bad account; this dataset cannot show one.
+Every chain is built with `graph/queries/`, and all 8,950 facts in them were recomputed in SQL from the columnar store; none disagreed. 83.1% of the queue would have been queued by Arm A without any graph feature, so for most queued transactions the chain is context rather than the reason they were queued. A chain can never cite a counterparty whose label was known at scoring time: edges never cross time steps, and there are no links from a queued transaction to steps 1 to 34. On payments data the strongest evidence is often a link to a confirmed bad account; this dataset cannot show one.
 
 **Arm D cannot produce a chain.** Across the 1,530 transactions Arm D queued in both periods, its score depends on a median of 5 transactions within two hops, through learned weights. The traversal can list them but not say which mattered, and a post-hoc explainer would add an approximation, not a fact about the graph.
 
@@ -254,11 +254,11 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 Separated deliberately into three categories.
 
 <!-- generated:limitations by 00-build/render_readme.py from results/; do not edit by hand -->
-**What this demonstrates.** [in review]
+**What this demonstrates.**
 
 - On this dataset, before the regime shift, adding graph features to a tuned local-feature model changed precision at k by +1.8 pts (+0.6 pts to +3.2 pts), B higher, outside the noise band.
 - A two-layer GraphSAGE on the same local features, against graph features: D minus B -13.2 pts (-15.6 pts to -10.2 pts), B higher, outside the noise band. Against the local-feature model alone: D minus A -11.4 pts (-13.5 pts to -8.6 pts), A higher, outside the noise band.
-- After the regime shift at step 43, mean per-step PR-AUC fell by 89.0% for A, 85.5% for B, 92.6% for D.
+- After the regime shift at step 43, mean per-step PR-AUC fell by 89.0% for A, 85.5% for B, 92.6% for D. Only D's fall beyond B's is outside the noise band; the other differences are not separable (H3).
 - No feature moved by more than 1e-12 under the future-edge, label-shuffle or own-label tests (`results/leakage-tests.json`).
 
 **What this suggests.**

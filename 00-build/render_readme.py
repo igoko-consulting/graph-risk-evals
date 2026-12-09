@@ -8,7 +8,8 @@ the protocol said would be reported alongside, and the H4 limitation gained A's 
 The Phase 4 evidence-chain and engine wording was written after a local smoke run whose numbers were
 discarded; its one conditional sentence depends on the share of the queue Arm A also queues. The queue-volume block
 and the runtime line were written after their results were published; they state no outcome. Outcomes are computed in
-evaluate_phase3.py and are not touched here. Its prose is marked [in review] until the author has edited it.
+evaluate_phase3.py and are not touched here. The Phase 2 finding, rendered only before Phase 3 results exist, is marked
+[in review]; the author reviewed and accepted the rest on 2026-12-09.
 
 Hand-written prose quotes figures through value spans, filled here from results/ like the blocks. The spans and the
 generated leakage sentence were added after an audit, with every result already published; they state no outcome.
@@ -19,8 +20,12 @@ After a cold-reader review, with every result published: the answer block leads 
 into matrix_applies unchanged, so the answer and the matrix read the same rules; tables mark separable differences in
 bold; post-shift cost, true positives, unlabelled shares and engine ratios are shown where a reader needs them; and
 the H1, H4 and evidence wording was reworded. None of it states or changes an outcome.
+After the author's review on 2026-12-09: the matrix caption says where its rows come from, the Phase 3 finding gives
+the post-shift intervals and Arm D's tuning edge, and the post-shift fall says which differences are separable.
+None of it states or changes an outcome.
 """
 import functools
+import math
 import re
 
 from paths import ENGINE_DOC, MARGIN_NOTES, README, RESULTS
@@ -251,7 +256,21 @@ def h1_by_construction(h1: dict) -> bool:
     return ci is not None and ci["low"] == 1.0 and ci["high"] == 1.0
 
 
-def finding_phase3(ev: dict) -> str:
+def seeds_at_search_edge(tuning: dict) -> int:
+    """Seeds whose chosen learning rate (log scale) or epoch count lies in the top tenth of the span their own trials
+    covered: the check behind the change_log entry of 2026-11-19 that kept Arm D's search space fixed."""
+    count = 0
+    for seed in tuning["per_seed"]:
+        for key, scale in (("learning_rate", math.log), ("epochs", float)):
+            tried = [scale(t["config"][key]) for t in seed["trials"]]
+            lo, hi = min(tried), max(tried)
+            if hi > lo and (scale(seed["best_config"][key]) - lo) / (hi - lo) >= 0.9:
+                count += 1
+                break
+    return count
+
+
+def finding_phase3(ev: dict, tuning_d: dict | None) -> str:
     m, cmp, k = ev["metrics"], ev["comparisons"], ev["k"]
     pre, post = "pre_shift_test", "post_shift_test"
     p = {a: m[a][pre]["precision_at_k_pooled"] for a in ("A", "B", "D")}
@@ -271,13 +290,19 @@ def finding_phase3(ev: dict) -> str:
     parts.append(
         f"After the shift at step {recorded()['shift_step']}, precision at k was {pct(q['A'])} for A, {pct(q['B'])} for B "
         f"and {pct(q['D'])} for D, "
-        f"against a ceiling of {pct(m['A'][post]['precision_at_k_ceiling'])} set by the number of illicit labels."
+        f"against a ceiling of {pct(m['A'][post]['precision_at_k_ceiling'])} set by the number of illicit labels. "
+        "B minus A was "
+        + "; ".join(f"{'' if i == 0 else name + ' '}{diff_with_ci(cmp[name][post]['p_at_k'])}"
+                    for i, name in enumerate(("B minus A", "D minus B", "D minus A"))) + "."
     )
+    edge = seeds_at_search_edge(tuning_d) if tuning_d else 0
     parts.append(
         "This is one Bitcoin transaction graph with anonymised features. It says nothing directly about account-level "
-        "payments graphs. Arm D's search space was fixed before any result and was not widened afterwards."
+        "payments graphs. Arm D's search space was fixed before any result and was not widened afterwards"
+        + (f", although in {edge} of {len(tuning_d['per_seed'])} seeds the chosen learning rate or number of epochs "
+           "sat in the top tenth of the values tried, so a wider search might narrow the gap." if edge else ".")
     )
-    return "**Phase 3 finding.** [in review] " + " ".join(parts)
+    return "**Phase 3 finding.** " + " ".join(parts)
 
 
 def results_block_phase3(ev: dict, cost: dict) -> str:
@@ -418,9 +443,10 @@ def decision_block(ev: dict, cost: dict) -> str:
         "|---|---|---|---|",
         *[f"| {finding} | {decision} | {yes(applies[key])} | {evidence[key]} |" for key, finding, decision in MATRIX],
         "",
-        "[in review] _Which row applies is decided by code from `results/`, using rules written before "
-        "Arm D ran. The product decisions are the PRD's; they are about this dataset and do not transfer to payments "
-        "without the account-level data this dataset lacks._",
+        "_Which row applies is decided by code from `results/`, using rules written before "
+        "Arm D ran. The findings and decisions are adapted from GPT-6's review of the PRD (`PROMPTS.md`), adopted "
+        "with the matrix in `docs/prd-review.md`; they are about this dataset and do not transfer to payments without "
+        "the account-level data this dataset lacks._",
     ]
     return "\n".join(rows)
 
@@ -438,6 +464,19 @@ def leakage_sentence(gate: dict) -> str:
             "(`results/leakage-tests.json`).")
 
 
+def fall_separability(h3: dict) -> str:
+    """Pair differences are positive where the first-named arm fell more, as evaluate_phase3.py defines them."""
+    pairs = h3["pairs"]
+    named = [f"{x if v['difference'] > 0 else y}'s fall beyond {y if v['difference'] > 0 else x}'s"
+             for p, v in pairs.items() if outside(v["interval_95"]) for x, y in [p.split(" minus ")]]
+    if not named:
+        return "No difference between the arms' falls is outside the noise band (H3)."
+    if len(named) == len(pairs):
+        return "Every difference between the arms' falls is outside the noise band (H3)."
+    return (f"Only {joined(named)} {'is' if len(named) == 1 else 'are'} outside the noise band; the other differences "
+            "are not separable (H3).")
+
+
 def limitations_block(ev: dict, cost: dict, budget: dict | None, gate: dict) -> str:
     cmp, h = ev["comparisons"], ev["hypotheses"]
     pre = "pre_shift_test"
@@ -449,7 +488,7 @@ def limitations_block(ev: dict, cost: dict, budget: dict | None, gate: dict) -> 
         f"A two-layer GraphSAGE on the same local features, against graph features: D minus B {diff_with_ci(db)}. "
         f"Against the local-feature model alone: D minus A {diff_with_ci(da)}.",
         f"After the regime shift at step {recorded()['shift_step']}, mean per-step PR-AUC fell by "
-        + ", ".join(f"{pct(v)} for {a}" for a, v in h["H3"]["relative_fall"].items()) + ".",
+        + ", ".join(f"{pct(v)} for {a}" for a, v in h["H3"]["relative_fall"].items()) + ". " + fall_separability(h["H3"]),
         leakage_sentence(gate),
     ]
     suggested = [
@@ -467,7 +506,7 @@ def limitations_block(ev: dict, cost: dict, budget: dict | None, gate: dict) -> 
                          "Validation labels were kept in full at every budget, so small-budget results are somewhat optimistic. "
                          f"A's precision at k was {pct(a_lo)} at {budget_label(lo)} of training labels and {pct(a_hi)} "
                          f"at {budget_label(hi)}.")
-    return ("**What this demonstrates.** [in review]\n\n" + "\n".join(f"- {x}" for x in demonstrated)
+    return ("**What this demonstrates.**\n\n" + "\n".join(f"- {x}" for x in demonstrated)
             + "\n\n**What this suggests.**\n\n" + "\n".join(f"- {x}" for x in suggested))
 
 
@@ -491,7 +530,7 @@ def evidence_block(e: dict, review: dict | None) -> str:
     a_share = cols[0]["also_queued_by_arm_a"]
     known_steps = "steps {} to {}".format(*recorded()["known_labels"])
     notes = [
-        f"[in review] Every chain is built with `graph/queries/`, and all {t['facts_checked']:,} "
+        f"Every chain is built with `graph/queries/`, and all {t['facts_checked']:,} "
         f"facts in them were recomputed in SQL from the columnar store; "
         + ("none disagreed. " if t["facts_false"] == 0 else f"{t['facts_false']} disagreed. ")
         + (f"{pct(a_share)} of the queue would have been queued by Arm A without any graph feature, so for most queued "
@@ -747,7 +786,8 @@ def main() -> None:
         ev = read_result("evaluation-phase-3")["data"]
         cost = read_result("cost-per-true-positive")["data"]
         budget = read_result("label-budget-curve")["data"] if (RESULTS / "label-budget-curve.json").is_file() else None
-        text = replace_block(text, "results", results_block_phase3(ev, cost) + "\n\n" + finding_phase3(ev))
+        tuning_d = read_result("arm-d-tuning")["data"] if (RESULTS / "arm-d-tuning.json").is_file() else None
+        text = replace_block(text, "results", results_block_phase3(ev, cost) + "\n\n" + finding_phase3(ev, tuning_d))
         text = replace_block(text, "hypotheses", hypotheses_block(ev, budget))
         text = replace_block(text, "queue-volume", queue_block(ev))
         text = replace_block(text, "decision-matrix", decision_block(ev, cost))
