@@ -379,3 +379,9 @@ The author's review of the four generated paragraphs marked `[in review]` in the
 ## 2026-12-09, the ship rule restated
 
 The ship-hold memo's rule read "both blocking items closed and a clean-clone check that leaves the tree unchanged". One blocking item remains, and no run leaves the tree unchanged, because timings always move. At the author's decision it now reads: every `[in review]` item edited or accepted, and no code that writes a result changed since the clean-clone rerun at `b59fcc4`. A change that only rewrites text, such as the README renderer's on 2026-12-09, does not call for another run; a change to an arm, a gate or the evaluation does. A failed reproduction after such a change, or a scored sample that contradicts a published claim, still keeps the gate held. The author then accepted the memo and the gate policy, so their `[in review]` markers are removed.
+
+## 2026-12-09, PRD v2.5 kept in place
+
+PRD v2.5 was written into `prds/prd-v2.md` on 2026-11-20 (`f55b090`), against "PRDs are versioned, never overwritten". The author accepts this as a recorded exception rather than splitting the file. v2.4 is intact in git at `f55b090^`, the PRD has not changed since, and a split would mean repointing `CLAUDE.md` and every reference to the working specification. The rule stands: any later change to the PRD goes into a new file.
+
+The author then accepted the failure taxonomy, updated with the six failures found since 2026-11-22, so its `[in review]` marker is removed.
