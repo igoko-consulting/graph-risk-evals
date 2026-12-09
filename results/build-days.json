@@ -2,9 +2,9 @@
   "result": "build-days",
   "provenance": {
     "generated_by": "build_days.py",
-    "generated_at": "2026-12-08T21:59:55+00:00",
+    "generated_at": "2026-12-09T14:03:16+00:00",
     "git": {
-      "commit": "b59fcc40aa36e2e234065e3f2e888b3a12d946ab",
+      "commit": "d178f7c45e0731cf89243fef50d8b67410227548",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -15,7 +15,7 @@
     "leakage_gate": "not applicable: no model feature values are used or written",
     "dataset": {
       "name": "elliptic",
-      "source": "kaggle",
+      "source": "mirror",
       "files_sha256": {
         "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
         "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
@@ -43,23 +43,23 @@
     "lab_history_end": "df2e649",
     "production_days_modelled": {
       "A": {
-        "low": 20.0,
-        "high": 40.0,
-        "basis": "Engineer-days for a first production version: feature pipeline from existing data, tuned boosted model, batch scoring, monitoring and model governance. Unsourced range suggested by the coding assistant."
+        "low": 30.0,
+        "high": 36.0,
+        "basis": "Author's estimate from omnichannel retail payments fraud work: a predictive payments model took 10 to 12 weeks from concept to a working first version, with two staff engineers at about 30% of their time."
       },
       "B": {
-        "low": 40.0,
-        "high": 80.0,
-        "basis": "Added to A: link features or a graph store, kept fresh and computed point-in-time so they cannot leak, and operational on-call. Unsourced range suggested by the coding assistant."
+        "low": 120.0,
+        "high": 180.0,
+        "basis": "Author's estimate, partly extrapolated. At an omnichannel retailer a graph database was evaluated for fraud and payments, and a columnar store chosen for its latency and wider use. Freshness and real-time parts (60\u201390) sized from a 4-week, 3-engineer columnar-store build, scaled to 90 for a cold start; graph build, point-in-time features and leakage testing (60\u201390) estimated as comparable effort."
       },
       "D": {
-        "low": 60.0,
-        "high": 120.0,
-        "basis": "Added to A: a GNN training pipeline, scoring new nodes as they arrive, explanations for investigators and model risk review. Unsourced range suggested by the coding assistant."
+        "low": 180.0,
+        "high": 360.0,
+        "basis": "Author's estimate, extrapolated as 1.5 to 2 times B: no production graph store or GNN experience, so the range is deliberately wide."
       }
     },
     "production_source": "03-the-margin/build-days.csv, adopted by the author; each basis says where it came from",
-    "production_file_sha256": "0cbe3ee2e8fd7a0f33bfe76220197f6a5087e8b51d077c467d7d410beeefb1f1",
+    "production_file_sha256": "006086091dcd34b5f0e237e4e77b80eae3fcf445fea83d37f0ee07a9c8335248",
     "used_in_cost_per_true_positive": false
   }
 }

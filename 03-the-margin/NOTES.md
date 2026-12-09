@@ -33,9 +33,9 @@ For each arm and each test period:
 <!-- generated:build-days by 00-build/render_readme.py from results/; do not edit by hand -->
 | Arm | Lab build time, minutes (estimated from git) | Production estimate, engineer-days (modelled) | Basis |
 |---|---|---|---|
-| A | About 15, at most 117 | 20 to 40 | Engineer-days for a first production version: feature pipeline from existing data, tuned boosted model, batch scoring, monitoring and model governance. Unsourced range suggested by the coding assistant. |
-| B | About 44, at most 180 | 40 to 80 | Added to A: link features or a graph store, kept fresh and computed point-in-time so they cannot leak, and operational on-call. Unsourced range suggested by the coding assistant. |
-| D | About 3, at most 73 | 60 to 120 | Added to A: a GNN training pipeline, scoring new nodes as they arrive, explanations for investigators and model risk review. Unsourced range suggested by the coding assistant. |
+| A | About 15, at most 117 | 30 to 36 | Author's estimate from omnichannel retail payments fraud work: a predictive payments model took 10 to 12 weeks from concept to a working first version, with two staff engineers at about 30% of their time. |
+| B | About 44, at most 180 | 120 to 180 | Author's estimate, partly extrapolated. At an omnichannel retailer a graph database was evaluated for fraud and payments, and a columnar store chosen for its latency and wider use. Freshness and real-time parts (60–90) sized from a 4-week, 3-engineer columnar-store build, scaled to 90 for a cold start; graph build, point-in-time features and leakage testing (60–90) estimated as comparable effort. |
+| D | About 3, at most 73 | 180 to 360 | Author's estimate, extrapolated as 1.5 to 2 times B: no production graph store or GNN experience, so the range is deliberately wide. |
 
 **How lab time is estimated.** Commits made within two minutes of each other form one batch, because the work was committed in batches. A batch's work time is the gap since the previous commit, capped at an hour because longer gaps hold pipeline runs or breaks, and it is split between arms by their share of the code lines the batch changed. The upper bound gives each arm the whole capped window of every batch that touched its files. Arm A owns the shared tabular pipeline, which B and D reuse, so B and D are counted for what they add; Gate 2 counts under B, whose graph features it exists to test. History up to commit `df2e649`.
 
