@@ -49,8 +49,9 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-09 | The production estimates the coding assistant had suggested replaced with the author's own | `change_log.md`, production estimates replaced |
 | 2026-12-09 | Pages accepted and their `[in review]` markers removed: the README's findings, every evals page, the business case, the OKRs, the go-to-market pages, and the engine comparison, entity resolution note and this charter, the governance note, the decision log and the margin notes | `change_log.md`, 2026-12-09 entries |
 | 2026-12-10 | The Phase 4 gate, after the clean-clone rerun from the Gate 2 fix reproduced the results ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)) | `change_log.md`, Phase 4 signed off |
+| 2026-12-10 | The PRD's tone, flagged in review ("theatre", and self-praise of the governance note), accepted as written rather than revised in a new PRD version | `change_log.md`, the PRD's tone accepted |
 
-**Not yet signed off:** the tone the audit flagged in the PRD.
+**Not yet signed off:** nothing is outstanding.
 
 ## 5. Stakeholders and updates
 

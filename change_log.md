@@ -458,3 +458,7 @@ Found while reading the repository for a summary, and corrected at the author's 
 - **The engine comparison's time box.** The README said the comparison was timeboxed to half a day, which nothing in the record measures; the engine comparison page already gave it as the specification's limit, and the README now says the same.
 - **The last [in review] reference.** The README's "every number generated" decision still said some prose was marked [in review]; it now says the author reviewed each generated paragraph before accepting it.
 - **A failure missing from the taxonomy.** The production estimates written by the coding assistant (entry of 2026-12-09) are added as a weakening failure, with nothing in code yet to catch a recurrence. The pattern line now says no measured number changed, since the replaced estimates are modelled and not used in cost per true positive.
+
+## 2026-12-10, the PRD's tone accepted
+
+The cold-reader review of 2026-11-20 flagged tone in the PRD, "theatre" and self-praise of the governance note, and left it to the author. The author accepts it as written. The PRD is versioned and not edited in place, and a new version for tone alone would mean repointing `CLAUDE.md` and every reference to the working specification. The team charter now lists nothing as not yet signed off.
