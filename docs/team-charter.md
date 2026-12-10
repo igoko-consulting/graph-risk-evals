@@ -48,8 +48,9 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-09 | Gate 2's untested decision rule named as the next critical gap; the hole its tests found fixed, and the pipeline rerun rather than the hole recorded as latent | `change_log.md`, Gate 2's decision rule tested |
 | 2026-12-09 | The production estimates the coding assistant had suggested replaced with the author's own | `change_log.md`, production estimates replaced |
 | 2026-12-09 | Pages accepted and their `[in review]` markers removed: the README's findings, every evals page, the business case, the OKRs, the go-to-market pages, and the engine comparison, entity resolution note and this charter, the governance note, the decision log and the margin notes | `change_log.md`, 2026-12-09 entries |
+| 2026-12-10 | The Phase 4 gate, after the clean-clone rerun from the Gate 2 fix reproduced the results ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)) | `change_log.md`, Phase 4 signed off |
 
-**Not yet signed off:** the Phase 4 gate ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)), whose last hold cleared when the rerun from the Gate 2 fix reproduced the results on 2026-12-09, so it waits only on the author; and the tone the audit flagged in the PRD.
+**Not yet signed off:** the tone the audit flagged in the PRD.
 
 ## 5. Stakeholders and updates
 

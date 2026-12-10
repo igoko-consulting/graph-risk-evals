@@ -48,5 +48,5 @@ Each phase is listed by the outcome it was meant to move, not the work it contai
 | 1, Foundations | A result can be trusted to have been pre-registered, on data that matches the PRD | Done |
 | 2, The ladder | Whether graph features add anything to a tuned local-feature model | Done |
 | 3, The expensive rung and the economics | Whether a graph neural network adds more, and at what **modelled** cost per true positive | Done |
-| 4, The argument | A reader arriving cold can follow the answer and its limits | Built; ship recommended, sign-off pending ([ship-hold-memo.md](../05-evals-and-guardrails/ship-hold-memo.md)) |
+| 4, The argument | A reader arriving cold can follow the answer and its limits | Built; signed off on 2026-12-10 ([ship-hold-memo.md](../05-evals-and-guardrails/ship-hold-memo.md)) |
 | 5, Extension | Whether the findings hold on an actor-level graph | Not started |

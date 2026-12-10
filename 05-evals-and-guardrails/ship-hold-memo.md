@@ -1,6 +1,6 @@
 # Ship or hold: the Phase 4 gate
 
-> **Recommendation: SHIP.** Recommended as a hold on 2026-11-22, and changed to ship on 2026-12-09 once the last hold cleared; the decision is the author's.
+> **Decision: SHIP.** Signed off by the author on 2026-12-10. Recommended as a hold on 2026-11-22, and changed to ship on 2026-12-09 once the last hold cleared.
 
 The form follows the ship-hold memo in the AI Evals course (`igoko-consulting/ai-evals`, 06-culture), under the rules in [gate-policy.md](gate-policy.md). "Ship" here means the author signs off Phase 4 and the write-up loses its `[in review]` markers. The results are already public.
 
@@ -14,14 +14,14 @@ Sign off Phase 4. Every item marked `[in review]` was edited or accepted by 2026
 2. **The evidence chains are checked for truth, and a sample is now scored for usefulness.** Every fact in them was recomputed in SQL and none disagreed. Whether a chain is true and sufficient is checked by rule; whether it is actionable is a judgement, scored on a seeded sample by the author, two models and a peer who saw no other scorer's answers. The author's answers were finalised after the models' replies had been seen, so the pairs with the peer are the independent ones (`change_log.md`, 2026-12-08). Agreement is reported raw and corrected for chance, on a small sample, so it suggests whether the chains would serve an investigator and does not demonstrate it ([judge-calibration.md](judge-calibration.md)).
 3. **Nothing is left for a hold to wait on.** This is a learning project with no user waiting on a release, so holding was cheap while a check was outstanding. None is now.
 
-## Next step: decision needed
+## Steps to sign-off
 
 The author, in this order:
 1. Done on 2026-12-09: every `[in review]` item edited or accepted, including the pages added on 2026-11-22.
 2. Done on 2026-12-08: the evidence-chain sample was scored by the author, two models and a peer, and `make review` was run from a clean tree.
 3. Done on 2026-12-09: a clean clone at commit `b59fcc4` ran `make all`, and only timings, figures derived from them and floating-point noise changed. The commit that fixed Gate 2's difference measure (`eabac4d`) then changed code that writes a result.
 4. Done on 2026-12-09: a clean clone at `eabac4d` ran `make all`, and compared with the committed results only timings and figures derived from them changed.
-5. Sign off Phase 4, or record in `change_log.md` why not.
+5. Done on 2026-12-10: the author signed off Phase 4.
 
 ## Evidence
 
