@@ -450,3 +450,11 @@ At the author's decision, the ship-hold memo now recommends ship and its rule re
 ## 2026-12-10, Phase 4 signed off
 
 The author signed off Phase 4 on the ship-hold memo's recommendation. The rule was met: every `[in review]` item edited or accepted, and no code that writes a result changed since the clean-clone rerun at `eabac4d`, whose results are committed at `483e658`. The memo now records the decision, and the README, the OKRs, the business case, the team charter and the evals notes say so. The rule still stands for later changes: one to code that writes a result reopens the gate until a clean-clone run reproduces the results. The tone the audit flagged in the PRD is the one item the team charter still lists as not signed off. Phase 5, the actor-level extension, is not started.
+
+## 2026-12-10, three stale lines corrected
+
+Found while reading the repository for a summary, and corrected at the author's request. No result changes.
+
+- **The engine comparison's time box.** The README said the comparison was timeboxed to half a day, which nothing in the record measures; the engine comparison page already gave it as the specification's limit, and the README now says the same.
+- **The last [in review] reference.** The README's "every number generated" decision still said some prose was marked [in review]; it now says the author reviewed each generated paragraph before accepting it.
+- **A failure missing from the taxonomy.** The production estimates written by the coding assistant (entry of 2026-12-09) are added as a weakening failure, with nothing in code yet to catch a recurrence. The pattern line now says no measured number changed, since the replaced estimates are modelled and not used in cost per true positive.
