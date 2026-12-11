@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1084" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f55"/></marker></defs>
+<rect x="4" y="32" width="772" height="76" rx="6" fill="#f6f7f9"/>
+<text x="15" y="70.0" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#6b7280" text-anchor="middle" transform="rotate(-90 15 70.0)">SOURCES</text>
+<rect x="4" y="112" width="772" height="302" rx="6" fill="#f6f7f9"/>
+<text x="15" y="263.0" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#6b7280" text-anchor="middle" transform="rotate(-90 15 263.0)">RESOLVE AND BUILD</text>
+<rect x="4" y="420" width="772" height="312" rx="6" fill="#f6f7f9"/>
+<text x="15" y="576.0" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#6b7280" text-anchor="middle" transform="rotate(-90 15 576.0)">COMPUTE AND SERVE</text>
+<rect x="4" y="738" width="772" height="342" rx="6" fill="#f6f7f9"/>
+<text x="15" y="909.0" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#6b7280" text-anchor="middle" transform="rotate(-90 15 909.0)">DECIDE AND LEARN</text>
+<rect x="22" y="9" width="16" height="11" rx="2" fill="#e4eefa" stroke="#3d6fb0"/>
+<text x="43" y="18" font-size="9.5" fill="#333">Rule-based code</text>
+<rect x="142" y="9" width="16" height="11" rx="2" fill="#eee8fb" stroke="#6f52b8"/>
+<text x="163" y="18" font-size="9.5" fill="#333">Model</text>
+<rect x="212" y="9" width="16" height="11" rx="2" fill="#fdebd8" stroke="#b8661a"/>
+<text x="233" y="18" font-size="9.5" fill="#333">Person decides</text>
+<rect x="322" y="9" width="16" height="11" rx="2" fill="#edf0f2" stroke="#5f6b73"/>
+<text x="343" y="18" font-size="9.5" fill="#333">Data store or source</text>
+<rect x="452" y="9" width="16" height="11" rx="2" fill="#fff" stroke="#5f6b73" stroke-dasharray="3 2"/>
+<text x="473" y="18" font-size="9.5" fill="#333">Dashed: optional, or out of reach</text>
+<text x="640" y="18" font-size="9.5" font-style="italic" fill="#555">Italic: why it is there</text>
+<g transform="translate(22,0)">
+<rect x="10" y="40" width="140" height="60" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="18" y="52" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">SOURCE</text>
+<text x="18" y="66" font-size="11" font-weight="700" fill="#1d1d1f">Payments, transfers</text>
+<text x="18" y="80" font-size="9.5" fill="#333">sender, beneficiary, amount,</text>
+<text x="18" y="92" font-size="9.5" fill="#333">corridor, time</text>
+<polyline points="80,100 80,118" fill="none" stroke="#4a4f55" stroke-width="1.2"/>
+<rect x="156" y="40" width="140" height="60" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="164" y="52" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">SOURCE</text>
+<text x="164" y="66" font-size="11" font-weight="700" fill="#1d1d1f">Onboarding, KYC, KYB</text>
+<text x="164" y="80" font-size="9.5" fill="#333">identity, address, owners;</text>
+<text x="164" y="92" font-size="9.5" fill="#333">untrusted input</text>
+<polyline points="226,100 226,118" fill="none" stroke="#4a4f55" stroke-width="1.2"/>
+<rect x="302" y="40" width="140" height="60" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="310" y="52" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">SOURCE</text>
+<text x="310" y="66" font-size="11" font-weight="700" fill="#1d1d1f">Devices, sessions</text>
+<text x="310" y="80" font-size="9.5" fill="#333">device ID, IP address,</text>
+<text x="310" y="92" font-size="9.5" fill="#333">login and app events</text>
+<polyline points="372,100 372,118" fill="none" stroke="#4a4f55" stroke-width="1.2"/>
+<rect x="448" y="40" width="140" height="60" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="456" y="52" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">SOURCE</text>
+<text x="456" y="66" font-size="11" font-weight="700" fill="#1d1d1f">Screening results</text>
+<text x="456" y="80" font-size="9.5" fill="#333">sanctions and PEP hits</text>
+<text x="456" y="92" font-size="9.5" fill="#333">from a provider</text>
+<polyline points="518,100 518,118" fill="none" stroke="#4a4f55" stroke-width="1.2"/>
+<rect x="594" y="40" width="140" height="60" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="602" y="52" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">SOURCE</text>
+<text x="602" y="66" font-size="11" font-weight="700" fill="#1d1d1f">Partner flows</text>
+<text x="602" y="80" font-size="9.5" fill="#333">only what partners</text>
+<text x="602" y="92" font-size="9.5" fill="#333">agree to share</text>
+<polyline points="664,100 664,118" fill="none" stroke="#4a4f55" stroke-width="1.2" stroke-dasharray="5 3"/>
+<polyline points="80,118 664,118" fill="none" stroke="#4a4f55" stroke-width="1.2"/>
+<polyline points="290,118 290,142" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="134" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">records and events</text>
+<rect x="150" y="142" width="280" height="66" rx="5" fill="#e4eefa" stroke="#3d6fb0" stroke-width="1.3"/>
+<text x="158" y="154" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#3d6fb0">CODE</text>
+<text x="158" y="168" font-size="11" font-weight="700" fill="#1d1d1f">Ingestion and validation</text>
+<text x="158" y="182" font-size="9.5" fill="#333">schema checks, event time stamps, de-duplication</text>
+<text x="158" y="200" font-size="9.5" font-style="italic" fill="#3d6fb0">a wrong time stamp leaks the future into features</text>
+<circle cx="419" cy="153" r="7.5" fill="#3d6fb0"/>
+<text x="419" y="156.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<polyline points="290,204 290,230" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="221" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">validated records</text>
+<rect x="150" y="230" width="280" height="78" rx="5" fill="#eee8fb" stroke="#6f52b8" stroke-width="1.3"/>
+<text x="158" y="242" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#6f52b8">CODE, THEN MODEL</text>
+<text x="158" y="256" font-size="11" font-weight="700" fill="#1d1d1f">Identity resolution</text>
+<text x="158" y="270" font-size="9.5" fill="#333">same person, business or device?</text>
+<text x="158" y="282" font-size="9.5" fill="#333">exact matches first, a model for fuzzy ones</text>
+<text x="158" y="300" font-size="9.5" font-style="italic" fill="#6f52b8">a false merge tars a customer; a missed one hides a ring</text>
+<circle cx="419" cy="241" r="7.5" fill="#6f52b8"/>
+<text x="419" y="244.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="490" y="236" width="140" height="66" rx="5" fill="#fdebd8" stroke="#b8661a" stroke-width="1.3"/>
+<text x="498" y="248" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#b8661a">PERSON</text>
+<text x="498" y="262" font-size="11" font-weight="700" fill="#1d1d1f">Analyst confirms</text>
+<text x="498" y="276" font-size="9.5" fill="#333">high-risk merges</text>
+<text x="498" y="294" font-size="9.5" font-style="italic" fill="#b8661a">a merge is hard to undo</text>
+<circle cx="619" cy="247" r="7.5" fill="#b8661a"/>
+<text x="619" y="250.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<polyline points="430,262 490,262" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="460" y="256" font-size="9" fill="#3a3f44" text-anchor="middle" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">risky merges</text>
+<polyline points="290,304 290,330" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="321" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">resolved entities, match confidence</text>
+<rect x="150" y="330" width="280" height="78" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="158" y="342" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">STORE</text>
+<text x="158" y="356" font-size="11" font-weight="700" fill="#1d1d1f">Time-versioned graph store</text>
+<text x="158" y="370" font-size="9.5" fill="#333">entities and links with valid-from and valid-to;</text>
+<text x="158" y="382" font-size="9.5" fill="#333">the graph as it stood at any past moment</text>
+<text x="158" y="400" font-size="9.5" font-style="italic" fill="#5f6b73">every score must see only what was known then</text>
+<circle cx="419" cy="341" r="7.5" fill="#5f6b73"/>
+<text x="419" y="344.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="14" y="442" width="248" height="90" rx="5" fill="#e4eefa" stroke="#3d6fb0" stroke-width="1.3"/>
+<text x="22" y="454" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#3d6fb0">CODE</text>
+<text x="22" y="468" font-size="11" font-weight="700" fill="#1d1d1f">Graph features, rung 3</text>
+<text x="22" y="482" font-size="9.5" fill="#333">hop distance to a confirmed bad actor,</text>
+<text x="22" y="494" font-size="9.5" fill="#333">shared devices, beneficiary fan-in,</text>
+<text x="22" y="506" font-size="9.5" fill="#333">cluster size and how fast it formed</text>
+<text x="22" y="524" font-size="9.5" font-style="italic" fill="#3d6fb0">cheap, and checkable fact by fact</text>
+<circle cx="251" cy="453" r="7.5" fill="#3d6fb0"/>
+<text x="251" y="456.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="280" y="442" width="260" height="78" rx="5" fill="#eee8fb" stroke="#6f52b8" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="288" y="454" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#6f52b8">MODEL</text>
+<text x="288" y="468" font-size="11" font-weight="700" fill="#1d1d1f">Graph algorithms and GNNs, rungs 4-5</text>
+<text x="288" y="482" font-size="9.5" fill="#333">only once rung 3 has plateaued;</text>
+<text x="288" y="494" font-size="9.5" fill="#333">outputs become features, not decisions</text>
+<text x="288" y="512" font-size="9.5" font-style="italic" fill="#6f52b8">must beat rung 3 to earn their cost</text>
+<circle cx="529" cy="453" r="7.5" fill="#6f52b8"/>
+<text x="529" y="456.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="590" y="442" width="146" height="114" rx="5" fill="#e4eefa" stroke="#3d6fb0" stroke-width="1.3"/>
+<text x="598" y="454" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#3d6fb0">CODE</text>
+<text x="598" y="468" font-size="11" font-weight="700" fill="#1d1d1f">Evaluation harness</text>
+<text x="598" y="482" font-size="9.5" fill="#333">time-aware backtests,</text>
+<text x="598" y="494" font-size="9.5" fill="#333">leakage tests, lift at</text>
+<text x="598" y="506" font-size="9.5" fill="#333">review capacity, cost</text>
+<text x="598" y="518" font-size="9.5" fill="#333">per decision, drift</text>
+<text x="598" y="536" font-size="9.5" font-style="italic" fill="#3d6fb0">gates every release on</text>
+<text x="598" y="548" font-size="9.5" font-style="italic" fill="#3d6fb0">the capacity you have</text>
+<circle cx="725" cy="453" r="7.5" fill="#3d6fb0"/>
+<text x="725" y="456.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<polyline points="240,404 138,442" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="60" y="430" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">as-of snapshots</text>
+<polyline points="340,404 410,442" fill="none" stroke="#4a4f55" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<text x="392" y="426" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">snapshots</text>
+<rect x="150" y="560" width="280" height="78" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="158" y="572" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">STORE</text>
+<text x="158" y="586" font-size="11" font-weight="700" fill="#1d1d1f">Feature store</text>
+<text x="158" y="600" font-size="9.5" fill="#333">offline for training, online for serving;</text>
+<text x="158" y="612" font-size="9.5" fill="#333">one definition on both sides</text>
+<text x="158" y="630" font-size="9.5" font-style="italic" fill="#5f6b73">training and serving must compute the same thing</text>
+<circle cx="419" cy="571" r="7.5" fill="#5f6b73"/>
+<text x="419" y="574.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<polyline points="138,528 220,560" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="14" y="552" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">features, time-stamped</text>
+<polyline points="410,516 360,560" fill="none" stroke="#4a4f55" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<text x="418" y="546" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">scores as features</text>
+<rect x="150" y="660" width="280" height="66" rx="5" fill="#eee8fb" stroke="#6f52b8" stroke-width="1.3"/>
+<text x="158" y="672" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#6f52b8">MODEL</text>
+<text x="158" y="686" font-size="11" font-weight="700" fill="#1d1d1f">Downstream risk models</text>
+<text x="158" y="700" font-size="9.5" fill="#333">fraud, AML, credit: owned by their teams</text>
+<text x="158" y="718" font-size="9.5" font-style="italic" fill="#6f52b8">one decision point; owners stay accountable</text>
+<circle cx="419" cy="671" r="7.5" fill="#6f52b8"/>
+<text x="419" y="674.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<polyline points="290,634 290,660" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="652" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">features at decision time</text>
+<polyline points="590,532 430,692" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="528" y="590" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">release gate</text>
+<rect x="150" y="770" width="280" height="78" rx="5" fill="#e4eefa" stroke="#3d6fb0" stroke-width="1.3"/>
+<text x="158" y="782" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#3d6fb0">CODE</text>
+<text x="158" y="796" font-size="11" font-weight="700" fill="#1d1d1f">Decision service</text>
+<text x="158" y="810" font-size="9.5" fill="#333">applies the operating point the business owns:</text>
+<text x="158" y="822" font-size="9.5" fill="#333">allow, hold for review, or refer</text>
+<text x="158" y="840" font-size="9.5" font-style="italic" fill="#3d6fb0">the threshold is a business dial, not a retrain</text>
+<circle cx="419" cy="781" r="7.5" fill="#3d6fb0"/>
+<text x="419" y="784.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<polyline points="290,722 290,770" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="756" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">risk score and top reasons</text>
+<rect x="590" y="770" width="146" height="90" rx="5" fill="#fdebd8" stroke="#b8661a" stroke-width="1.3"/>
+<text x="598" y="782" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#b8661a">PERSON</text>
+<text x="598" y="796" font-size="11" font-weight="700" fill="#1d1d1f">Off switch</text>
+<text x="598" y="810" font-size="9.5" fill="#333">per signal; falls back to</text>
+<text x="598" y="822" font-size="9.5" fill="#333">the last approved model</text>
+<text x="598" y="840" font-size="9.5" font-style="italic" fill="#b8661a">pull a bad signal in</text>
+<text x="598" y="852" font-size="9.5" font-style="italic" fill="#b8661a">minutes, without a release</text>
+<circle cx="725" cy="781" r="7.5" fill="#b8661a"/>
+<text x="725" y="784.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<polyline points="590,792 430,792" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="510" y="786" font-size="9" fill="#3a3f44" text-anchor="middle" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">disable a signal</text>
+<rect x="150" y="880" width="280" height="78" rx="5" fill="#fdebd8" stroke="#b8661a" stroke-width="1.3"/>
+<text x="158" y="892" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#b8661a">PERSON</text>
+<text x="158" y="906" font-size="11" font-weight="700" fill="#1d1d1f">Case management</text>
+<text x="158" y="920" font-size="9.5" fill="#333">investigator sees the evidence chain and decides;</text>
+<text x="158" y="932" font-size="9.5" fill="#333">block, freeze and report stay with people</text>
+<text x="158" y="950" font-size="9.5" font-style="italic" fill="#b8661a">hard-to-undo actions need a named person</text>
+<circle cx="419" cy="891" r="7.5" fill="#b8661a"/>
+<text x="419" y="894.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<polyline points="290,844 290,880" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="870" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">alerts, within review capacity</text>
+<rect x="590" y="880" width="146" height="102" rx="5" fill="#edf0f2" stroke="#5f6b73" stroke-width="1.3"/>
+<text x="598" y="892" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#5f6b73">STORE</text>
+<text x="598" y="906" font-size="11" font-weight="700" fill="#1d1d1f">Audit log</text>
+<text x="598" y="920" font-size="9.5" fill="#333">every score, its inputs as</text>
+<text x="598" y="932" font-size="9.5" fill="#333">of that moment, the model</text>
+<text x="598" y="944" font-size="9.5" fill="#333">version, and who decided</text>
+<text x="598" y="962" font-size="9.5" font-style="italic" fill="#5f6b73">replay any decision</text>
+<text x="598" y="974" font-size="9.5" font-style="italic" fill="#5f6b73">as it was made</text>
+<circle cx="725" cy="891" r="7.5" fill="#5f6b73"/>
+<text x="725" y="894.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<polyline points="430,820 560,820 560,900 590,900" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="495" y="814" font-size="9" fill="#3a3f44" text-anchor="middle" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">decision and its inputs</text>
+<polyline points="430,926 590,926" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="510" y="920" font-size="9" fill="#3a3f44" text-anchor="middle" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">who decided, and why</text>
+<rect x="150" y="990" width="280" height="78" rx="5" fill="#e4eefa" stroke="#3d6fb0" stroke-width="1.3"/>
+<text x="158" y="1002" font-size="7.5" font-weight="700" letter-spacing="0.6" fill="#3d6fb0">CODE</text>
+<text x="158" y="1016" font-size="11" font-weight="700" fill="#1d1d1f">Outcomes become labels</text>
+<text x="158" y="1030" font-size="9.5" fill="#333">stamped with the outcome date; late, and</text>
+<text x="158" y="1042" font-size="9.5" fill="#333">biased towards what was already caught</text>
+<text x="158" y="1060" font-size="9.5" font-style="italic" fill="#3d6fb0">train only on what was known at the time</text>
+<circle cx="419" cy="1001" r="7.5" fill="#3d6fb0"/>
+<text x="419" y="1004.3" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">14</text>
+<polyline points="290,954 290,990" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="298" y="978" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">decisions and outcomes</text>
+<polyline points="150,1040 4,1040 4,597 150,597" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="20" y="1034" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">labels for training</text>
+<polyline points="430,1040 750,1040 750,497 736,497" fill="none" stroke="#4a4f55" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="600" y="1034" font-size="9" fill="#3a3f44" text-anchor="start" style="paint-order: stroke; stroke: #f6f7f9; stroke-width: 3px">labels for evaluation</text>
+</g>
+</svg>

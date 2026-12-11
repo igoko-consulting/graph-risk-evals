@@ -453,6 +453,42 @@ Named so the scope is visible rather than implied.
 
 ---
 
+## A production reference design, not built here
+
+Where graph signals would sit in a payments risk stack, and why each part is there. It is a design, not a result: it is not any company's system, and nothing in it is tested on payments data here. It shows what the lab's offline pieces would plug into.
+
+_Reasoning from practice, drafted by a build session on 2026-12-11 for the author to review. It is not a finding from this dataset, and it cites no source._
+
+![A reference graph risk design for payments: sources, identity resolution, a time-versioned graph store, graph features and models, an evaluation harness, and the decision, case and label loop](docs/img/reference-graph-risk-design.svg)
+
+Colours show the kind of work: rule-based code, a model, a person deciding, or a store. Every arrow names the data that moves, and the italic line in each box says why it is there.
+
+**What the lab built of it, offline, on a cryptocurrency graph.**
+
+- **4, the graph store:** one graph per time step, rather than a store that versions each link.
+- **5, rung 3 graph features:** structural features and neighbours' scores, as traversal queries in [`graph/queries/`](graph/queries/). The design's device and beneficiary features need data this dataset does not have. Hop distance to a confirmed bad actor was removed in review, because here it could only read labels from the step it scored ([`docs/prd-review.md`](docs/prd-review.md)).
+- **6, graph models:** a GNN only, Arm D. Graph algorithms proper, rung 4, were deferred.
+- **7, the evaluation harness:** time-aware splits, leakage tests that gate every result built on features, precision at a fixed alert budget and modelled cost per true positive, reported before and after the regime shift. Drift monitoring is not built.
+- **Everything else is design only.** There is no identity resolution, since the data has no entities to resolve ([`docs/entity-resolution.md`](docs/entity-resolution.md)), and no feature store, decision service, off switch, case management, audit log or label loop. The [evidence chains](#evidence-chains) are the kind of evidence case management would show; the case tool itself is not built.
+
+**The design choices, and the case against each.**
+
+- **Time is a first-class dimension (1, 4, 8, 14).** Every record, link, feature and label carries when it became known, so a backtest sees the world live scoring will. *Case against:* versioning costs storage and query time, and a team under pressure will want the latest state only.
+- **Cheapest rung first (5, 6).** Rule-based graph features go in before graph algorithms or GNNs. Each is a fact an investigator can check, and together they set the bar a GNN must beat, which is the comparison this lab runs on one dataset. *Case against:* hand-built features miss patterns nobody has named yet. That is a GNN's real case, and it needs labels that may not exist.
+- **Graph outputs are features, not decisions (6, 8, 9).** Scores feed the risk models other teams already own, so there is one decision point and one explanation path. *Case against:* the graph work's impact is harder to attribute, so the harness has to measure lift inside those models.
+- **The threshold belongs to the business (10).** The decision service applies an operating point set by risk appetite and review capacity, so queue size is a dial changed without retraining. *Case against:* one more service to run, and added latency.
+- **People own what is hard to undo (3, 11, 12).** Risky merges, blocks, freezes and regulatory reports go to a named person, who sees facts rather than a bare score. *Case against:* review caps throughput, which is why capacity sets the operating point.
+- **Evaluation gates every release (7, 14).** Time-aware backtests, leakage tests and lift at review capacity, not AUC alone. *Case against:* labels arrive late and are biased towards what was already caught, so a small random review sample is needed to see what the system misses.
+
+**Decisions it leaves open.**
+
+- **Batch or real-time graph updates.** Real time catches fast-forming rings at payment time, but costs more and is harder to keep correct as of each moment. Batch for cases is the cheaper start.
+- **A graph store or graph features in a warehouse.** A graph store makes multi-hop queries natural; a warehouse keeps one platform. The [engine comparison](docs/engine-comparison.md) times both on this lab's workloads.
+- **One graph or one per region.** Data residency rules may stop joins across jurisdictions, which is where cross-border rings live.
+- **How much to spend on unbiased labels.** A random review sample costs analyst hours that catch nothing directly, but without it nobody can measure what the system misses.
+
+---
+
 ## Planned extension, Phase 5
 
 An actor-level extension of the same dataset adds wallet-address nodes with their own features, plus real address-to-address, address-to-transaction and transaction-to-address edge sets. That gives **entity nodes rather than transaction nodes**, actor-to-actor edges, the shape a mule network takes in payments, here between Bitcoin wallet addresses, and a genuinely heterogeneous graph.
