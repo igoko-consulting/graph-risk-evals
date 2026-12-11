@@ -25,6 +25,9 @@ the post-shift intervals and Arm D's tuning edge, and the post-shift fall says w
 None of it states or changes an outcome.
 The evidence-chain paragraph's Cohen's kappa was added the same day, after the scores were read, because raw
 agreement made one scorer look informative; it states no arm's outcome.
+The junctions diagram replaced a hand-drawn image of the plan on 2026-12-11, with every result published. It marks the
+branch taken by outcomes computed in evaluate_arms.py, evaluate_phase3.py and evaluate_label_budgets.py, and decides
+none. If the kill criterion fires, it stops at the next junction, which the pre-registration leaves to the author.
 """
 import functools
 import math
@@ -806,9 +809,77 @@ def fill_values(text: str, values: dict, doc: str) -> str:
     return VALUE.sub(fill, text)
 
 
+JUNCTION_NODES = {
+    "P1": ("phase", '["Phase 1, foundations<br/>loader, cross-step<br/>edge check, thin slice,<br/>versions pinned,<br/>pre-registration tagged"]'),
+    "J1": ("decision", '{"Slice working at the<br/>end of session one?"}'),
+    "F1": ("stop", '["Ship a method write-up<br/>the ladder and the protocol<br/>stand without the experiment"]'),
+    "P2": ("phase", '["Phase 2, the ladder<br/>Arm A, local features only;<br/>Arm B, graph features;<br/>leakage tests, seeds,<br/>bootstrap"]'),
+    "J2": ("decision", '{"Does B beat A<br/>outside the noise band?"}'),
+    "P3": ("phase", '["Phase 3<br/>the expensive rung<br/>Arm D, label-budget curve,<br/>cost per true positive"]'),
+    "J3": ("decision", '{"Does D beat B by the<br/>pre-registered margin, its<br/>interval excluding zero?"}'),
+    "J4": ("decision", '{"Does B\'s advantage<br/>widen as labels<br/>get scarcer?"}'),
+    "F3N": ("finding", '["Publish: graph ML does not<br/>earn its cost here<br/>the prediction held"]'),
+    "F3Y": ("finding", '["Publish: graph ML earns<br/>its cost here<br/>the prediction was wrong,<br/>and what changed it"]'),
+    "F4": ("finding", '["Either way, a finding<br/>how each arm behaves<br/>as labels get scarcer"]'),
+    "J5": ("decision", '{"Are all arms inside<br/>the noise band?"}'),
+    "F5N": ("finding", '["Publish: relational signal<br/>already sits in the local<br/>features; Arm D not built"]'),
+    "F5Y": ("stop", '["Publish: the comparison<br/>is underpowered; say what<br/>data would separate them"]'),
+    "P4": ("phase", '["Phase 4, the argument<br/>decision matrix, charts,<br/>evidence chains,<br/>governance, decision log,<br/>engine comparison"]'),
+    "P5": ("planned", '["Phase 5, planned<br/>actor-level dataset,<br/>heterogeneous graph"]'),
+}
+JUNCTION_STYLES = (
+    "classDef phase fill:#1f4e79,stroke:#1f4e79,color:#ffffff",
+    "classDef decision fill:#f3f4f6,stroke:#4a4f55,stroke-width:2px,color:#1d1d1f",
+    "classDef finding fill:#2e7d4f,stroke:#2e7d4f,color:#ffffff",
+    "classDef stop fill:#9a6a14,stroke:#9a6a14,color:#ffffff",
+    "classDef off fill:#ffffff,stroke:#b0b4b9,stroke-dasharray:4 3,color:#7a8088",
+    "classDef planned fill:#ffffff,stroke:#1f4e79,stroke-dasharray:4 3,color:#1f4e79",
+)
+
+
+def junctions_block(ab: dict | None, ev3: dict | None, budget: dict | None) -> str:
+    """The pre-registered junctions as Mermaid, the branch each result took drawn heavy. Reads outcomes; decides none."""
+    h4 = budget["H4"]["outcome"].replace('"', "'") if budget else None
+    edges = [("P1", "J1", None), ("J1", "F1", "no"), ("J1", "P2", "yes"), ("P2", "J2", None),
+             ("J2", "P3", "yes"), ("J2", "J5", "no"), ("P3", "J3", None), ("P3", "J4", None),
+             ("J3", "F3N", "no"), ("J3", "F3Y", "yes"), ("J4", "F4", h4),
+             ("J5", "F5N", "no"), ("J5", "F5Y", "yes"),
+             ("F3N", "P4", None), ("F3Y", "P4", None), ("F4", "P4", None), ("F5N", "P4", None), ("F5Y", "P4", None)]
+    taken = set()
+    if ab:
+        taken |= {("P1", "J1"), ("J1", "P2"), ("P2", "J2")}
+        if ab["kill_criterion"]["fires"]:
+            taken.add(("J2", "J5"))
+        else:
+            taken.add(("J2", "P3"))
+            if ev3:
+                finding = "F3Y" if ev3["hypotheses"]["H2"]["outcome"].startswith("rejected") else "F3N"
+                taken |= {("P3", "J3"), ("J3", finding), (finding, "P4")}
+            if budget:
+                taken |= {("P3", "J4"), ("J4", "F4"), ("F4", "P4")}
+    on_path = {node for edge in taken for node in edge}
+    lines = ["```mermaid", "flowchart TB"]
+    lines += [f"    {node}{shape}" for node, (_, shape) in JUNCTION_NODES.items()]
+    lines += [f"    {a} -->{f'|\"{label}\"|' if label else ''} {b}" for a, b, label in edges]
+    lines.append("    P4 -.-> P5")
+    lines += [f"    {style}" for style in JUNCTION_STYLES]
+    for node, (kind, _) in JUNCTION_NODES.items():
+        lines.append(f"    class {node} {kind if node in on_path or kind == 'planned' else 'off'}")
+    lines.append("    linkStyle default stroke:#b0b4b9,stroke-width:1px")
+    heavy = [str(i) for i, (a, b, _) in enumerate(edges) if (a, b) in taken]
+    if heavy:
+        lines.append(f"    linkStyle {','.join(heavy)} stroke:#1d1d1f,stroke-width:3px")
+    lines.append("```")
+    return "\n".join(lines)
+
+
 def main() -> None:
     values = prose_values()
     text = fill_values(README.read_text(), values, "README.md")
+    text = replace_block(text, "junctions", junctions_block(
+        read_result("evaluation-arms-a-b")["data"] if (RESULTS / "evaluation-arms-a-b.json").is_file() else None,
+        read_result("evaluation-phase-3")["data"] if (RESULTS / "evaluation-phase-3.json").is_file() else None,
+        read_result("label-budget-curve")["data"] if (RESULTS / "label-budget-curve.json").is_file() else None))
     if (RESULTS / "evidence-chains.json").is_file():
         review = read_result("evidence-chain-review")["data"] if (RESULTS / "evidence-chain-review.json").is_file() else None
         text = replace_block(text, "evidence-chains", evidence_block(read_result("evidence-chains")["data"], review))

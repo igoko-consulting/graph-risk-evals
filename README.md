@@ -123,9 +123,74 @@ The calls that most shape the result. Each states why it was made, what it costs
 
 ## Experiment junctions
 
-![Experiment junctions](docs/img/experiment-junctions.png)
+The pre-registered decision tree, with the branch each result took drawn heavy and in colour. Branches not taken are grey. The junctions are the plan's; which branch was taken is read from `results/` by code, not drawn by hand.
 
-Every path terminates in a publishable finding, including the two that stop the experiment early. That is what pre-registration buys. The early stops are applied by reading the result: the Phase 2 kill criterion is computed and published in `results/evaluation-arms-a-b.json`, and the pipeline does not halt on it by itself.
+<!-- generated:junctions by 00-build/render_readme.py from results/; do not edit by hand -->
+```mermaid
+flowchart TB
+    P1["Phase 1, foundations<br/>loader, cross-step<br/>edge check, thin slice,<br/>versions pinned,<br/>pre-registration tagged"]
+    J1{"Slice working at the<br/>end of session one?"}
+    F1["Ship a method write-up<br/>the ladder and the protocol<br/>stand without the experiment"]
+    P2["Phase 2, the ladder<br/>Arm A, local features only;<br/>Arm B, graph features;<br/>leakage tests, seeds,<br/>bootstrap"]
+    J2{"Does B beat A<br/>outside the noise band?"}
+    P3["Phase 3<br/>the expensive rung<br/>Arm D, label-budget curve,<br/>cost per true positive"]
+    J3{"Does D beat B by the<br/>pre-registered margin, its<br/>interval excluding zero?"}
+    J4{"Does B's advantage<br/>widen as labels<br/>get scarcer?"}
+    F3N["Publish: graph ML does not<br/>earn its cost here<br/>the prediction held"]
+    F3Y["Publish: graph ML earns<br/>its cost here<br/>the prediction was wrong,<br/>and what changed it"]
+    F4["Either way, a finding<br/>how each arm behaves<br/>as labels get scarcer"]
+    J5{"Are all arms inside<br/>the noise band?"}
+    F5N["Publish: relational signal<br/>already sits in the local<br/>features; Arm D not built"]
+    F5Y["Publish: the comparison<br/>is underpowered; say what<br/>data would separate them"]
+    P4["Phase 4, the argument<br/>decision matrix, charts,<br/>evidence chains,<br/>governance, decision log,<br/>engine comparison"]
+    P5["Phase 5, planned<br/>actor-level dataset,<br/>heterogeneous graph"]
+    P1 --> J1
+    J1 -->|"no"| F1
+    J1 -->|"yes"| P2
+    P2 --> J2
+    J2 -->|"yes"| P3
+    J2 -->|"no"| J5
+    P3 --> J3
+    P3 --> J4
+    J3 -->|"no"| F3N
+    J3 -->|"yes"| F3Y
+    J4 -->|"not separable"| F4
+    J5 -->|"no"| F5N
+    J5 -->|"yes"| F5Y
+    F3N --> P4
+    F3Y --> P4
+    F4 --> P4
+    F5N --> P4
+    F5Y --> P4
+    P4 -.-> P5
+    classDef phase fill:#1f4e79,stroke:#1f4e79,color:#ffffff
+    classDef decision fill:#f3f4f6,stroke:#4a4f55,stroke-width:2px,color:#1d1d1f
+    classDef finding fill:#2e7d4f,stroke:#2e7d4f,color:#ffffff
+    classDef stop fill:#9a6a14,stroke:#9a6a14,color:#ffffff
+    classDef off fill:#ffffff,stroke:#b0b4b9,stroke-dasharray:4 3,color:#7a8088
+    classDef planned fill:#ffffff,stroke:#1f4e79,stroke-dasharray:4 3,color:#1f4e79
+    class P1 phase
+    class J1 decision
+    class F1 off
+    class P2 phase
+    class J2 decision
+    class P3 phase
+    class J3 decision
+    class J4 decision
+    class F3N finding
+    class F3Y off
+    class F4 finding
+    class J5 off
+    class F5N off
+    class F5Y off
+    class P4 phase
+    class P5 planned
+    linkStyle default stroke:#b0b4b9,stroke-width:1px
+    linkStyle 0,2,3,4,6,7,8,10,13,15 stroke:#1d1d1f,stroke-width:3px
+```
+<!-- end generated:junctions -->
+
+Every path terminates in a publishable finding, including the two that stop the experiment early. That is what pre-registration buys. The early stops are applied by reading the result: the Phase 2 kill criterion is computed and published in `results/evaluation-arms-a-b.json`, and the pipeline does not halt on it by itself. The diagram carries no thresholds; they are in the pre-registration, which is hashed and tagged. The [PRD's image](prds/prd-v2.md#experiment-junctions) keeps the plan as drawn.
 
 ## Architecture
 
