@@ -462,3 +462,7 @@ Found while reading the repository for a summary, and corrected at the author's 
 ## 2026-12-10, the PRD's tone accepted
 
 The cold-reader review of 2026-11-20 flagged tone in the PRD, "theatre" and self-praise of the governance note, and left it to the author. The author accepts it as written. The PRD is versioned and not edited in place, and a new version for tone alone would mean repointing `CLAUDE.md` and every reference to the working specification. The team charter now lists nothing as not yet signed off.
+
+## 2026-12-11, the architecture diagram redrawn from the code
+
+The README showed the PRD's architecture diagram, drawn on 2026-11-19 before any code. It differed from the build in six places: Arm A's feature count, Arm B's and Arm D's inputs, Gate 2's third test, where the gates are enforced, and what the site holds. It also left out the evidence chains, the engine comparison and the author's judgement steps. The README now carries a diagram drawn from the code, in Mermaid so it is text and diffs like code, with a table of what each part does and why, and the differences listed beside it. The PRD keeps its diagram as the plan, because PRDs are versioned and not edited in place. No code or result changed.

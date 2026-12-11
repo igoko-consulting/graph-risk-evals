@@ -102,7 +102,7 @@ The calls that most shape the result. Each states why it was made, what it costs
 
 ### Method
 
-- **A baseline that is genuinely graph-free.** Arm A uses the <!-- value:arm-a-features -->93<!-- end value --> local features only. The dataset's other <!-- value:aggregate-features -->72<!-- end value --> features are neighbour aggregates, which already carry graph information, and the time-step column is excluded so the model cannot key on when a transaction happened. *Why:* the published comparison on this dataset (Weber et al., 2019) put every feature in the baseline, so it could not isolate what the graph adds. *Cost:* Arm A is weaker than published baselines, so its figures do not compare directly with theirs. The pre-registration, the PRD and the diagrams count the time-step column among the local features; Arm A excludes it ([`change_log.md`](change_log.md), 2026-11-19).
+- **A baseline that is genuinely graph-free.** Arm A uses the <!-- value:arm-a-features -->93<!-- end value --> local features only. The dataset's other <!-- value:aggregate-features -->72<!-- end value --> features are neighbour aggregates, which already carry graph information, and the time-step column is excluded so the model cannot key on when a transaction happened. *Why:* the published comparison on this dataset (Weber et al., 2019) put every feature in the baseline, so it could not isolate what the graph adds. *Cost:* Arm A is weaker than published baselines, so its figures do not compare directly with theirs. The pre-registration, the PRD and its diagrams count the time-step column among the local features; Arm A excludes it ([`change_log.md`](change_log.md), 2026-11-19).
 - **Hypotheses committed and hash-enforced before any result.** The pipeline refuses to write a result if `01-the-bet/pre-registration.md` differs from its tag. *Why:* it turns a promise into a mechanism a reviewer can check. *Cost:* any wording changed after a result has to be logged as such, and is.
 - **Equal tuning for every arm.** The same search method and trial budget for A, B and D: random search, <!-- value:trials-per-seed -->40<!-- end value --> trials for each of <!-- value:seeds -->5<!-- end value --> seeds, average precision on validation steps as the objective, thresholds and hyperparameters chosen on validation steps only. D's search space necessarily differs from the trees', and its compute is recorded. *Why:* a weak baseline is the most common way a graph model is made to look good. *Cost:* hours of runtime on a laptop.
 - **Leakage tests as a gate.** Three tests run before any arm is tuned: a future edge, a shuffle of test labels, and a flip of a node's own training label. *Why:* Arm B's neighbour-score features are the obvious route for labels to leak in. *Cost:* minutes of runtime. Any feature that moves under the future-edge or label-shuffle test fails the gate, and no model result is written. A neighbour-score feature that moves only for transactions whose own labels were flipped is dropped, the one remedy the pre-registration allows. *What it leaves out:* the tests ran on one reference configuration with every training label. They check query scoping, which should not depend on tuning, but the tuned models and smaller label budgets were not re-tested.
@@ -129,9 +129,100 @@ Every path terminates in a publishable finding, including the two that stop the 
 
 ## Architecture
 
-![Architecture](docs/img/architecture.png)
+The pipeline as built, drawn from the code. The [PRD's diagram](prds/prd-v2.md#architecture) is the plan; where the two differ is listed below the table.
 
-Two gates can halt the pipeline. **Gate 1** checks the pre-registration hash against its tag before anything is written to `results/`. **Gate 2** runs the three leakage tests described under [Method](#method). Any movement under the future-edge or label-shuffle test halts the build. Results in `results/leakage-tests.json`.
+```mermaid
+flowchart TB
+    P1["Author<br/>tags the pre-registration<br/>before any result"]
+    DS[("Elliptic dataset<br/>fetched, never committed")]
+    LD["loaders/<br/>checksums and<br/>schema contract"]
+    COL[("Columnar store, DuckDB<br/>labels, features, edges")]
+    GS[("Graph store, LadybugDB<br/>one graph per time step")]
+    G1{{"Gate 1<br/>pre-registration hash<br/>matches its tag"}}
+
+    P1 -->|"tagged file"| G1
+    DS -->|"raw CSV files"| LD
+    LD -->|"validated tables"| COL
+    COL -->|"edges within a time step"| GS
+
+    subgraph ARMS["Arms, one tuning contract"]
+        A["Arm A, boosted trees<br/>local features only;<br/>no time step,<br/>no graph store"]
+        B["Arm B, boosted trees<br/>Arm A's features, the<br/>dataset's aggregates,<br/>and graph features"]
+        D["Arm D, GraphSAGE<br/>local features and<br/>same-step edges"]
+    end
+
+    COL -->|"local features"| A
+    COL -->|"local and aggregate<br/>features"| B
+    COL -->|"local features<br/>and edges"| D
+    A -->|"stage-one scores"| GS
+    GS -->|"structural features,<br/>neighbour scores,<br/>by Cypher query"| B
+
+    G2{{"Gate 2, leakage tests<br/>future edge, label shuffle,<br/>own-label flip"}}
+    GS -->|"graph features<br/>under test"| G2
+
+    EV["Evaluation<br/>precision at k,<br/>paired bootstrap,<br/>before and after<br/>the shift"]
+    EC["Evidence chains<br/>a reason for each<br/>queued transaction,<br/>by graph query; every<br/>fact rechecked in SQL"]
+    P2["Author scores a<br/>chain sample; two<br/>models and a peer<br/>score it blind"]
+    ARMS -->|"test-step scores"| EV
+    B -->|"queued transactions"| EC
+    GS -->|"links and paths"| EC
+    EC -->|"blind review sheet"| P2
+
+    W["Result writer<br/>refuses unless Gate 1<br/>passes, and Gate 2 for<br/>any result built<br/>on features"]
+    G1 -->|"pass or halt"| W
+    G2 -->|"pass or halt"| W
+    EV -->|"metrics with intervals"| W
+    EC -->|"chain aggregates"| W
+    P2 -->|"scores"| W
+
+    RES[("results/<br/>JSON, each with<br/>its commit, data<br/>and gate status")]
+    PUB["Renderers<br/>charts and the<br/>generated blocks"]
+    P4["Author<br/>reviews generated text,<br/>signs off each phase"]
+    W -->|"one file per result"| RES
+    RES -->|"every published number"| PUB
+    PUB -->|"draft text and charts"| P4
+
+    classDef code fill:#e4eefa,stroke:#3d6fb0,color:#1d1d1f
+    classDef model fill:#eee8fb,stroke:#6f52b8,color:#1d1d1f
+    classDef person fill:#fdebd8,stroke:#b8661a,color:#1d1d1f
+    classDef store fill:#edf0f2,stroke:#5f6b73,color:#1d1d1f
+    classDef gate fill:#fbe3e1,stroke:#a8322d,color:#1d1d1f
+    class LD,EV,EC,W,PUB code
+    class A,B,D model
+    class P1,P2,P4 person
+    class DS,COL,GS,RES store
+    class G1,G2 gate
+    style ARMS fill:#f6f7f9,stroke:#c8c8cc,color:#1d1d1f
+```
+
+Blue boxes are code, purple are models, orange are the author's judgement, grey are stores and red are gates. Each arrow names what moves along it.
+
+Two gates can halt the pipeline, and both are enforced where results are written. **Gate 1** compares the pre-registration's hash with its tag on every write to `results/`. **Gate 2** runs the three leakage tests described under [Method](#method) before any arm is tuned, and a result built on model features is refused unless the gate passed at the same commit, on the same data. Any movement under the future-edge or label-shuffle test halts the build. Results in `results/leakage-tests.json`.
+
+| Part | What it does | Why it is built this way | Code |
+|---|---|---|---|
+| Loader | Fetches the dataset, verifies its checksums and enforces a schema contract | Data is never committed, under its licence, and a second dataset plugs in here without a rebuild | [`loaders/`](loaders/) |
+| Stores | A columnar store holds labels, features and edges; a graph store holds one graph per time step | Each engine does the query shape it suits, and both are files, so nothing is served | [`build_graph_store.py`](00-build/build_graph_store.py) |
+| Arm A | Gradient-boosted trees on the local features | Graph-free by construction: code asserts no time step and nothing from the graph store | [`features.py`](00-build/features.py) |
+| Arm B | Arm A's inputs, plus the dataset's aggregates and graph features, including neighbours' scores from Arm A's tuned model | Tests what graph features add on top of a strong tabular model, the cheaper rung | [`graph/queries/`](graph/queries/), [`run_arms.py`](00-build/run_arms.py) |
+| Arm D | GraphSAGE on the local features and the edges within each time step | The expensive rung, tuned under the same contract so it is neither helped nor handicapped | [`arm_d.py`](00-build/arm_d.py) |
+| Tuning contract | The same search method, trial budget and seeds for every arm; settings and thresholds chosen on validation steps only | A weak baseline is the usual way a graph model is made to look good | [`tuning.py`](00-build/tuning.py) |
+| Evaluation | Precision at k with paired bootstrap intervals, before and after the shift; queue sizes, label budgets and modelled cost | One protocol for every arm, and no difference called inside the noise | [`evaluate_arms.py`](00-build/evaluate_arms.py), [`evaluate_phase3.py`](00-build/evaluate_phase3.py) |
+| Evidence chains | A structural reason for each transaction Arm B queues, from graph queries, with every fact rechecked in SQL | A score an investigator cannot check is hard to act on | [`evidence_chains.py`](00-build/evidence_chains.py) |
+| Engine comparison | Times Arm B's workloads in both stores | Records what the graph store costs, rather than assuming it | [`engine_comparison.py`](00-build/engine_comparison.py), [`graph/sql/`](graph/sql/) |
+| Result writer | Writes JSON with its commit, data and gate status, or refuses | Every published number traces to one run | [`results_io.py`](00-build/results_io.py) |
+| Renderers | Write the charts and the README's generated blocks from `results/` | No number is typed by hand | [`render_charts.py`](00-build/render_charts.py), [`render_readme.py`](00-build/render_readme.py) |
+| The author | Tags the pre-registration, scores the chain sample, gives production estimates, reviews generated text and signs off each phase | Judgement stays with a named person; code checks facts, not usefulness | [`01-the-bet/`](01-the-bet/), [`05-evals-and-guardrails/`](05-evals-and-guardrails/), [`03-the-margin/`](03-the-margin/) |
+
+**Where the PRD's diagram differs from the build.** The PRD is versioned, so its diagram stays as the plan.
+
+- **Arm A** takes the <!-- value:arm-a-features -->93<!-- end value --> local features. The diagram's count includes the time-step column, which Arm A excludes ([`change_log.md`](change_log.md), 2026-11-19).
+- **Arm B** is drawn with graph features only. It also takes Arm A's features and the dataset's <!-- value:aggregate-features -->72<!-- end value --> aggregates, as the PRD's own arm table specifies, and its neighbour scores come from Arm A's tuned model.
+- **Arm D** is drawn as fed by Arm B's features. It takes the local features and the edges within each time step, and no graph features.
+- **Gate 2** is drawn with two tests. A third, the own-label flip, was added before any arm ran.
+- **The gates** are drawn once, before tuning. In code they are checked on every result write.
+- **The site** is drawn with the decision matrix and evidence chains. It holds charts only; both are in this README.
+- **Not drawn:** evidence chains, the engine comparison and the author's judgement steps.
 
 ---
 
