@@ -13,8 +13,6 @@
 
 **Status:** Draft. The pre-registration in section 4 must be committed, tagged and hashed before any result is written to `results/`. The pipeline enforces this. Phase 5a has its own pre-registration, tagged separately, set out in the same section.
 
-[in review] _v3.0 was drafted by a build session on 2026-12-18 from the author's Phase 5 brief. It is in review until the author has edited or accepted it._
-
 ---
 
 ## What changed in v2, and why
@@ -164,7 +162,7 @@ Cost figures are **modelled, not measured**, and are labelled as such wherever t
 | Build cost | Days spent per arm | Recorded. A real cost, and free to log |
 | Relative degradation | Pre-shift to post-shift fall in PR-AUC | Per arm |
 | Label-budget curve | Precision at k by training-label fraction | Per arm |
-| Detection lag, Phase 5a | Time steps from the known shift at step 43 to the first step at which a drift signal, or the combined rule, fires | Per signal and for the combined rule. One observed count from one event, with a within-step bootstrap reported as stability on that event |
+| Detection lag, Phase 5a | The first step from 43 onwards at which a drift signal, or the combined rule, fires, minus 43. Reported as not detected if it has not fired by step 49, so a false alarm before the shift is never read as a negative lag | Per signal and for the combined rule. One observed count from one event, with a within-step bootstrap reported as stability on that event |
 | False-alarm rate, Phase 5a | Share of the 8 stable steps, 35 to 42, on which a signal or the combined rule fires | Per signal and for the combined rule, always beside detection lag, with the count of steps stated |
 
 **Red lines.** Numeric and blocking.
@@ -301,7 +299,7 @@ Metrics are computed on labelled nodes only, stated explicitly. Unlabelled does 
 | 20 | Unsupervised arm, second dataset, orchestration, CI | P2 | Deferred |
 | 21 | Write-up | P1 | The README reads cold. It leads with the answer, then gives the reasoning behind each material decision: why it was made, what it costs and what else was considered, linked to where it is recorded. It states that this is a learning project run as a two-day discovery sprint, and what that scope leaves out, beside the claims it qualifies. Written in the author's voice: plain, polite British English, no em dashes. Drafts are marked until the author has edited them |
 | 22 | Drift detection, Phase 5a | P1 | A detector triggered by unlabelled signals: feature distributions, score distributions and graph topology, with label rate as a secondary labelled check. Signals, windows, thresholds, combining rule and success criteria pre-registered under `prereg-phase5-v1` before any detector code. Evaluated on detection lag and false-alarm rate, read together. Written to `results/drift-detection.json` through both gates. The firing rule pinned by unit tests |
-| 23 | Results explorer, Phase 5a | P1 | One self-contained HTML file: inline CSS and JavaScript, no build step, framework, CDN or server, opening from the filesystem. Built by a `make` stage that copies every `results/*.json` into it unchanged; a test fails if any copy differs from its file. Shows no figure that is not in `results/` and recomputes no metric. Shows each result's commit, data checksums and gate status, read from the copies. Built only after requirement 22's result is written |
+| 23 | Results explorer, Phase 5a | P1 | One self-contained HTML file: inline CSS and JavaScript, no build tooling, framework, CDN or server, opening from the filesystem. Built by a `make` stage that copies every `results/*.json` into it unchanged; a test fails if any copy differs from its file. Shows no figure that is not in `results/` and recomputes no metric. Shows each result's commit, data checksums and gate status, read from the copies. Built only after requirement 22's result is written |
 
 ---
 
