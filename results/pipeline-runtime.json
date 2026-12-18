@@ -2,9 +2,9 @@
   "result": "pipeline-runtime",
   "provenance": {
     "generated_by": "record_runtime.py",
-    "generated_at": "2026-12-09T21:26:52+00:00",
+    "generated_at": "2026-12-18T22:46:23+00:00",
     "git": {
-      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
+      "commit": "e5a9f806381327e8cab2ff1d6ca59a831d426e09",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -24,7 +24,7 @@
     }
   },
   "data": {
-    "elapsed_seconds": 30629,
+    "elapsed_seconds": 28446,
     "covers": "Everything `make all` runs: environment install, tests, data download, every stage. Install and download depend on the network and on caches.",
     "specification_target_minutes": 30,
     "machine": {

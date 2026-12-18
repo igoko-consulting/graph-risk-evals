@@ -2,9 +2,9 @@
   "result": "engine-comparison",
   "provenance": {
     "generated_by": "engine_comparison.py",
-    "generated_at": "2026-12-09T15:26:37+00:00",
+    "generated_at": "2026-12-18T16:54:13+00:00",
     "git": {
-      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
+      "commit": "e5a9f806381327e8cab2ff1d6ca59a831d426e09",
       "uncommitted_changes": false
     },
     "preregistration": {
@@ -30,50 +30,50 @@
         "max_difference_between_engines": 0.0,
         "seconds": {
           "ladybug": {
-            "first_run": 4.612,
-            "median_of_repeats": 4.53,
+            "first_run": 4.861,
+            "median_of_repeats": 4.871,
             "repeats": [
-              4.617,
-              4.274,
-              4.53
+              5.145,
+              4.778,
+              4.871
             ]
           },
           "duckdb": {
-            "first_run": 0.475,
-            "median_of_repeats": 0.426,
+            "first_run": 0.473,
+            "median_of_repeats": 0.44,
             "repeats": [
-              0.42,
-              0.441,
-              0.426
+              0.436,
+              0.44,
+              0.449
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 10.640892303414075
+        "ratio_ladybug_to_duckdb": 11.059559285343202
       },
       "two_hop": {
         "description": "Traversal: distinct transactions within two hops, ignoring direction, one query per step",
         "max_difference_between_engines": 0.0,
         "seconds": {
           "ladybug": {
-            "first_run": 11.354,
-            "median_of_repeats": 11.664,
+            "first_run": 11.054,
+            "median_of_repeats": 11.181,
             "repeats": [
-              11.664,
-              11.43,
-              11.706
+              11.039,
+              11.181,
+              11.557
             ]
           },
           "duckdb": {
-            "first_run": 0.472,
-            "median_of_repeats": 0.415,
+            "first_run": 0.47,
+            "median_of_repeats": 0.446,
             "repeats": [
-              0.447,
-              0.414,
-              0.415
+              0.446,
+              0.441,
+              0.446
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 28.1184687902819
+        "ratio_ladybug_to_duckdb": 25.095148670771707
       },
       "neighbour_scores": {
         "description": "Aggregation over a join: mean and maximum neighbour score, both directions, whole graph",
@@ -81,49 +81,49 @@
         "seconds": {
           "ladybug": {
             "first_run": 0.554,
-            "median_of_repeats": 0.525,
+            "median_of_repeats": 0.581,
             "repeats": [
-              0.526,
-              0.512,
-              0.525
+              0.544,
+              0.632,
+              0.581
             ]
           },
           "duckdb": {
-            "first_run": 0.225,
-            "median_of_repeats": 0.225,
+            "first_run": 0.227,
+            "median_of_repeats": 0.242,
             "repeats": [
               0.224,
-              0.225,
-              0.237
+              0.242,
+              0.246
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 2.337373253892187
+        "ratio_ladybug_to_duckdb": 2.4014701854524367
       },
       "pagerank": {
         "description": "Iterative: PageRank within each step, 100 fixed iterations, whole graph",
         "max_difference_between_engines": 5.898059818321144e-17,
         "seconds": {
           "ladybug": {
-            "first_run": 127.6,
-            "median_of_repeats": 130.69,
+            "first_run": 131.151,
+            "median_of_repeats": 128.099,
             "repeats": [
-              127.58,
-              131.335,
-              130.69
+              126.335,
+              128.099,
+              129.118
             ]
           },
           "duckdb": {
-            "first_run": 2.778,
-            "median_of_repeats": 2.8,
+            "first_run": 3.061,
+            "median_of_repeats": 3.025,
             "repeats": [
-              2.8,
-              2.784,
-              3.04
+              3.025,
+              2.922,
+              3.089
             ]
           }
         },
-        "ratio_ladybug_to_duckdb": 46.682092192318706
+        "ratio_ladybug_to_duckdb": 42.35366695895802
       }
     },
     "graph": {

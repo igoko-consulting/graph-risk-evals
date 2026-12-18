@@ -1,0 +1,1125 @@
+{
+  "result": "drift-detection",
+  "provenance": {
+    "generated_by": "drift_detection.py",
+    "generated_at": "2026-12-18T15:49:27+00:00",
+    "git": {
+      "commit": "e5a9f806381327e8cab2ff1d6ca59a831d426e09",
+      "uncommitted_changes": false
+    },
+    "preregistration": {
+      "tag": "prereg-v1",
+      "tag_commit": "e0661438fcd48838336f227297bd0157b508287d",
+      "prereg_sha256": "81b0922063be1af3655a7b04dd87e601bcff8868acbe2803bca7bb3ff2c9870a"
+    },
+    "preregistration_phase_5": {
+      "tag": "prereg-phase5-v1",
+      "tag_commit": "41ae5572da6d2d4b92d4726af316a19bf5516e5d",
+      "prereg_sha256": "88f7edbd8acf562002b9882cfa1d955ef38ff4dd2ba92dbea0e5d847fb8bf356"
+    },
+    "leakage_gate": {
+      "passed_at": "2026-12-18T14:59:18+00:00",
+      "dropped_features": []
+    },
+    "dataset": {
+      "name": "elliptic",
+      "source": "kaggle",
+      "files_sha256": {
+        "elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
+        "elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
+        "elliptic_txs_classes.csv": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+      }
+    }
+  },
+  "data": {
+    "description": "Phase 5a. A drift detector triggered by unlabelled signals, evaluated on detection lag and false alarms against the known shift at step 43. Lag and false alarms are read together: a signal that fires at every step has a lag of 0 and a false-alarm rate of 100%, and is useless.",
+    "preregistration": {
+      "path": "01-the-bet/pre-registration-phase-5.md",
+      "tag": "prereg-phase5-v1"
+    },
+    "windows": {
+      "reference": [
+        30,
+        34
+      ],
+      "stable": [
+        35,
+        42
+      ],
+      "shift": [
+        43,
+        49
+      ],
+      "shift_step": 43
+    },
+    "reference_window_nodes": 15461,
+    "rules": {
+      "thresholds": {
+        "F": 0.25,
+        "S_A": 0.1,
+        "S_B": 0.1,
+        "T": 0.1,
+        "L": 3.0
+      },
+      "feature_psi": {
+        "bins": 10,
+        "edges": "reference window deciles",
+        "share_floor": 0.0001,
+        "feature_line": 0.25,
+        "fires_at_share": 0.25
+      },
+      "combined": "fires when at least 2 of its three families fire at the same step; label rate is never part of it",
+      "success": "detection lag of at most 2 steps and at most 1 false alarm in 8 stable steps, both on observed values",
+      "not_detected_in_differences": 7
+    },
+    "scores": "Each node's score is the mean of its five seed scores. Signals F, S_A, S_B and T use every node in the step, labelled or not; L uses labelled nodes only.",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 20261119,
+      "stratified_by": "time step",
+      "paired": true,
+      "resampled": "every node within each step, the reference window included",
+      "reads_as": "stability of this one event under resampling of its nodes; not an interval for other shifts or other data"
+    },
+    "signals": {
+      "F": {
+        "name": "Local features: share of the 93 local features with a population stability index of at least 0.25",
+        "threshold": 0.25,
+        "role": "unlabelled: may trigger",
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "statistic": 0.053763440860215055
+          },
+          {
+            "step": 36,
+            "fires": false,
+            "statistic": 0.06451612903225806
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "statistic": 0.34408602150537637
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "statistic": 0.07526881720430108
+          },
+          {
+            "step": 39,
+            "fires": false,
+            "statistic": 0.23655913978494625
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "statistic": 0.021505376344086023
+          },
+          {
+            "step": 41,
+            "fires": false,
+            "statistic": 0.08602150537634409
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "statistic": 0.03225806451612903
+          },
+          {
+            "step": 43,
+            "fires": false,
+            "statistic": 0.07526881720430108
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "statistic": 0.06451612903225806
+          },
+          {
+            "step": 45,
+            "fires": false,
+            "statistic": 0.0967741935483871
+          },
+          {
+            "step": 46,
+            "fires": false,
+            "statistic": 0.06451612903225806
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "statistic": 0.053763440860215055
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "statistic": 0.021505376344086023
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "statistic": 0.010752688172043012
+          }
+        ],
+        "detected": false,
+        "detection_lag": null,
+        "false_alarms": 1,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.125,
+        "stability": {
+          "detection_lag": {
+            "low": 7.0,
+            "high": 7.0,
+            "resamples": 1000,
+            "not_detected_share": 1.0
+          },
+          "false_alarm_rate": {
+            "low": 0.125,
+            "high": 0.25,
+            "resamples": 1000
+          }
+        }
+      },
+      "S_A": {
+        "name": "Arm A's scores: Kolmogorov-Smirnov D against the reference window",
+        "threshold": 0.1,
+        "role": "unlabelled: may trigger",
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "statistic": 0.09157369867071946
+          },
+          {
+            "step": 36,
+            "fires": false,
+            "statistic": 0.09833627393035965
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "statistic": 0.22430538004939776
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "statistic": 0.07018453792003987
+          },
+          {
+            "step": 39,
+            "fires": true,
+            "statistic": 0.16211896881259907
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "statistic": 0.06181723720304899
+          },
+          {
+            "step": 41,
+            "fires": true,
+            "statistic": 0.1354243552532548
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "statistic": 0.06345480822171701
+          },
+          {
+            "step": 43,
+            "fires": false,
+            "statistic": 0.07099239831023485
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "statistic": 0.04914461707671658
+          },
+          {
+            "step": 45,
+            "fires": false,
+            "statistic": 0.08755922166201868
+          },
+          {
+            "step": 46,
+            "fires": false,
+            "statistic": 0.0898696072889833
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "statistic": 0.054987370443494665
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "statistic": 0.0668013391372364
+          },
+          {
+            "step": 49,
+            "fires": true,
+            "statistic": 0.1005601970243819
+          }
+        ],
+        "detected": true,
+        "detection_lag": 6,
+        "false_alarms": 3,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.375,
+        "stability": {
+          "detection_lag": {
+            "low": 2.0,
+            "high": 7.0,
+            "resamples": 1000,
+            "not_detected_share": 0.325
+          },
+          "false_alarm_rate": {
+            "low": 0.375,
+            "high": 0.625,
+            "resamples": 1000
+          }
+        }
+      },
+      "S_B": {
+        "name": "Arm B's scores: Kolmogorov-Smirnov D against the reference window",
+        "threshold": 0.1,
+        "role": "unlabelled: may trigger",
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "statistic": 0.07247670753242927
+          },
+          {
+            "step": 36,
+            "fires": true,
+            "statistic": 0.11828157602322237
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "statistic": 0.20908144932160166
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "statistic": 0.0912288853190846
+          },
+          {
+            "step": 39,
+            "fires": true,
+            "statistic": 0.16951928602027166
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "statistic": 0.05144608658270555
+          },
+          {
+            "step": 41,
+            "fires": false,
+            "statistic": 0.08815284340877638
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "statistic": 0.07641890855041975
+          },
+          {
+            "step": 43,
+            "fires": true,
+            "statistic": 0.15946710028123368
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "statistic": 0.05613390021058007
+          },
+          {
+            "step": 45,
+            "fires": true,
+            "statistic": 0.11976218141237438
+          },
+          {
+            "step": 46,
+            "fires": false,
+            "statistic": 0.051221988595308576
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "statistic": 0.04474108060898063
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "statistic": 0.0662125950209006
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "statistic": 0.06658531467060669
+          }
+        ],
+        "detected": true,
+        "detection_lag": 0,
+        "false_alarms": 3,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.375,
+        "stability": {
+          "detection_lag": {
+            "low": 0.0,
+            "high": 0.0,
+            "resamples": 1000,
+            "not_detected_share": 0.0
+          },
+          "false_alarm_rate": {
+            "low": 0.375,
+            "high": 0.5,
+            "resamples": 1000
+          }
+        }
+      },
+      "T": {
+        "name": "Graph topology: Kolmogorov-Smirnov D on each node's total degree",
+        "threshold": 0.1,
+        "role": "unlabelled: may trigger",
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "statistic": 0.05211309342848003
+          },
+          {
+            "step": 36,
+            "fires": false,
+            "statistic": 0.05871869085678638
+          },
+          {
+            "step": 37,
+            "fires": false,
+            "statistic": 0.06664932506054205
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "statistic": 0.018437974653355615
+          },
+          {
+            "step": 39,
+            "fires": false,
+            "statistic": 0.07602736291126155
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "statistic": 0.07723964730689009
+          },
+          {
+            "step": 41,
+            "fires": false,
+            "statistic": 0.035032555313449065
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "statistic": 0.05701830955524312
+          },
+          {
+            "step": 43,
+            "fires": false,
+            "statistic": 0.09922441182629171
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "statistic": 0.04167309609297376
+          },
+          {
+            "step": 45,
+            "fires": false,
+            "statistic": 0.03582721789885923
+          },
+          {
+            "step": 46,
+            "fires": true,
+            "statistic": 0.10247663827358039
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "statistic": 0.03166931817192942
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "statistic": 0.07817649992027903
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "statistic": 0.08591096023240535
+          }
+        ],
+        "detected": true,
+        "detection_lag": 3,
+        "false_alarms": 0,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.0,
+        "stability": {
+          "detection_lag": {
+            "low": 0.0,
+            "high": 7.0,
+            "resamples": 1000,
+            "not_detected_share": 0.183
+          },
+          "false_alarm_rate": {
+            "low": 0.0,
+            "high": 0.0,
+            "resamples": 1000
+          }
+        }
+      },
+      "L": {
+        "name": "Label rate: two-proportion z on the illicit share among labelled nodes",
+        "threshold": 3.0,
+        "role": "labelled: secondary check, never triggers",
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "statistic": -2.7681072517676304
+          },
+          {
+            "step": 36,
+            "fires": true,
+            "statistic": -15.561747438607084
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "statistic": -5.042550344331177
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "statistic": -1.4404440047571814
+          },
+          {
+            "step": 39,
+            "fires": true,
+            "statistic": -8.4751671472746
+          },
+          {
+            "step": 40,
+            "fires": true,
+            "statistic": -6.386828968604506
+          },
+          {
+            "step": 41,
+            "fires": true,
+            "statistic": -5.356256228973981
+          },
+          {
+            "step": 42,
+            "fires": true,
+            "statistic": -5.9194793985933
+          },
+          {
+            "step": 43,
+            "fires": true,
+            "statistic": -14.260890514198053
+          },
+          {
+            "step": 44,
+            "fires": true,
+            "statistic": -15.567785676624117
+          },
+          {
+            "step": 45,
+            "fires": true,
+            "statistic": -14.893606740880267
+          },
+          {
+            "step": 46,
+            "fires": true,
+            "statistic": -11.58747524247394
+          },
+          {
+            "step": 47,
+            "fires": true,
+            "statistic": -10.682854224026157
+          },
+          {
+            "step": 48,
+            "fires": true,
+            "statistic": -5.137341727134322
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "statistic": -2.8095894302461732
+          }
+        ],
+        "detected": true,
+        "detection_lag": 0,
+        "false_alarms": 6,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.75,
+        "stability": {
+          "detection_lag": {
+            "low": 0.0,
+            "high": 0.0,
+            "resamples": 1000,
+            "not_detected_share": 0.0
+          },
+          "false_alarm_rate": {
+            "low": 0.75,
+            "high": 0.875,
+            "resamples": 1000
+          }
+        }
+      }
+    },
+    "combined": {
+      "A": {
+        "families": [
+          "F",
+          "S_A",
+          "T"
+        ],
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 36,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "families_firing": 2
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 39,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 41,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 43,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 45,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 46,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "families_firing": 1
+          }
+        ],
+        "detected": false,
+        "detection_lag": null,
+        "false_alarms": 1,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.125,
+        "stability": {
+          "detection_lag": {
+            "low": 3.0,
+            "high": 7.0,
+            "resamples": 1000,
+            "not_detected_share": 0.84
+          },
+          "false_alarm_rate": {
+            "low": 0.125,
+            "high": 0.25,
+            "resamples": 1000
+          }
+        },
+        "success": {
+          "detection_lag_at_most_2_steps": {
+            "met": false,
+            "fragile": false
+          },
+          "at_most_1_false_alarm_in_8_stable_steps": {
+            "met": true,
+            "fragile": true
+          },
+          "succeeds": false,
+          "failed_criteria": [
+            "detection_lag_at_most_2_steps"
+          ]
+        }
+      },
+      "B": {
+        "families": [
+          "F",
+          "S_B",
+          "T"
+        ],
+        "per_step": [
+          {
+            "step": 35,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 36,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 37,
+            "fires": true,
+            "families_firing": 2
+          },
+          {
+            "step": 38,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 39,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 40,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 41,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 42,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 43,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 44,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 45,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 46,
+            "fires": false,
+            "families_firing": 1
+          },
+          {
+            "step": 47,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 48,
+            "fires": false,
+            "families_firing": 0
+          },
+          {
+            "step": 49,
+            "fires": false,
+            "families_firing": 0
+          }
+        ],
+        "detected": false,
+        "detection_lag": null,
+        "false_alarms": 1,
+        "stable_steps": 8,
+        "false_alarm_rate": 0.125,
+        "stability": {
+          "detection_lag": {
+            "low": 0.0,
+            "high": 7.0,
+            "resamples": 1000,
+            "not_detected_share": 0.542
+          },
+          "false_alarm_rate": {
+            "low": 0.125,
+            "high": 0.25,
+            "resamples": 1000
+          }
+        },
+        "success": {
+          "detection_lag_at_most_2_steps": {
+            "met": false,
+            "fragile": true
+          },
+          "at_most_1_false_alarm_in_8_stable_steps": {
+            "met": true,
+            "fragile": true
+          },
+          "succeeds": false,
+          "failed_criteria": [
+            "detection_lag_at_most_2_steps"
+          ]
+        }
+      }
+    },
+    "paired_differences": {
+      "combined_A minus F": {
+        "detection_lag": {
+          "difference": 0,
+          "censored": true,
+          "censored_share_of_resamples": 1.0,
+          "interval_95": {
+            "low": -4.0,
+            "high": 0.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": 0.0,
+          "interval_95": {
+            "low": 0.0,
+            "high": 0.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        }
+      },
+      "combined_A minus S_A": {
+        "detection_lag": {
+          "difference": 1,
+          "censored": true,
+          "censored_share_of_resamples": 0.84,
+          "interval_95": {
+            "low": 0.0,
+            "high": 5.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": -0.25,
+          "interval_95": {
+            "low": -0.5,
+            "high": -0.125,
+            "resamples": 1000
+          },
+          "verdict": "combined_A raises fewer false alarms, outside the noise band"
+        }
+      },
+      "combined_A minus T": {
+        "detection_lag": {
+          "difference": 4,
+          "censored": true,
+          "censored_share_of_resamples": 0.84,
+          "interval_95": {
+            "low": 0.0,
+            "high": 7.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": 0.125,
+          "interval_95": {
+            "low": 0.125,
+            "high": 0.25,
+            "resamples": 1000
+          },
+          "verdict": "T raises fewer false alarms, outside the noise band"
+        }
+      },
+      "combined_B minus F": {
+        "detection_lag": {
+          "difference": 0,
+          "censored": true,
+          "censored_share_of_resamples": 1.0,
+          "interval_95": {
+            "low": -7.0,
+            "high": 0.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": 0.0,
+          "interval_95": {
+            "low": 0.0,
+            "high": 0.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        }
+      },
+      "combined_B minus S_B": {
+        "detection_lag": {
+          "difference": 7,
+          "censored": true,
+          "censored_share_of_resamples": 0.542,
+          "interval_95": {
+            "low": 0.0,
+            "high": 7.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": -0.25,
+          "interval_95": {
+            "low": -0.375,
+            "high": -0.125,
+            "resamples": 1000
+          },
+          "verdict": "combined_B raises fewer false alarms, outside the noise band"
+        }
+      },
+      "combined_B minus T": {
+        "detection_lag": {
+          "difference": 4,
+          "censored": true,
+          "censored_share_of_resamples": 0.542,
+          "interval_95": {
+            "low": 0.0,
+            "high": 4.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": 0.125,
+          "interval_95": {
+            "low": 0.125,
+            "high": 0.25,
+            "resamples": 1000
+          },
+          "verdict": "T raises fewer false alarms, outside the noise band"
+        }
+      },
+      "S_B minus S_A": {
+        "detection_lag": {
+          "difference": -6,
+          "censored": false,
+          "censored_share_of_resamples": 0.325,
+          "interval_95": {
+            "low": -7.0,
+            "high": -2.0,
+            "resamples": 1000
+          },
+          "verdict": "S_B fires earlier, outside the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": 0.0,
+          "interval_95": {
+            "low": -0.25,
+            "high": 0.125,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        }
+      },
+      "combined_A minus L": {
+        "detection_lag": {
+          "difference": 7,
+          "censored": true,
+          "censored_share_of_resamples": 0.84,
+          "interval_95": {
+            "low": 3.0,
+            "high": 7.0,
+            "resamples": 1000
+          },
+          "verdict": "L fires earlier, outside the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": -0.625,
+          "interval_95": {
+            "low": -0.75,
+            "high": -0.5,
+            "resamples": 1000
+          },
+          "verdict": "combined_A raises fewer false alarms, outside the noise band"
+        }
+      },
+      "combined_B minus L": {
+        "detection_lag": {
+          "difference": 7,
+          "censored": true,
+          "censored_share_of_resamples": 0.542,
+          "interval_95": {
+            "low": 0.0,
+            "high": 7.0,
+            "resamples": 1000
+          },
+          "verdict": "within the noise band"
+        },
+        "false_alarm_rate": {
+          "difference": -0.625,
+          "interval_95": {
+            "low": -0.75,
+            "high": -0.5,
+            "resamples": 1000
+          },
+          "verdict": "combined_B raises fewer false alarms, outside the noise band"
+        }
+      }
+    },
+    "prediction": {
+      "stated": "The score signals fire first, within two steps of the shift, and the feature block fires later or not at all. Wrong if the feature block fires first, or no unlabelled signal fires before label rate does.",
+      "lags_with_not_detected_as_7": {
+        "F": 7,
+        "S_A": 6,
+        "S_B": 0,
+        "T": 3,
+        "L": 0
+      },
+      "score_signals_fired_first_within_2_steps": true,
+      "feature_block_fired_first": false,
+      "no_unlabelled_signal_before_label_rate": true,
+      "outcome": "wrong"
+    },
+    "mean_degree_per_step": [
+      {
+        "step": 30,
+        "mean_degree": 2.06282722513089
+      },
+      {
+        "step": 31,
+        "mean_degree": 2.1654829545454546
+      },
+      {
+        "step": 32,
+        "mean_degree": 2.188729281767956
+      },
+      {
+        "step": 33,
+        "mean_degree": 2.1364646144081245
+      },
+      {
+        "step": 34,
+        "mean_degree": 2.165728077232502
+      },
+      {
+        "step": 35,
+        "mean_degree": 2.3065189758489195
+      },
+      {
+        "step": 36,
+        "mean_degree": 2.444235882997028
+      },
+      {
+        "step": 37,
+        "mean_degree": 2.3284936479128855
+      },
+      {
+        "step": 38,
+        "mean_degree": 2.1404358353510897
+      },
+      {
+        "step": 39,
+        "mean_degree": 2.1115942028985506
+      },
+      {
+        "step": 40,
+        "mean_degree": 2.3414416424905156
+      },
+      {
+        "step": 41,
+        "mean_degree": 2.281168101834519
+      },
+      {
+        "step": 42,
+        "mean_degree": 2.3789915966386554
+      },
+      {
+        "step": 43,
+        "mean_degree": 2.350385147145961
+      },
+      {
+        "step": 44,
+        "mean_degree": 2.231557788944724
+      },
+      {
+        "step": 45,
+        "mean_degree": 2.384065737763487
+      },
+      {
+        "step": 46,
+        "mean_degree": 2.1972151179312305
+      },
+      {
+        "step": 47,
+        "mean_degree": 2.2448740480374925
+      },
+      {
+        "step": 48,
+        "mean_degree": 2.2234258632362898
+      },
+      {
+        "step": 49,
+        "mean_degree": 2.10839445802771
+      }
+    ],
+    "label_rate_note": "Labels in this dataset carry no delay, which flatters label rate against the unlabelled signals. In production it would arrive later than shown.",
+    "cannot_establish": [
+      "Lag on other shifts: this is one event.",
+      "Gradual drift: the step-43 shift was abrupt.",
+      "Payments: this is a cryptocurrency transaction graph, not payments data.",
+      "Label delay: argued, not modelled.",
+      "Better thresholds: fixed by convention and judgement, not fitted to this data."
+    ]
+  }
+}

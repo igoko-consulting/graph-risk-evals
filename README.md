@@ -27,8 +27,8 @@ If you have five minutes:
 
 If you want to check the work:
 
-5. **[`01-the-bet/pre-registration.md`](01-the-bet/pre-registration.md):** the hypotheses, committed before any result and hash-enforced by the pipeline.
-6. **[`prds/prd-v2.md`](prds/prd-v2.md):** the specification. [`docs/prd-review.md`](docs/prd-review.md) records two independent model reviews of it, what was acted on and what was not.
+5. **[`01-the-bet/pre-registration.md`](01-the-bet/pre-registration.md):** the hypotheses, committed before any result and hash-enforced by the pipeline. Phase 5a's drift detector has its own, [`01-the-bet/pre-registration-phase-5.md`](01-the-bet/pre-registration-phase-5.md), tagged separately.
+6. **[`prds/prd-v3.md`](prds/prd-v3.md):** the specification. It is v2 plus Phase 5a, monitoring; [`prds/prd-v2.md`](prds/prd-v2.md) is kept unchanged. [`docs/prd-review.md`](docs/prd-review.md) records two independent model reviews of v1, what was acted on and what was not.
 7. **[`change_log.md`](change_log.md):** every decision made during the build, dated, including the few made after a result was seen and why.
 8. **[Running it](#running-it):** one command on a clean clone.
 
@@ -41,7 +41,7 @@ If you want to check the work:
 - **One public dataset.** The Elliptic Bitcoin transaction graph: transactions as nodes, anonymised features, and most transactions unlabelled. It is not payments data. Nothing here should be read as a claim about payments without the account-level data this dataset lacks.
 - **What the time box left out, on purpose.** An unsupervised arm, graph algorithms beyond Arm B's features, the interactive threshold explorer, a second dataset, continuous integration and adversarial tests. Each is deferred in the roadmap, not ruled out. See [Phase 5](#planned-extension-phase-5).
 - **What it kept, despite the time box.** Pre-registration, leakage tests and equal tuning for every arm. Dropping any of them would have been quicker, and would have left a result nobody could trust. The price was runtime: the full protocol takes hours rather than the <!-- value:runtime-target-minutes -->30<!-- end value --> minutes the specification targeted.
-- **No drafts remain.** Text was marked [in review] until the author had checked it against the code and `results/`; every such item was edited or accepted by 2026-12-09 (`change_log.md`).
+- **Drafts are marked.** Text was marked [in review] until the author had checked it against the code and `results/`; every such item from Phases 1 to 4 was edited or accepted by 2026-12-09 (`change_log.md`). Phase 5a's text, drafted on 2026-12-18, is marked [in review] until the author has checked it.
 
 ---
 
@@ -112,10 +112,10 @@ The calls that most shape the result. Each states why it was made, what it costs
 
 ### Engineering
 
-- **Arm B's graph features are queries in an embedded graph store.** Cypher queries in [`graph/queries/`](graph/queries/), run in LadybugDB, rather than calls to a Python graph library. *Why:* working knowledge of graph query languages is a stated aim of the lab, and the queries become an artefact a reader can inspect. *Cost:* speed. The same workloads ran <!-- value:engine-ratio-min -->2.3<!-- end value --> to <!-- value:engine-ratio-max -->46.7<!-- end value --> times faster in a columnar store, as the [engine comparison](docs/engine-comparison.md) records.
+- **Arm B's graph features are queries in an embedded graph store.** Cypher queries in [`graph/queries/`](graph/queries/), run in LadybugDB, rather than calls to a Python graph library. *Why:* working knowledge of graph query languages is a stated aim of the lab, and the queries become an artefact a reader can inspect. *Cost:* speed. The same workloads ran <!-- value:engine-ratio-min -->2.4<!-- end value --> to <!-- value:engine-ratio-max -->42.4<!-- end value --> times faster in a columnar store, as the [engine comparison](docs/engine-comparison.md) records.
 - **The engine comparison was kept against review advice.** Both reviews recommended cutting it, because at this size it mostly times start-up and caching. *Why kept:* the learning was worth more to the author than the risk. The specification limits it to half a day, and it states its confounds beside its table.
 - **Gradient-boosted trees from scikit-learn.** One fewer dependency to pin and reproduce than a dedicated boosting library. LightGBM and XGBoost also need a system library a stock Mac lacks, so scikit-learn's version runs from a clean clone with nothing installed by hand. *Cost:* the less common choice in practice, and possibly some speed; no claim is made about accuracy either way.
-- **Static, reproducible, one command.** Pinned versions, laptop CPU, no server. Datasets are fetched by script and never committed, and only aggregates are published, because the dataset's licence (CC BY-NC-ND 4.0) limits copies to non-commercial use and forbids sharing adapted material. *Cost:* no interactive explorer yet.
+- **Static, reproducible, one command.** Pinned versions, laptop CPU, no server. Datasets are fetched by script and never committed, and only aggregates are published, because the dataset's licence (CC BY-NC-ND 4.0) limits copies to non-commercial use and forbids sharing adapted material. *Cost:* no interactive threshold explorer. The static [results explorer](https://igoko-consulting.github.io/graph-risk-evals/explorer.html) shows `results/` and sets no threshold. It is published on GitHub Pages because GitHub shows `site/explorer.html` as source, so a visitor could not see the charts without a clone. Static hosting of a page that makes no network calls keeps the no-server rule; the workflow that publishes it runs no pipeline, fetches no data and needs no key, so the published page is the one `make test` checked before the commit.
 - **Every number generated.** Tables, charts and the numbers in prose are written by code from `results/`, and each result records the commit and data that produced it. *Why:* it removes transcription errors and makes every figure traceable. *Cost:* prose is written around numbers it cannot see in advance, so the author reviewed each generated paragraph against `results/` before accepting it.
 - **Deliberately not built.** An unsupervised community-detection arm, because on small disjoint per-step graphs scored against incomplete labels it gives a noisy result that does not serve the question. Language-model explanation summaries, because they add a second evaluation problem, faithfulness; deterministic evidence chains can be checked fact by fact.
 
@@ -143,6 +143,9 @@ flowchart TB
     F5N["Publish: relational signal<br/>already sits in the local<br/>features; Arm D not built"]
     F5Y["Publish: the comparison<br/>is underpowered; say what<br/>data would separate them"]
     P4["Phase 4, the argument<br/>decision matrix, charts,<br/>evidence chains,<br/>governance, decision log,<br/>engine comparison"]
+    P5A["Phase 5a, monitoring<br/>drift detector on<br/>unlabelled signals,<br/>second pre-registration,<br/>results explorer"]
+    J6{"Does each combined rule<br/>meet both pre-registered<br/>criteria?"}
+    F6["Either way, a finding<br/>lag and false alarms<br/>read together, on<br/>one known shift"]
     P5["Phase 5, planned<br/>actor-level dataset,<br/>heterogeneous graph"]
     P1 --> J1
     J1 -->|"no"| F1
@@ -162,7 +165,10 @@ flowchart TB
     F4 --> P4
     F5N --> P4
     F5Y --> P4
-    P4 -.-> P5
+    P4 --> P5A
+    P5A --> J6
+    J6 -->|"A: no, B: no"| F6
+    F6 -.-> P5
     classDef phase fill:#1f4e79,stroke:#1f4e79,color:#ffffff
     classDef decision fill:#f3f4f6,stroke:#4a4f55,stroke-width:2px,color:#1d1d1f
     classDef finding fill:#2e7d4f,stroke:#2e7d4f,color:#ffffff
@@ -184,9 +190,12 @@ flowchart TB
     class F5N off
     class F5Y off
     class P4 phase
+    class P5A phase
+    class J6 decision
+    class F6 finding
     class P5 planned
     linkStyle default stroke:#b0b4b9,stroke-width:1px
-    linkStyle 0,2,3,4,6,7,8,10,13,15 stroke:#1d1d1f,stroke-width:3px
+    linkStyle 0,2,3,4,6,7,8,10,13,15,18,19,20 stroke:#1d1d1f,stroke-width:3px
 ```
 <!-- end generated:junctions -->
 
@@ -374,6 +383,34 @@ Every chain is built with `graph/queries/`, and all 8,950 facts in them were rec
 Whether a chain is true and reaches the queue line is checked by rule; whether it is actionable by an investigator is a judgement. A seeded sample of 30 chains from the pre-shift queue is scored by the author in `data/store/runs/evidence-chain-review.csv`, outside git because the chains name transactions; the scores are saved without them in [`05-evals-and-guardrails/evidence-chain-scores.csv`](05-evals-and-guardrails/evidence-chain-scores.csv). All 30 scored: 18 actionable, the one judgement; on the two checks, 30 true and 13 sufficient; 13 all three. True and sufficient were filled by rule from the chain text. Actionable was drafted by Claude Opus 5.5 from the same prompt and blind sheet as the two models, then finalised by the author after both models' replies had been seen; the author changed some drafted answers, and how many was not recorded. Two language models, GPT-6 and Claude Sonnet 5.5, given the same rubric and definitions, plus a background paragraph on k, scored the same chains blind: each scored a sheet holding only the chain text, in a fresh chat with memory off, so neither saw the author's answers or the other model's. A peer, a person who had seen no scorer's answers, filled in the same blind sheet by hand, from the same definitions and background paragraph, with the output instructions written for a person. On actionable, the one judgement, the same answer came from the author and GPT-6 on 17 of 30, the author and Claude Sonnet 5.5 on 25 of 30, the author and the peer on 29 of 30, GPT-6 and Claude Sonnet 5.5 on 14 of 30, GPT-6 and the peer on 18 of 30 and Claude Sonnet 5.5 and the peer on 26 of 30. A pair is independent when neither scorer saw the other's answers before fixing their own. The author's actionable answers were finalised after both models' replies had been seen, so the author's agreement with either model is not independent. Corrected for chance with Cohen's kappa, where 0 is what chance alone would give and 1 is full agreement, actionable agreement was -0.03 for the author and GPT-6, 0.68 for the author and Claude Sonnet 5.5, 0.93 for the author and the peer, 0.04 for GPT-6 and Claude Sonnet 5.5, 0.10 for GPT-6 and the peer and 0.74 for Claude Sonnet 5.5 and the peer. Every pair with GPT-6 is at or below 0.20, slight agreement on Landis and Koch's scale: GPT-6 answered yes to actionable on 27 of 30 chains, so its raw agreement with the others is close to what chance would give. On true and sufficient, which the chain template decides, GPT-6 matched the author on 30 and 30 of 30, Claude Sonnet 5.5 matched the author on 30 and 30 of 30 and the peer matched the author on 30 and 30 of 30. The author's draft and one second scorer are both Claude models, so agreement between them may reflect a shared model family as much as shared judgement. Kappa on so few chains is imprecise and is given here without an interval, so this suggests whether the chains would serve an investigator; it does not demonstrate it. Source: `results/evidence-chain-review.json`.
 <!-- end generated:evidence-chains -->
 
+### Drift detection, Phase 5a
+
+Every arm collapsed after the shift, and nothing watched for it. Phase 5a adds a detector that needs no labels, because in production labels arrive too late to raise the alarm. It compares each step's local features, each arm's scores and each transaction's degree with the validation steps, and treats label rate as a check, never a trigger. The signals, windows, thresholds, combining rule and success criteria were fixed in [`01-the-bet/pre-registration-phase-5.md`](01-the-bet/pre-registration-phase-5.md), tagged `prereg-phase5-v1`, before any detector code existed.
+
+<!-- generated:drift by 00-build/render_readme.py from results/; do not edit by hand -->
+_[in review] Drafted by a build session on 2026-12-18; the author has not yet reviewed it._
+
+| Signal | Detection lag after step 43 | Lag, stability range | False alarms, steps 35 to 42 | False-alarm rate, stability range |
+|---|---|---|---|---|
+| Local features, stability index | not detected by step 49 | not detected | 1 of 8 (12.5%) | 12.5% to 25.0% |
+| Arm A's scores, Kolmogorov-Smirnov | 6 steps, at step 49 | 2 steps to not detected | 3 of 8 (37.5%) | 37.5% to 62.5% |
+| Arm B's scores, Kolmogorov-Smirnov | 0 steps, at step 43 | 0 steps | 3 of 8 (37.5%) | 37.5% to 50.0% |
+| Node degree, Kolmogorov-Smirnov | 3 steps, at step 46 | 0 steps to not detected | 0 of 8 (0.0%) | 0.0% |
+| Label rate, labelled check only | 0 steps, at step 43 | 0 steps | 6 of 8 (75.0%) | 75.0% to 87.5% |
+| **Combined rule, Arm A** | not detected by step 49 | 3 steps to not detected | 1 of 8 (12.5%) | 12.5% to 25.0% |
+| **Combined rule, Arm B** | not detected by step 49 | 0 steps to not detected | 1 of 8 (12.5%) | 12.5% to 25.0% |
+
+Each combined rule fires when at least 2 of its three families fire at the same step; label rate is never part of it. Arm A's combined rule (local features, Arm A's scores, node degree) fails on lag; the result on false alarms is fragile, because its stability range crosses the bar. Arm B's combined rule (local features, Arm B's scores, node degree) fails on lag; the result on lag and false alarms is fragile, because its stability range crosses the bar.
+
+**Read together.** A signal that fires at every step has no lag at all and raises an alarm at every stable step, and is useless, so neither column means anything alone. Each lag is one observed count from one event. The stability ranges come from 1,000 resamples of the transactions within each step, the reference window included: they show how much the result moves when the transactions are resampled, not how the detector would do on another shift. Intervals call differences only, because zero is the ideal for a lag or a false-alarm rate on its own.
+
+**Differences outside the noise band**, of 9 pre-registered pairs, each on the same resamples: Arm B's scores minus Arm A's scores: lag -6 steps (-7.0 to -2.0), Arm B's scores fires earlier, outside the noise band; Arm A's combined rule minus label rate: lag +7 steps (+3.0 to +7.0, a not-detected lag counted as 7), label rate fires earlier, outside the noise band; Arm A's combined rule minus Arm A's scores: false-alarm rate -25.0 pts (-50.0 pts to -12.5 pts), Arm A's combined rule raises fewer false alarms, outside the noise band; Arm A's combined rule minus node degree: false-alarm rate +12.5 pts (+12.5 pts to +25.0 pts), node degree raises fewer false alarms, outside the noise band; Arm B's combined rule minus Arm B's scores: false-alarm rate -25.0 pts (-37.5 pts to -12.5 pts), Arm B's combined rule raises fewer false alarms, outside the noise band; Arm B's combined rule minus node degree: false-alarm rate +12.5 pts (+12.5 pts to +25.0 pts), node degree raises fewer false alarms, outside the noise band; Arm A's combined rule minus label rate: false-alarm rate -62.5 pts (-75.0 pts to -50.0 pts), Arm A's combined rule raises fewer false alarms, outside the noise band; Arm B's combined rule minus label rate: false-alarm rate -62.5 pts (-75.0 pts to -50.0 pts), Arm B's combined rule raises fewer false alarms, outside the noise band. Every other difference is within the noise band.
+
+**The pre-registered expectation was wrong.** It read: "The score signals fire first, within two steps of the shift, and the feature block fires later or not at all. Wrong if the feature block fires first, or no unlabelled signal fires before label rate does." It was wrong because label rate fired at step 43 and the earliest unlabelled signal fired at the same step, not before. The first half held: a score signal fired within two steps of the shift, and before the feature block.
+
+**What this does not establish.** How the detector would do on another shift, or on gradual drift; the shift at step 43 was abrupt, and the shift point, the arms' collapse and the label counts per step were known before the detector was pre-registered. Label rate has no delay in this dataset, which flatters it against the unlabelled signals. The thresholds are fixed by convention and judgement, not fitted, so a tuned detector might do better or worse. This is a cryptocurrency transaction graph, not payments data. Source: `results/drift-detection.json`.
+<!-- end generated:drift -->
+
 ---
 
 ## Deliverables at a glance
@@ -402,6 +439,9 @@ Whether a chain is true and reaches the queue line is checked by rule; whether i
 | 20 | Business case, kill criteria and OKRs | All | Accepted | [`02-the-decision/`](02-the-decision/) |
 | 21 | Team charter | All | Accepted | [`docs/team-charter.md`](docs/team-charter.md) |
 | 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |
+| 23 | Phase 5a pre-registration, tagged and hash-enforced | 5a | Done; tagged `prereg-phase5-v1` before any detector code existed | [`01-the-bet/pre-registration-phase-5.md`](01-the-bet/pre-registration-phase-5.md) |
+| 24 | Drift detector and its evaluation | 5a | Done, [in review]; result under [Drift detection](#drift-detection-phase-5a) | `00-build/drift_detection.py`, `results/drift-detection.json` |
+| 25 | Static results explorer | 5a | Done, [in review]; one self-contained page with `results/` embedded unchanged, published on GitHub Pages | [the explorer](https://igoko-consulting.github.io/graph-risk-evals/explorer.html); source [`site/explorer.html`](site/explorer.html) |
 
 ---
 
@@ -430,6 +470,7 @@ Separated deliberately into three categories.
 - **Anything about real-time performance.** The dataset is static and small. Ingest throughput, concurrency and freshness are not testable and no claim is made about them.
 - **Production economics at scale.** The cost model is modelled, not measured, and dominated by an assumed analyst cost per alert with a stated sensitivity range.
 - **Generalisation from one dataset.** One graph, one regime shift, one label distribution.
+- **How the drift detector would do on another shift.** It is evaluated on the one known shift, which was abrupt, and which was known, with its effect on every arm, before the detector was pre-registered.
 - **Whether a different GNN would close the gap.** Arm D is one architecture with one search space, fixed before any result and given the same trial count as the tree models. A deeper model, other aggregators or the <!-- value:aggregate-features -->72<!-- end value --> aggregate features as input are not tested.
 - **What a longer project would test.** This was a two-day discovery sprint. A second dataset, other model families, adversarial behaviour and the unsupervised arm are untested, and the [Phase 5 plan](#planned-extension-phase-5) names what would come next.
 - **Whether the evidence chains help an investigator.** Their facts are checked by code, and whether a chain is true and reaches the queue line is checked by rule. Whether it is actionable by an investigator is a judgement. The review sample is scored by the author, two models and a peer; the author's answers were drafted by a model and finalised after both models' replies had been seen, so the author's agreement with the models is not independent. Their agreement on actionable is under Evidence chains, raw and on a small sample, so it suggests at most.
@@ -468,7 +509,7 @@ Colours show the kind of work: rule-based code, a model, a person deciding, or a
 - **4, the graph store:** one graph per time step, rather than a store that versions each link.
 - **5, rung 3 graph features:** structural features and neighbours' scores, as traversal queries in [`graph/queries/`](graph/queries/). The design's device and beneficiary features need data this dataset does not have. Hop distance to a confirmed bad actor was removed in review, because here it could only read labels from the step it scored ([`docs/prd-review.md`](docs/prd-review.md)).
 - **6, graph models:** a GNN only, Arm D. Graph algorithms proper, rung 4, were deferred.
-- **7, the evaluation harness:** time-aware splits, leakage tests that gate every result built on features, precision at a fixed alert budget and modelled cost per true positive, reported before and after the regime shift. Drift monitoring is not built.
+- **7, the evaluation harness:** time-aware splits, leakage tests that gate every result built on features, precision at a fixed alert budget and modelled cost per true positive, reported before and after the regime shift. Drift monitoring is built offline, as [Phase 5a](#drift-detection-phase-5a): a detector on unlabelled signals, evaluated against the one known shift.
 - **Everything else is design only.** There is no identity resolution, since the data has no entities to resolve ([`docs/entity-resolution.md`](docs/entity-resolution.md)), and no feature store, decision service, off switch, case management, audit log or label loop. The [evidence chains](#evidence-chains) are the kind of evidence case management would show; the case tool itself is not built.
 
 **The design choices, and the case against each.**
@@ -491,9 +532,11 @@ Colours show the kind of work: rule-based code, a model, a person deciding, or a
 
 ## Planned extension, Phase 5
 
+**Phase 5a, monitoring, comes first.** [PRD v3](prds/prd-v3.md) puts a drift detector and a static results explorer ahead of the actor-level extension, because the largest open gap was that nothing watched for the regime shift. The detector is under [Drift detection](#drift-detection-phase-5a).
+
 An actor-level extension of the same dataset adds wallet-address nodes with their own features, plus real address-to-address, address-to-transaction and transaction-to-address edge sets. That gives **entity nodes rather than transaction nodes**, actor-to-actor edges, the shape a mule network takes in payments, here between Bitcoin wallet addresses, and a genuinely heterogeneous graph.
 
-Datasets sit behind a loader interface from the first commit, so this is additive rather than a rebuild. Three things to settle before adopting it: the compute budget at a far larger edge count, overlap between its added structural features and those computed here, and the prior work already published on it. Its size is set out in the [PRD](prds/prd-v2.md); this page quotes only figures from `results/`.
+Datasets sit behind a loader interface from the first commit, so this is additive rather than a rebuild. Three things to settle before adopting it: the compute budget at a far larger edge count, overlap between its added structural features and those computed here, and the prior work already published on it. Its size is set out in the [PRD](prds/prd-v3.md); this page quotes only figures from `results/`.
 
 ---
 
@@ -505,8 +548,16 @@ make all
 
 One command on a clean clone. Pinned versions, laptop CPU. Datasets are fetched by script and never committed. Needs [uv](https://docs.astral.sh/uv/) or Python 3.13; see `00-build/NOTES.md`.
 
+To rebuild only the results explorer from `results/`, without the data or the full run:
+
+```bash
+make explorer
+```
+
+Open `site/explorer.html` from a clone in any browser; it needs no server and loads nothing from the network. The same page, as `make explorer` builds it and as committed, is published at [igoko-consulting.github.io/graph-risk-evals/explorer.html](https://igoko-consulting.github.io/graph-risk-evals/explorer.html); it makes no network calls when viewed. `.github/workflows/publish-explorer.yml` publishes `site/` on each push to `main` that changes it, and does nothing else.
+
 <!-- generated:runtime by 00-build/render_readme.py from results/; do not edit by hand -->
-The last clean-clone run of `make all` took 8.5 hours on an Apple M3 Pro with 6 performance cores, against the specification's target of 30 minutes. The target gave way to full tuning: every arm is tuned in full at every label budget, and that stage dominates. The figure includes install and download, which depend on the network. Source: `results/pipeline-runtime.json`.
+The last clean-clone run of `make all` took 7.9 hours on an Apple M3 Pro with 6 performance cores, against the specification's target of 30 minutes. The target gave way to full tuning: every arm is tuned in full at every label budget, and that stage dominates. The figure includes install and download, which depend on the network. Source: `results/pipeline-runtime.json`.
 <!-- end generated:runtime -->
 
 ---
@@ -515,7 +566,7 @@ The last clean-clone run of `make all` took 8.5 hours on an Apple M3 Pro with 6 
 
 ```
 00-build/                 pipeline: loaders, features, arms, evaluation
-01-the-bet/               pre-registration, hypotheses, kill criteria
+01-the-bet/               pre-registrations, hypotheses, kill criteria
 02-the-decision/          the ladder, build-vs-buy, business case, OKRs
 03-the-margin/            cost model, assumptions, sensitivity
 04-the-data/              dataset notes, labels, leakage tests
@@ -527,6 +578,9 @@ graph/queries/            traversal queries for Arm B features
 graph/sql/                the same workloads in SQL, for the engine comparison
 results/                  JSON. every result on this page comes from here
 site/charts/              static charts, written by code from results/
+site/explorer.html        results explorer: one page, results/ embedded unchanged
+site/index.html           sends the GitHub Pages root address to explorer.html
+.github/workflows/        publishes site/ to GitHub Pages; runs no pipeline and no checks
 prds/                     versioned PRDs, never overwritten
 docs/                     review disposition, team charter, notes, diagrams
 ```
@@ -541,7 +595,7 @@ Conventions, eval structure, strategy framing and roadmap format are carried acr
 
 ## Appendix: critical user journeys
 
-The journeys the specification was written for, with their priority. Each is also scored with RICE in the [PRD](prds/prd-v2.md#critical-user-journeys). The scores are the author's own estimates, with no second scorer, so they stay there rather than on this page, which quotes only figures from `results/`. In a team they would be scored with engineering and analytics present.
+The journeys the specification was written for, with their priority. Each is also scored with RICE in the [PRD](prds/prd-v3.md#critical-user-journeys). The scores are the author's own estimates, with no second scorer, so they stay there rather than on this page, which quotes only figures from `results/`. In a team they would be scored with engineering and analytics present.
 
 | ID | Theme | User story | Priority |
 |---|---|---|---|

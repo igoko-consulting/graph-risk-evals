@@ -2,9 +2,9 @@
   "result": "evidence-chain-review",
   "provenance": {
     "generated_by": "evidence_review.py",
-    "generated_at": "2026-12-09T15:16:36+00:00",
+    "generated_at": "2026-12-18T16:44:13+00:00",
     "git": {
-      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
+      "commit": "e5a9f806381327e8cab2ff1d6ca59a831d426e09",
       "uncommitted_changes": false
     },
     "preregistration": {

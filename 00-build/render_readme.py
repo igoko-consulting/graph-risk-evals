@@ -825,6 +825,9 @@ JUNCTION_NODES = {
     "F5N": ("finding", '["Publish: relational signal<br/>already sits in the local<br/>features; Arm D not built"]'),
     "F5Y": ("stop", '["Publish: the comparison<br/>is underpowered; say what<br/>data would separate them"]'),
     "P4": ("phase", '["Phase 4, the argument<br/>decision matrix, charts,<br/>evidence chains,<br/>governance, decision log,<br/>engine comparison"]'),
+    "P5A": ("phase", '["Phase 5a, monitoring<br/>drift detector on<br/>unlabelled signals,<br/>second pre-registration,<br/>results explorer"]'),
+    "J6": ("decision", '{"Does each combined rule<br/>meet both pre-registered<br/>criteria?"}'),
+    "F6": ("finding", '["Either way, a finding<br/>lag and false alarms<br/>read together, on<br/>one known shift"]'),
     "P5": ("planned", '["Phase 5, planned<br/>actor-level dataset,<br/>heterogeneous graph"]'),
 }
 JUNCTION_STYLES = (
@@ -837,15 +840,159 @@ JUNCTION_STYLES = (
 )
 
 
-def junctions_block(ab: dict | None, ev3: dict | None, budget: dict | None) -> str:
+DRIFT_NAMES = {"F": "local features", "S_A": "Arm A's scores", "S_B": "Arm B's scores", "T": "node degree",
+               "L": "label rate", "combined_A": "Arm A's combined rule", "combined_B": "Arm B's combined rule"}
+DRIFT_ROWS = (("F", "Local features, stability index"), ("S_A", "Arm A's scores, Kolmogorov-Smirnov"),
+              ("S_B", "Arm B's scores, Kolmogorov-Smirnov"), ("T", "Node degree, Kolmogorov-Smirnov"),
+              ("L", "Label rate, labelled check only"))
+DRIFT_CRITERIA = {"detection_lag_at_most_2_steps": "lag", "at_most_1_false_alarm_in_8_stable_steps": "false alarms"}
+
+
+def steps_text(x: float) -> str:
+    n = f"{x:.1f}".removesuffix(".0")
+    return f"{n} step" if n == "1" else f"{n} steps"
+
+
+def drift_lag_cell(s: dict, w: dict) -> str:
+    if not s["detected"]:
+        return f"not detected by step {w['shift'][1]}"
+    return f"{steps_text(s['detection_lag'])}, at step {w['shift_step'] + s['detection_lag']}"
+
+
+def drift_lag_range(s: dict, w: dict) -> str:
+    ci, last = s["stability"]["detection_lag"], w["shift"][1] - w["shift_step"] + 1
+    bound = lambda x: "not detected" if x >= last else steps_text(x)
+    return span(bound(ci["low"]), bound(ci["high"]))
+
+
+def span(low: str, high: str) -> str:
+    return low if low == high else f"{low} to {high}"
+
+
+def drift_alarm_cell(s: dict) -> str:
+    return f"{s['false_alarms']} of {s['stable_steps']} ({pct(s['false_alarm_rate'])})"
+
+
+def drift_row(label: str, s: dict, w: dict) -> str:
+    ci = s["stability"]["false_alarm_rate"]
+    return (f"| {label} | {drift_lag_cell(s, w)} | {drift_lag_range(s, w)} | {drift_alarm_cell(s)} "
+            f"| {span(pct(ci['low']), pct(ci['high']))} |")
+
+
+def drift_label(d: dict) -> str:
+    return ", ".join(f"{arm}: {'yes' if c['success']['succeeds'] else 'no'}" for arm, c in d["combined"].items())
+
+
+def drift_verdict(text: str) -> str:
+    code, _, rest = text.partition(" ")
+    return f"{DRIFT_NAMES[code]} {rest}" if code in DRIFT_NAMES else text
+
+
+def drift_pair(name: str) -> str:
+    first, second = name.split(" minus ")
+    return f"{DRIFT_NAMES[first]} minus {DRIFT_NAMES[second]}"
+
+
+def drift_success(arm: str, c: dict) -> str:
+    sc = c["success"]
+    failed = [DRIFT_CRITERIA[k] for k in sc["failed_criteria"]]
+    fragile = [DRIFT_CRITERIA[k] for k in DRIFT_CRITERIA if sc[k]["fragile"]]
+    outcome = "meets both pre-registered criteria" if sc["succeeds"] else f"fails on {joined(failed)}"
+    note = f"; the result on {joined(fragile)} is fragile, because its stability range crosses the bar" if fragile else ""
+    return f"Arm {arm}'s combined rule ({', '.join(DRIFT_NAMES[f] for f in c['families'])}) {outcome}{note}."
+
+
+def drift_prediction_reason(p: dict, shift_step: int, censored_as: int) -> str:
+    """Which clause of the stated expectation decided it, since its first half can hold while a refutation applies."""
+    if p["outcome"] != "wrong":
+        return ""
+    lag = p["lags_with_not_detected_as_7"]
+    reasons = []
+    if p["feature_block_fired_first"]:
+        reasons.append("the feature block fired first")
+    if p["no_unlabelled_signal_before_label_rate"]:
+        if lag["L"] >= censored_as:
+            reasons.append(f"no signal fired by step {shift_step + censored_as - 1}")
+        else:
+            first = min(v for name, v in lag.items() if name != "L")
+            when = "at the same step" if first == lag["L"] else "after it"
+            reasons.append(f"label rate fired at step {shift_step + lag['L']} and the earliest unlabelled signal "
+                           f"fired {when}, not before")
+    held = (" The first half held: a score signal fired within two steps of the shift, and before the feature "
+            "block.") if p["score_signals_fired_first_within_2_steps"] else ""
+    return f" It was wrong because {' and '.join(reasons)}.{held}"
+
+
+def drift_block(d: dict) -> str:
+    w, sig, comb = d["windows"], d["signals"], d["combined"]
+    stable, shift = w["stable"], w["shift"]
+    rows = [
+        f"| Signal | Detection lag after step {w['shift_step']} | Lag, stability range | False alarms, steps {stable[0]} "
+        f"to {stable[1]} | False-alarm rate, stability range |",
+        "|---|---|---|---|---|",
+    ]
+    rows += [drift_row(label, sig[name], w) for name, label in DRIFT_ROWS]
+    rows += [drift_row(f"**Combined rule, Arm {arm}**", c, w) for arm, c in comb.items()]
+    censored_as = d["rules"]["not_detected_in_differences"]
+    called = [f"{drift_pair(name)}: lag {signed_steps(c['detection_lag'], censored_as)}, "
+              f"{drift_verdict(c['detection_lag']['verdict'])}"
+              for name, c in d["paired_differences"].items() if c["detection_lag"]["verdict"] != "within the noise band"]
+    called += [f"{drift_pair(name)}: false-alarm rate {signed(c['false_alarm_rate']['difference'])} "
+               f"({signed(c['false_alarm_rate']['interval_95']['low'])} to "
+               f"{signed(c['false_alarm_rate']['interval_95']['high'])}), {drift_verdict(c['false_alarm_rate']['verdict'])}"
+               for name, c in d["paired_differences"].items() if c["false_alarm_rate"]["verdict"] != "within the noise band"]
+    pairs = len(d["paired_differences"])
+    p = d["prediction"]
+    prediction = {"held": "held", "wrong": "was wrong", "neither held nor refuted": "neither held nor was refuted"}[p["outcome"]]
+    b = d["bootstrap"]
+    notes = [
+        "",
+        f"Each combined rule {d['rules']['combined']}. "
+        + " ".join(drift_success(arm, c) for arm, c in comb.items()),
+        "",
+        "**Read together.** A signal that fires at every step has no lag at all and raises an alarm at every stable "
+        "step, and is useless, so neither column means anything alone. Each lag is one observed count from one event. The stability "
+        f"ranges come from {b['resamples']:,} resamples of the transactions within each step, the reference window "
+        "included: they show how much the result moves when the transactions are resampled, not how the detector would "
+        "do on another shift. Intervals call differences only, because zero is the ideal for a lag or a false-alarm "
+        "rate on its own.",
+        "",
+        (f"**Differences outside the noise band**, of {pairs} pre-registered pairs, each on the same resamples: "
+         + "; ".join(called) + ". Every other difference is within the noise band." if called else
+         f"**No difference is outside the noise band**, across {pairs} pre-registered pairs on the same resamples."),
+        "",
+        f"**The pre-registered expectation {prediction}.** It read: \"{p['stated']}\""
+        + drift_prediction_reason(p, w["shift_step"], censored_as),
+        "",
+        "**What this does not establish.** How the detector would do on another shift, or on gradual drift; the shift at "
+        f"step {w['shift_step']} was abrupt, and the shift point, the arms' collapse and the label counts per step were "
+        "known before the detector was pre-registered. Label rate has no delay in this dataset, which flatters it against "
+        "the unlabelled signals. The thresholds are fixed by convention and judgement, not fitted, so a tuned detector "
+        "might do better or worse. This is a cryptocurrency transaction graph, not payments data. "
+        "Source: `results/drift-detection.json`.",
+    ]
+    return "\n".join(["_[in review] Drafted by a build session on 2026-12-18; the author has not yet reviewed it._", ""]
+                     + rows + notes)
+
+
+def signed_steps(c: dict, censored_as: int) -> str:
+    ci = c["interval_95"]
+    note = f", a not-detected lag counted as {censored_as}" if c["censored"] else ""
+    return f"{c['difference']:+d} steps ({ci['low']:+.1f} to {ci['high']:+.1f}{note})"
+
+
+def junctions_block(ab: dict | None, ev3: dict | None, budget: dict | None, drift: dict | None = None) -> str:
     """The pre-registered junctions as Mermaid, the branch each result took drawn heavy. Reads outcomes; decides none."""
     h4 = budget["H4"]["outcome"].replace('"', "'") if budget else None
     edges = [("P1", "J1", None), ("J1", "F1", "no"), ("J1", "P2", "yes"), ("P2", "J2", None),
              ("J2", "P3", "yes"), ("J2", "J5", "no"), ("P3", "J3", None), ("P3", "J4", None),
              ("J3", "F3N", "no"), ("J3", "F3Y", "yes"), ("J4", "F4", h4),
              ("J5", "F5N", "no"), ("J5", "F5Y", "yes"),
-             ("F3N", "P4", None), ("F3Y", "P4", None), ("F4", "P4", None), ("F5N", "P4", None), ("F5Y", "P4", None)]
+             ("F3N", "P4", None), ("F3Y", "P4", None), ("F4", "P4", None), ("F5N", "P4", None), ("F5Y", "P4", None),
+             ("P4", "P5A", None), ("P5A", "J6", None), ("J6", "F6", drift_label(drift) if drift else None)]
     taken = set()
+    if drift:
+        taken |= {("P4", "P5A"), ("P5A", "J6"), ("J6", "F6")}
     if ab:
         taken |= {("P1", "J1"), ("J1", "P2"), ("P2", "J2")}
         if ab["kill_criterion"]["fires"]:
@@ -861,7 +1008,7 @@ def junctions_block(ab: dict | None, ev3: dict | None, budget: dict | None) -> s
     lines = ["```mermaid", "flowchart TB"]
     lines += [f"    {node}{shape}" for node, (_, shape) in JUNCTION_NODES.items()]
     lines += [f"    {a} -->{f'|\"{label}\"|' if label else ''} {b}" for a, b, label in edges]
-    lines.append("    P4 -.-> P5")
+    lines.append("    F6 -.-> P5")
     lines += [f"    {style}" for style in JUNCTION_STYLES]
     for node, (kind, _) in JUNCTION_NODES.items():
         lines.append(f"    class {node} {kind if node in on_path or kind == 'planned' else 'off'}")
@@ -876,10 +1023,14 @@ def junctions_block(ab: dict | None, ev3: dict | None, budget: dict | None) -> s
 def main() -> None:
     values = prose_values()
     text = fill_values(README.read_text(), values, "README.md")
+    drift = read_result("drift-detection")["data"] if is_result("drift-detection") else None
     text = replace_block(text, "junctions", junctions_block(
         read_result("evaluation-arms-a-b")["data"] if (RESULTS / "evaluation-arms-a-b.json").is_file() else None,
         read_result("evaluation-phase-3")["data"] if (RESULTS / "evaluation-phase-3.json").is_file() else None,
-        read_result("label-budget-curve")["data"] if (RESULTS / "label-budget-curve.json").is_file() else None))
+        read_result("label-budget-curve")["data"] if (RESULTS / "label-budget-curve.json").is_file() else None,
+        drift))
+    if drift:
+        text = replace_block(text, "drift", drift_block(drift))
     if (RESULTS / "evidence-chains.json").is_file():
         review = read_result("evidence-chain-review")["data"] if (RESULTS / "evidence-chain-review.json").is_file() else None
         text = replace_block(text, "evidence-chains", evidence_block(read_result("evidence-chains")["data"], review))

@@ -2,9 +2,9 @@
   "result": "class-balance-by-time-step",
   "provenance": {
     "generated_by": "class_balance.py",
-    "generated_at": "2026-12-09T12:57:42+00:00",
+    "generated_at": "2026-12-18T14:53:13+00:00",
     "git": {
-      "commit": "eabac4d3382d2ef00bdd43cabca531a1179cc713",
+      "commit": "e5a9f806381327e8cab2ff1d6ca59a831d426e09",
       "uncommitted_changes": false
     },
     "preregistration": {

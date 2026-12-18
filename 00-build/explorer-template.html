@@ -308,8 +308,10 @@ function gates() {
     dirty.length
       ? `Clean tree: ${names.length - dirty.length} of ${names.length} record no uncommitted code changes; ${list(dirty)} record uncommitted changes, which the gate policy treats as advisory.`
       : `Clean tree: all ${names.length} record no uncommitted code changes.`,
-    `Commits: the results were written at ${Object.keys(byCommit).length} commits. ` +
-      Object.entries(byCommit).map(([c, ns]) => `${short(c)}: ${ns.join(", ")}`).join("; ") + ".",
+    Object.keys(byCommit).length === 1
+      ? `Commits: every result was written at commit ${short(Object.keys(byCommit)[0])}.`
+      : `Commits: the results were written at ${Object.keys(byCommit).length} commits. ` +
+        Object.entries(byCommit).map(([c, ns]) => `${short(c)}: ${ns.join(", ")}`).join("; ") + ".",
     dataSets.length === 1
       ? `Data: every result records the same ${Object.keys(JSON.parse(dataSets[0])).length} data-file checksums, listed below.`
       : `Data: the results record ${dataSets.length} different sets of data-file checksums.`,
@@ -536,7 +538,21 @@ function shiftSection() {
   const pr = dd.prediction;
   const outcome = { held: "held", wrong: "was wrong", "neither held nor refuted": "neither held nor was refuted" }[pr.outcome];
   host.append(h("p", {}, `Each combined rule ${dd.rules.combined}. ${lines.join(" ")}`));
-  host.append(h("p", {}, `The pre-registered expectation ${outcome}. It read: "${pr.stated}"`));
+  let why = "";
+  if (pr.outcome === "wrong") {
+    const lag = pr.lags_with_not_detected_as_7, cens = dd.rules.not_detected_in_differences, reasons = [];
+    if (pr.feature_block_fired_first) reasons.push("the feature block fired first");
+    if (pr.no_unlabelled_signal_before_label_rate) {
+      if (lag.L >= cens) reasons.push(`no signal fired by step ${w.shift_step + cens - 1}`);
+      else {
+        const first = Math.min(...Object.entries(lag).filter(([n]) => n !== "L").map(([, v]) => v));
+        reasons.push(`label rate fired at step ${w.shift_step + lag.L} and the earliest unlabelled signal fired ${first === lag.L ? "at the same step" : "after it"}, not before`);
+      }
+    }
+    why = ` It was wrong because ${reasons.join(" and ")}.` +
+      (pr.score_signals_fired_first_within_2_steps ? " The first half held: a score signal fired within two steps of the shift, and before the feature block." : "");
+  }
+  host.append(h("p", {}, `The pre-registered expectation ${outcome}. It read: "${pr.stated}"${why}`));
   host.append(h("p", { class: "note" }, `${dd.description} The stability ranges come from ${dd.bootstrap.resamples.toLocaleString("en-GB")} resamples: ${dd.bootstrap.reads_as}. ${dd.label_rate_note}`));
   host.append(precisionTable());
   host.append(details("Table: drift signals by step",
