@@ -1449,3 +1449,279 @@ y	y	y
 ## Build prompts
 
 The prompts that started the build sessions are in [`docs/claude-code-prompt-session0.md`](docs/claude-code-prompt-session0.md) and [`docs/claude-code-prompt.md`](docs/claude-code-prompt.md). Session transcripts are not published: they are long and hold material outside this project.
+
+---
+
+## Phase 5a build
+
+The brief that started the Phase 5a build session, the checks the coordinating session added to it, the build session's reply, and the author's decisions, in order. Verbatim, except one sentence about who might be reading the repository, omitted where marked because it is not project material. The prompts and replies are in fenced blocks so their own headings do not join this page's.
+
+### The brief
+
+```text
+Prompt 1 — graph-risk-evals, Phase 5: drift detection and a results explorer
+
+Read `CLAUDE.md` first. Every rule in it binds this session. `prds/prd-v2.md` is the specification; `prd-v1.md` is historical and must not be implemented.
+
+This is Phase 5. Two deliverables, in this order. Do not start the second until the first is measured and written to `results/`.
+
+Deliverable 1: a drift detector, and an evaluation of the detector itself
+
+The problem. The repository's headline finding is that after the regime shift every arm collapsed, and that the ranking between arms before the shift told us almost nothing about which would survive it. The shift was discovered after the fact. Nothing monitors for it. That is the largest open gap in the work and the one a reader will find first.
+
+The product constraint that shapes the design. In production, labels arrive late. A detector that needs labels to notice degradation notices it too late to be useful. So the primary detector must work on unlabelled signal: feature distributions, score distributions, and graph topology. A label-based check is a secondary confirmation, not the trigger.
+
+Pre-register before you write any detector code. Add a Phase 5 section to `01-the-bet/pre-registration.md`, commit it, and tag it as the gate policy requires. It must fix, in advance:
+* Which unlabelled signals are monitored. Propose: population stability index on the local feature block; a Kolmogorov–Smirnov statistic on Arm A's and Arm B's score distributions against a reference window; label-rate as a secondary labelled check; and at least one graph-topology signal such as mean degree or component-size distribution per step.
+* The reference window and the comparison window, in time steps.
+* The firing threshold for each signal, and the rule for combining them. State whether a single signal firing is enough or whether two must agree.
+* The success criteria for the detector, which are the two numbers below.
+
+Do not tune the thresholds after seeing the detection result. If you want a tuning stage, pre-register it as a separate stage on the validation steps only, and say so.
+
+How the detector is evaluated. The shift point in this dataset is known, which is what makes this measurable:
+* Detection lag: how many time steps after the true shift does each signal fire, and how many does the combined rule take.
+* False alarm rate: how often each signal fires during the stable pre-shift period, when nothing has changed.
+
+Report both with paired bootstrap intervals, under the existing protocol. Apply the existing rule: claim nothing where the interval includes zero. A detector that fires on step one and every step thereafter has a detection lag of zero and is useless, so the two numbers must be read together and the write-up must say so.
+
+Integration. Results go through `results_io.write_result` so they carry the commit, the data checksums, the pre-registration hash and the gate status, as every other result does. Write to `results/drift-detection.json`. Add unit tests under `tests/` in the style of the existing gate tests, pinning the firing rule so a later change cannot silently alter it.
+
+Then update the record. Add the detector to `05-evals-and-guardrails/coverage-matrix.md` as the check that now covers undetected regime change, and state honestly what it still does not cover. Add a Phase 5 row to `07-decision-log/decision-log.md` only if there is a production decision of mine it maps to; if there is not, leave it out. Update `change_log.md`. Regenerate the README blocks with `render_readme.py` so no number is typed by hand.
+
+Deliverable 2: a static results explorer
+
+Why it belongs here. The README's engineering section lists "Static, reproducible, one command" with the stated cost "no interactive explorer yet". This closes that deferred item. It is not a new source of truth and it must not become one.
+
+Constraints, which are not negotiable:
+* It reads the generated JSON in `results/` at load time. It never contains a figure typed by hand, and it never recomputes a metric. If a number is not in `results/`, it does not appear.
+* It is a single self-contained HTML file with inline CSS and JavaScript, no build step, no framework, no CDN dependency, no server. It opens from the filesystem in a browser.
+* It is built from a clean clone by one `make` target alongside everything else.
+* It carries the same provenance the README does: the commit, the data checksums and the gate status for each result shown, read from the JSON rather than asserted.
+
+What it shows:
+* Precision at k per arm across time steps, with the regime shift marked, and the drift signals overlaid on the same axis so the detection lag is visible rather than described.
+* Cost per true positive per arm, before and after the shift.
+* The arm comparison table with its confidence intervals.
+* A plain statement, generated from the gate status, of which results passed which gates.
+
+On charts: follow the dataviz skill if one is available in the session. If not, keep it restrained: one accessible categorical palette, no gradients, no 3D, axis labels with units, intervals drawn rather than implied.
+
+Working rules for this session
+* Commit messages carry no co-authored-by and no generated-by attribution lines.
+* Record the prompts used and the replies in `PROMPTS.md`, verbatim, as the existing entries do.
+* Pin any new dependency in `requirements.txt` with an exact version. Prefer adding none: the explorer should need no Python dependency at all, and the detector should need nothing beyond numpy, scipy and scikit-learn.
+* If a rule in `CLAUDE.md` blocks the work, stop and say so rather than working around it.
+* Report at the end: what was measured, what the two detector numbers are, what the explorer shows, and what you would not claim from any of it.
+```
+
+### Checks added by the coordinating session
+
+```text
+Before writing anything, check these points against the code and the PRD. Each one may be a reason to stop and ask under `CLAUDE.md`'s "When to stop and ask"; none has been verified yet:
+1. **Gate 1 and the pre-registration.** Red line 1 requires the pre-registration hash to match the `prereg-v1` tag. Editing `01-the-bet/pre-registration.md` would change its hash, and tagged commits must never be amended. Read how Gate 1 works before deciding between, for example, a separate Phase 5 pre-registration file with its own tag, and a change to the gate. Either may change a red line, so ask before choosing.
+2. **What Phase 5 means in the PRD.** The README has a "Planned extension, Phase 5" section, at about line 492. If `prds/prd-v2.md` defines Phase 5 differently, this work changes the spec. PRDs are versioned, never overwritten, so ask whether this needs a `prd-v3`.
+3. **Bootstrap on one shift.** The dataset has one known shift, at step 43, so detection lag is measured on a single event. A paired bootstrap interval over one event may say nothing. Say how you would make the interval meaningful, or report lag as a single observed count with that limit stated. Settle this before you pre-register.
+4. **Scores for the detector.** Find out whether per-step scores for Arms A and B are kept anywhere, or whether the detector needs a rerun. A clean-clone `make all` takes 7.4 to 8.5 hours, so run anything that long in the background.
+5. **The explorer and `file://`.** Browsers usually block `fetch()` of local JSON from a page opened from the filesystem. "Reads `results/` at load time", "opens from the filesystem" and "no server" may not all hold at once. Look at how the existing `site/` reads JSON. Then propose one option, such as inlining the JSON into the HTML at build time, unchanged, by the `make` target, and ask before building it.
+```
+
+### The build session's reply, before writing anything
+
+```text
+I've stopped before writing anything. Four of the five checks need your decision, and following the brief as written would stop every result from being written. Nothing in the repo has changed: `main` is still clean at `538bfc9`. The full notes are in the shared notes folder as `gre-phase5-preflight.md`.
+
+## 1. Gate 1: the brief as written would break it
+- **What I found:** `00-build/prereg_gate.py` hashes the whole of `01-the-bet/pre-registration.md` and compares it with the copy at the `prereg-v1` tag. Adding a Phase 5 section changes the hash, so every later write to `results/` would be refused. The file's own header also says it is never edited.
+- **Proposal:** put the Phase 5 commitments in a new file, `01-the-bet/pre-registration-phase-5.md`. Commit it on its own and give it its own tag, `prereg-phase5-v1`.
+  - The gate keeps checking `prereg-v1` for every result, exactly as now.
+  - It also checks the new file for Phase 5 results, and both hashes go into the result's record.
+- **What it needs from you:** red line 1 in `CLAUDE.md` has to be reworded to cover the second tag. That is your edit. `gate-policy.md` would also get a new row.
+- **Rejected:**
+  - Adding to the existing file and tagging it again as `prereg-v2` breaks the red line's wording.
+  - Moving the `prereg-v1` tag rewrites tagged history.
+
+## 2. This work changes the spec
+- **PRD v2's Phase 5 is something else.** It is the actor-level dataset first, then the threshold explorer (requirement 19, P2), and the other deferred items. Drift detection is not in the PRD at all.
+- **The record says the same.** The README's Phase 5 section and its junction diagram both describe the actor-level extension. The README's design section says "Drift monitoring is not built". The 10 December change-log entry says the actor-level extension is not started.
+- **A new PRD file is already settled.** The failure taxonomy records your ruling that any later PRD change goes into a new file, so this needs `prds/prd-v3.md`. `CLAUDE.md` names `prd-v2.md` as the working spec, so that line needs your edit too.
+- **Naming:** I'd call this "Phase 5a, monitoring", ahead of the actor-level extension, and set that out in v3. Otherwise it clashes with what the record already calls Phase 5.
+
+## 3. A bootstrap interval on one shift
+- **Detection lag:** with one shift there is one event, so I'd report the step each signal first fires as a single observed count. Alongside it:
+  - **Stability interval:** a bootstrap that resamples transactions within each time step, as the existing protocol does (1,000 resamples). It shows how stable the firing step is on this one event, not how the detector would do on another shift, and it would be labelled that way.
+  - **Paired comparisons:** the combined rule against each single signal, on the same resamples. Nothing is claimed where the interval includes zero. That rule only works for differences: a lag of zero is the ideal, so "includes zero" says nothing about a lag on its own.
+- **False alarms:** the share of stable steps on which a signal fires, with the number of steps stated.
+  - With validation steps 30 to 34 as the reference and steps 35 to 42 as the stable period, there are 8 steps, so one false alarm is 12.5 points.
+  - Firing thresholds would be fixed in advance from standard values, with no tuning stage. Tuning on steps 30 to 34 would mean tuning on the reference window itself.
+- **This is not a blind test.** The shift point is known. The label counts per step are already in `results/class-balance-by-time-step.json`, and precision at k per step is already published. The pre-registration has to say so.
+
+## 4. The scores need a full rerun
+- **What I found:** the clean-clone directory from the 9 December run no longer exists. The local `data/store/runs/scores.npz` dates from 19 November. It has 2 seeds instead of 5, no stage-one scores, and predates the Gate 2 fix.
+- **Why the detector can't run on its own:** it reads model features and scores, so the results writer requires Gate 2 (the leakage tests) to have passed at the same commit. Any new commit therefore means rerunning the pipeline from the leakage gate onwards.
+- **The ship rule applies:** new code that writes a result reopens the gate until a clean-clone run reproduces the results.
+- **So:** one clean-clone `make all`, run in the background (7.4 to 8.5 hours, including the Kaggle fetch), once the detector is committed. Every result file is rewritten at the new commit and is expected to reproduce.
+
+## 5. The explorer can't load JSON from the filesystem
+- **What I found:** `site/` holds only SVG charts, drawn at build time. Nothing reads JSON when a page is viewed. Chrome and Firefox block a page opened from a local file from loading the JSON files beside it.
+- **Proposal:** a new standard-library script, `00-build/render_explorer.py`, run as a pipeline stage after `render_readme`.
+  - It writes `site/explorer.html` with each `results/*.json` copied in unchanged, and shows each file's checksum beside it.
+  - The page's JavaScript only reads and draws.
+  - A unit test fails `make test` if any copy differs from its file in `results/`.
+- **Trade-off:** the page reads `results/` when it is built, not when it is opened. GitHub shows HTML as source, so a reader has to clone or download the repo to see it.
+```
+
+### The author's decisions
+
+Relayed by the coordinating session, which quoted the author's reply to "Tell the Phase 5 session to go ahead with its proposals?":
+
+```text
+Approve, on a branch
+```
+
+The coordinating session's message that carried it:
+
+```text
+The user has approved your four proposals, on a branch. Their words, in reply to "Tell the Phase 5 session to go ahead with its proposals?": "Approve, on a branch".
+
+What that covers:
+- **Gate 1:** a separate `01-the-bet/pre-registration-phase-5.md`, tagged `prereg-phase5-v1`; `prereg-v1` stays checked for every result.
+- **Spec:** `prds/prd-v3.md`, naming this "Phase 5a, monitoring", ahead of the actor-level extension.
+- **Statistics:** detection lag as a single observed count; a within-step bootstrap labelled as stability on this one event; paired comparisons only for differences; false alarms over the 8 stable steps with that count stated; and the pre-registration says the shift point is already known.
+- **Rerun:** one clean-clone `make all` in the background once the detector is committed.
+- **Explorer:** `00-build/render_explorer.py` copies `results/*.json` unchanged into `site/explorer.html`, with a test that fails if any copy differs.
+
+What "on a branch" means:
+- Do all the work on a new branch, not `main`. [One sentence omitted: who might be reading `main`.]
+- Do not merge to `main` or push anything until the clean-clone run has reproduced the existing results. Then ask the user before merging or pushing.
+
+One thing to confirm first: `CLAUDE.md`'s red line 1 and its working-spec line still need rewording.
+- Commit them on the branch as their own commit.
+- Before you create the `prereg-phase5-v1` tag, show the user the exact new wording of both lines and get their OK in your session.
+```
+
+The build session then asked the author two questions directly, and the author answered both in that session:
+
+```text
+Q: Before I tag `prereg-phase5-v1` on branch `phase-5a-monitoring`: may I commit this exact new wording for two lines in CLAUDE.md (the working-spec line and red line 1)? See the preview.
+A: Approve wording
+
+Q: The Phase 5a pre-registration is drafted, uncommitted, at 01-the-bet/pre-registration-phase-5.md. Once tagged it can never be edited. May I commit and tag it as it stands? It fixes: reference steps 30-34; feature PSI (fires when a quarter of the 93 local features reach 0.25); KS D ≥ 0.10 on Arm A and Arm B scores and on node degree; label rate |z| ≥ 3 as a check only; combined rule fires when 2 of 3 families agree; success means lag ≤ 2 steps and at most 1 false alarm in 8 stable steps. Its 'What I expect' section is my draft written in your voice: scores fire first, features late or never.
+A: Approve and tag
+```
+
+### PRD v3 accepted, relayed by the coordinating session
+
+The author's words, in reply to "Accept PRD v3 with the two wording fixes?": "Accept with fixes". The coordinating session relayed the fixes:
+
+```text
+Please make these changes in `prds/prd-v3.md` on `phase-5a-monitoring`:
+
+1. **Requirement 23:** it says "no build step" and then "Built by a `make` stage", which contradict each other. Replace "no build step, framework, CDN or server" with "no build tooling, framework, CDN or server". The brief meant no JavaScript tooling, not no `make` stage.
+2. **Detection-lag row in Success metrics:** it currently reads "Time steps from the known shift at step 43 to the first step at which a drift signal, or the combined rule, fires". Make it match the pre-registration's definition: the first step from 43 onwards at which the signal or the combined rule fires, minus 43, reported as not detected if it has not fired by step 49. As written, a false alarm before the shift could be read as a negative lag.
+
+Then:
+- Remove the "[in review]" marker and its italic note, because the author has accepted v3.
+- Commit this as its own commit on the branch.
+
+This changes the PRD only, not code that writes results, so it does not affect the running clean-clone run. Merging and pushing still wait for the user.
+```
+
+### Two explorer fixes, relayed by the coordinating session
+
+The author's words, in reply to "Send the two layout fixes to the Phase 5 session?": "Yes, send them". The coordinating session relayed them:
+
+```text
+I opened `site/explorer.html` as committed at 0c7cfa1 in a browser at about 1,211 x 908 pixels, served from a copy, in dark mode, and found two faults:
+
+1. **Labels are cut off at laptop width.**
+   - Arm comparison chart: the right-hand verdict labels are clipped at the panel edge, for example "-13.2 pts, B higher, outside the noise ban" and "-11.4 pts, A higher, outside the noise ban".
+   - Cost per true positive chart: the left-hand row labels lose their first characters, for example "lus graph features, before the shift", "rm D, GraphSAGE, before the shift" and "A, local features only, after the shift".
+   - You reported fixing clipped labels in both charts, so they probably still clip below the width you checked at.
+   - Please make the label space follow the longest label, or wrap it, and check at 1,200 and 800 pixels wide as well as your earlier width.
+2. **Precision at k is hidden along with the drift signals.**
+   - "Precision at k and the drift signals, step by step" renders only "results/drift-detection.json is not in this build, so this section is empty".
+   - Precision at k per arm by time step, with the shift at step 43 marked, is already in the committed results. It should draw on its own, and the aligned drift panels should be added only when `drift-detection.json` is present.
+   - The empty-state note should then cover only the drift panels.
+
+Both are page and rendering changes only. They don't touch code that writes results, so the clean-clone run is unaffected. Commit them on `phase-5a-monitoring`. Merging and pushing still wait for the user.
+```
+
+The build session's finding: the page committed at `0c7cfa1` had been built before the last layout fixes to the template, and the copy test compared only the embedded results, so it passed. Fixed in `e4e2db3`, with a test that compares the whole page with a fresh build.
+
+### GitHub Pages, relayed by the coordinating session
+
+The author's words, in reply to "Should the merge also publish the explorer on GitHub Pages?": "Yes, add Pages". The coordinating session relayed the request:
+
+```text
+Why: GitHub shows `site/explorer.html` as source, so a visitor can't see the charts without cloning. Pages lets the README link straight to the page.
+
+What to prepare on `phase-5a-monitoring`, alongside the rest of the record:
+- **A deploy-only workflow under `.github/workflows/`.** It publishes the committed `site/` folder to Pages on pushes to `main`.
+  - It must not run the pipeline, fetch data or need the Kaggle key. The page it serves is the committed, tested build of `results/`.
+  - Pin each action to an exact version, in the same spirit as `requirements.txt`.
+- **A README link to the Pages URL of the explorer.** Say it is the same page `make explorer` builds, and that it makes no network calls when viewed.
+- **Record the decision** in `change_log.md`, and in the README's engineering section where the explorer's trade-off is described.
+- **Check `CLAUDE.md`'s technical constraints.** Static hosting of a page with no network calls should fit "Static. No server, no API keys, no network calls at view time". If you read it differently, stop and say so.
+
+What still waits for the user:
+- Turning Pages on in the repository settings (source: GitHub Actions) is a repo settings change. Do it only when the user approves the merge and push, and ask in the same request, naming the change.
+- Merging and pushing still wait for the user, after the clean-clone run reproduces.
+```
+
+### A redirect for the Pages root, relayed by the coordinating session
+
+The author's words, in reply to "Add a redirect so the Pages root address opens the explorer?": "Yes, add redirect". The coordinating session relayed the request:
+
+```text
+What to add:
+- **`site/index.html`:** a minimal static page that sends the root address to `explorer.html`.
+  - Use a relative `<meta http-equiv="refresh" content="0; url=explorer.html">` plus a plain link to `explorer.html`, for readers whose browser doesn't follow the refresh.
+  - No script, no network calls and no figures.
+- **The build:** if `make all` or `make explorer` cleans or rebuilds `site/`, make sure `index.html` survives, or have the explorer stage write it.
+  - If the whole-page test or the copy test lists `site/` files, update it so the redirect page doesn't break `make test`.
+- **The record:** mention it in the drafted change-log entry and the README's repo tree, and add the request to `PROMPTS.md` word for word.
+
+This touches no code that writes results, so the clean-clone run is unaffected. Commit it on `phase-5a-monitoring`. Merging, pushing and turning Pages on still wait for the user.
+```
+
+### The build session's final report
+
+```text
+Phase 5a is finished and committed on `phase-5a-monitoring`. Nothing is merged or pushed, and Pages is not turned on. The clean-clone run at `e5a9f80` reproduced every earlier result: only timings, the figures derived from them and floating-point noise changed. The drift result and the record are in `2fa6f22` and `49cba2a`; this log is the last commit.
+
+## What was measured
+- **The question:** could a detector that needs no labels have flagged the shift at step 43, early and without false alarms? The signals, thresholds and success bars were tagged as `prereg-phase5-v1` before any detector code existed.
+- **Signals:** the share of local features with a stability index of at least 0.25; Kolmogorov-Smirnov D on Arm A's scores, on Arm B's scores and on node degree; label rate as a labelled check that never triggers. Each arm's combined rule fires when two of its three families fire at the same step.
+- **Read together:** detection lag after step 43, and false alarms over the eight stable steps, 35 to 42. A within-step bootstrap of 1,000 resamples gives each figure's stability; paired intervals call differences only.
+
+## The two detector numbers
+- **Arm A's combined rule:** not detected by step 49, with 1 false alarm in 8 stable steps. It fails on lag, and the false-alarm result is fragile.
+- **Arm B's combined rule:** not detected by step 49, with 1 false alarm in 8. It fails on lag, and both results are fragile.
+- **Neither meets both criteria** (lag of at most 2 steps, at most 1 false alarm in 8). Nothing was tuned afterwards.
+- **The prediction was wrong.** Label rate fired at step 43 and no unlabelled signal fired before it, which is one of the two pre-registered ways to be wrong. Arm B's scores fired at the same step.
+
+## What the explorer shows
+- **One self-contained page**, `site/explorer.html`. All 19 result files are embedded unchanged and checked against their SHA-256 in the browser; the page computes no metric.
+- **A gate statement generated from provenance:** every result was written at `e5a9f80` from a clean tree, all match `prereg-v1`, the drift result also matches `prereg-phase5-v1`, and Gate 2 passed for every result built on features.
+- **The charts:** precision at k per arm by step, with the shift marked and each drift signal in an aligned panel, showing its threshold and where it fired. Also the arm comparisons with intervals, and modelled cost per true positive per arm before and after the shift, with a table behind each chart.
+- **Reproducible:** `make explorer` on a fresh clone rebuilt the committed page byte for byte. The Pages workflow is ready but does nothing until Pages is on.
+
+## What I would not claim
+- **That this detector would catch another shift, or gradual drift.** It was evaluated on one abrupt shift whose timing and effect were known before the pre-registration.
+- **That node degree alone is the better detector.** It fired at step 46 with no false alarms, but it is not the pre-registered rule, and picking it now would be choosing on the test steps.
+- **That label rate is a good alarm.** It has no delay in this dataset, which it would have in production.
+- **That the combined rules rarely raise false alarms.** That rests on one count over eight steps, and it is fragile.
+- **Anything about payments data.** This is a cryptocurrency transaction graph.
+
+## Also
+- **No decision-log row:** no production decision maps to an offline detector evaluated on one event.
+- **Fixed after the run, no figure changed:** the README and explorer now say which pre-registered clause made the prediction wrong, and the gate statement no longer reads "1 commits".
+- **Known edge, recorded and not fixed:** `results_io`'s uncommitted-code check does not exclude `site/explorer.html`, so a second run in the same tree before committing would mark its results as written from uncommitted code. A clean clone is unaffected.
+- **For the author:** the README drift block and deliverable rows 24 and 25 are marked [in review].
+
+## Waiting for the user, in one request
+- **Merge** `phase-5a-monitoring` into `main`.
+- **Push** the branch, `main` and the `prereg-phase5-v1` tag to GitHub.
+- **Turn on GitHub Pages** in the repository settings, with GitHub Actions as the source. Turn it on before the push to `main`, or run the workflow once by hand afterwards.
+```
