@@ -24,6 +24,11 @@ def test_the_explorer_embeds_every_result_byte_for_byte():
         assert blocks[name]["sha"] == hashlib.sha256(raw).hexdigest()
 
 
+def test_the_explorer_is_a_fresh_build_of_the_template_too():
+    page = EXPLORER.read_bytes().decode("utf-8")
+    assert page == build(RESULTS, TEMPLATE.read_text(encoding="utf-8")), "site/explorer.html is older than its template: run make explorer"
+
+
 def test_a_build_copies_each_file_unchanged(tmp_path: Path):
     (tmp_path / "b.json").write_text('{\n  "data": {"x": "caf\\u00e9 & <b>"}\n}\n')
     (tmp_path / "a.json").write_text('{"data": 1}')

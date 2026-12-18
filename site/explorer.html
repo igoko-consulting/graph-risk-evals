@@ -22715,6 +22715,13 @@ function showTip(clientX, clientY, title, rows) {
   tip.style.top = y + "px";
 }
 const hideTip = () => { tip.hidden = true; };
+// Widened to what was drawn, so the longest label sets the frame and nothing is clipped at any width;
+// never narrower than the layout width, so every chart's text draws at the same scale.
+function fit(svg, width = 820) {
+  const b = svg.getBBox(), pad = 6;
+  const x0 = Math.floor(Math.min(0, b.x - pad)), x1 = Math.ceil(Math.max(width, b.x + b.width + pad));
+  svg.setAttribute("viewBox", `${x0} ${Math.floor(b.y - pad)} ${x1 - x0} ${Math.ceil(b.height + 2 * pad)}`);
+}
 function svgX(svg, ev) {
   const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
   return p.x;
@@ -22789,41 +22796,59 @@ async function verifyCopies() {
 function shiftSection() {
   const host = document.getElementById("shift-figure");
   const intro = document.getElementById("shift-intro");
-  for (const n of ["evaluation-phase-3", "drift-detection"]) if (!has(n)) return missing(host, n);
-  const ev = data("evaluation-phase-3"), dd = data("drift-detection"), w = dd.windows;
-  if (has("k")) {
-    const k = data("k");
-    intro.textContent = `Precision at k is the share of the top ${k.k} alerts in each step that are labelled illicit; k is the mean number of illicit labels per step over steps ${k.steps[0]} to ${k.steps[1]}. ` +
-      `The drift signals compare each step with the reference window, steps ${w.reference[0]} to ${w.reference[1]}. The regime shift begins at step ${w.shift_step}. ` +
-      "Every panel shares the time-step axis; each keeps its own vertical scale, because one scale for precision and a drift statistic would invent a relationship between them.";
-  }
-  const steps = range(w.stable[0], w.shift[1]);
+  if (!has("evaluation-phase-3")) return missing(host, "evaluation-phase-3");
+  const ev = data("evaluation-phase-3");
   const byStep = {};
   for (const a of ARMS) {
     byStep[a.id] = {};
     for (const [p] of PERIODS) for (const r of ev.metrics[a.id][p].per_step) byStep[a.id][r.time_step] = r;
   }
+  const periodSteps = (p) => ev.metrics.A[p].per_step.map((r) => r.time_step).sort((a, b) => a - b);
+  const pre = periodSteps("pre_shift_test"), post = periodSteps("post_shift_test");
+  const steps = [...pre, ...post], last = post[post.length - 1], shiftStep = post[0];
+  let dd = has("drift-detection") ? data("drift-detection") : null, driftNote = null;
+  if (!dd) driftNote = "results/drift-detection.json is not in this build, so the drift panels are not drawn.";
+  else if (dd.windows.shift_step !== shiftStep || dd.windows.stable[0] !== pre[0] || dd.windows.shift[1] !== last) {
+    driftNote = "results/drift-detection.json and results/evaluation-phase-3.json disagree on the steps, so the drift panels are not drawn.";
+    dd = null;
+  }
+
+  const introParts = [];
+  if (has("k")) {
+    const k = data("k");
+    introParts.push(`Precision at k is the share of the top ${k.k} alerts in each step that are labelled illicit; k is the mean number of illicit labels per step over steps ${k.steps[0]} to ${k.steps[1]}.`);
+  }
+  introParts.push(`The regime shift begins at step ${shiftStep}.`);
+  if (dd) introParts.push(`The drift signals compare each step with the reference window, steps ${dd.windows.reference[0]} to ${dd.windows.reference[1]}. ` +
+    "Every panel shares the time-step axis; each keeps its own vertical scale, because one scale for precision and a drift statistic would invent a relationship between them.");
+  intro.textContent = introParts.join(" ");
+
   const sig = {};
-  for (const [n] of SIGNAL_ROWS) {
+  if (dd) for (const [n] of SIGNAL_ROWS) {
     const src = n.startsWith("combined_") ? dd.combined[n.slice("combined_".length)] : dd.signals[n];
     sig[n] = { src, at: Object.fromEntries(src.per_step.map((e) => [e.step, e])) };
   }
 
   host.append(legend([
     ...ARMS.map((a) => ({ ...a, label: a.name })),
-    { label: "signal fired", draw: (g) => s("circle", { cx: 11, cy: 6, r: 4, class: "sig-mark fired" }, g) },
-    { label: "did not fire", draw: (g) => s("circle", { cx: 11, cy: 6, r: 3.5, class: "sig-mark" }, g) },
-    { label: "threshold, or the shift", draw: (g) => s("line", { x1: 0, x2: 22, y1: 6, y2: 6, class: "ref" }, g) },
+    ...(dd ? [
+      { label: "signal fired", draw: (g) => s("circle", { cx: 11, cy: 6, r: 4, class: "sig-mark fired" }, g) },
+      { label: "did not fire", draw: (g) => s("circle", { cx: 11, cy: 6, r: 3.5, class: "sig-mark" }, g) },
+    ] : []),
+    { label: dd ? "threshold, or the shift" : "the shift", draw: (g) => s("line", { x1: 0, x2: 22, y1: 6, y2: 6, class: "ref" }, g) },
   ]));
 
-  const W = 820, L = 176, PW = 450, last = steps[steps.length - 1];
+  const W = 820, L = 176, PW = 450;
   const x = lin(steps[0] - 0.5, last + 0.5, L, L + PW);
   const xInv = lin(L, L + PW, steps[0] - 0.5, last + 0.5);
   const svg = s("svg", { class: "figure", role: "img", tabindex: "0" });
-  svg.setAttribute("aria-label", `Precision at k for arms A, B and D at steps ${steps[0]} to ${last}, with each drift signal's statistic and the steps at which it fired. The shift begins at step ${w.shift_step}. Use the arrow keys to read each step; the tables below hold every value.`);
-  const shiftX = x(w.shift_step - 0.5);
-  st(svg, (x(steps[0] - 0.5) + shiftX) / 2, 16, `Stable: steps ${w.stable[0]} to ${w.stable[1]}`, { class: "period", "text-anchor": "middle" });
-  st(svg, (shiftX + x(last + 0.5)) / 2, 16, `After the shift: steps ${w.shift[0]} to ${w.shift[1]}`, { class: "period", "text-anchor": "middle" });
+  svg.setAttribute("aria-label", `Precision at k for arms A, B and D at steps ${steps[0]} to ${last}` +
+    (dd ? ", with each drift signal's statistic and the steps at which it fired" : "") +
+    `. The shift begins at step ${shiftStep}. Use the arrow keys to read each step; the tables below hold every value.`);
+  const shiftX = x(shiftStep - 0.5);
+  const shiftAt = (y0, y1) => s("line", { x1: shiftX, x2: shiftX, y1: y0, y2: y1, class: "ref" }, svg);
+  st(svg, (x(steps[0] - 0.5) + shiftX) / 2, 16, `Stable: steps ${pre[0]} to ${pre[pre.length - 1]}`, { class: "period", "text-anchor": "middle" });
+  st(svg, (shiftX + x(last + 0.5)) / 2, 16, `After the shift: steps ${shiftStep} to ${last}`, { class: "period", "text-anchor": "middle" });
 
   let top = 52;
   st(svg, 12, top - 14, "Precision at k, each step", { class: "panel-title" });
@@ -22838,47 +22863,53 @@ function shiftSection() {
     s("path", { d: "M" + p.map((q) => q.join(",")).join("L"), class: `line ${a.cls}` }, svg);
     for (const [px, py] of p) marker(svg, a.shape, px, py, a.cls);
   }
-  top += PH + 50;
+  shiftAt(24, top + PH);
+  top += PH + (dd ? 50 : 14);
 
-  for (const [n] of SIGNAL_ROWS.filter(([n]) => !n.startsWith("combined_"))) {
-    const sg = dd.signals[n], thr = sg.threshold, signed = n === "L";
-    const vals = steps.map((t) => sig[n].at[t].statistic);
-    st(svg, 12, top - 14, sg.name, { class: "panel-title" });
-    const SH = 58;
-    const hi = Math.max(...vals, thr) * 1.12, lo = signed ? Math.min(...vals, -thr) * 1.12 : 0;
-    const ys = lin(lo, hi, top + SH, top);
-    s("line", { x1: L, x2: L + PW, y1: ys(0), y2: ys(0), class: "baseline" }, svg);
-    st(svg, L - 8, ys(0) + 4, "0", { class: "tick", "text-anchor": "end" });
-    for (const tv of signed ? [thr, -thr] : [thr]) s("line", { x1: L, x2: L + PW, y1: ys(tv), y2: ys(tv), class: "ref" }, svg);
-    st(svg, L + PW + 10, ys(thr) + 4, signed ? `fires at |z| ≥ ${thrText(thr)}` : `fires at ≥ ${thrText(thr)}`, { class: "row-label" });
-    s("path", { d: "M" + steps.map((t, i) => `${x(t)},${ys(vals[i])}`).join("L"), class: "sig-line" }, svg);
-    steps.forEach((t, i) => {
-      const fired = sig[n].at[t].fires;
-      s("circle", { cx: x(t), cy: ys(vals[i]), r: fired ? 4 : 3.5, class: fired ? "sig-mark fired" : "sig-mark" }, svg);
+  if (dd) {
+    for (const [n] of SIGNAL_ROWS.filter(([n]) => !n.startsWith("combined_"))) {
+      const sg = dd.signals[n], thr = sg.threshold, signed = n === "L";
+      const vals = steps.map((t) => sig[n].at[t].statistic);
+      st(svg, 12, top - 14, sg.name, { class: "panel-title" });
+      const SH = 64;
+      const hi = Math.max(...vals, thr) * 1.12, lo = signed ? Math.min(...vals, -thr) * 1.12 : 0;
+      const ys = lin(lo, hi, top + SH, top);
+      for (const v of niceTicks(lo, hi, 3)) {
+        s("line", { x1: L, x2: L + PW, y1: ys(v), y2: ys(v), class: v === 0 ? "baseline" : "grid" }, svg);
+        st(svg, L - 8, ys(v) + 4, String(+v.toFixed(2)), { class: "tick", "text-anchor": "end" });
+      }
+      shiftAt(top - 4, top + SH);
+      for (const tv of signed ? [thr, -thr] : [thr]) s("line", { x1: L, x2: L + PW, y1: ys(tv), y2: ys(tv), class: "ref" }, svg);
+      st(svg, L + PW + 10, ys(thr) + 4, signed ? `fires at |z| ≥ ${thrText(thr)}` : `fires at ≥ ${thrText(thr)}`, { class: "row-label" });
+      s("path", { d: "M" + steps.map((t, i) => `${x(t)},${ys(vals[i])}`).join("L"), class: "sig-line" }, svg);
+      steps.forEach((t, i) => {
+        const fired = sig[n].at[t].fires;
+        s("circle", { cx: x(t), cy: ys(vals[i]), r: fired ? 4 : 3.5, class: fired ? "sig-mark fired" : "sig-mark" }, svg);
+      });
+      top += SH + 48;
+    }
+
+    st(svg, 12, top - 14, "When each signal fired", { class: "panel-title" });
+    st(svg, L + PW + 16, top - 14, "Lag", { class: "row-label strong" });
+    st(svg, L + PW + 112, top - 14, "False alarms", { class: "row-label strong" });
+    const RH = 22;
+    SIGNAL_ROWS.forEach(([n, label], i) => {
+      const cy = top + i * RH + RH / 2;
+      const strong = n.startsWith("combined_");
+      if (n === "combined_A") s("line", { x1: 12, x2: W - 12, y1: cy - RH / 2, y2: cy - RH / 2, class: "grid" }, svg);
+      st(svg, L - 10, cy + 4, label, { class: strong ? "row-label strong" : "row-label", "text-anchor": "end" });
+      for (const t of steps) s("rect", { x: x(t) - 6, y: cy - 6, width: 12, height: 12, rx: 2, class: sig[n].at[t].fires ? "cell fired" : "cell" }, svg);
+      const src = sig[n].src;
+      st(svg, L + PW + 16, cy + 4, src.detected ? stepsText(src.detection_lag) : "not detected", { class: strong ? "row-value strong" : "row-value" });
+      st(svg, L + PW + 112, cy + 4, `${src.false_alarms} of ${src.stable_steps}`, { class: strong ? "row-value strong" : "row-value" });
     });
-    top += SH + 48;
+    shiftAt(top - 6, top + SIGNAL_ROWS.length * RH + 10);
+    top += SIGNAL_ROWS.length * RH + 10;
   }
-
-  st(svg, 12, top - 14, "When each signal fired", { class: "panel-title" });
-  st(svg, L + PW + 16, top - 14, "Lag", { class: "row-label strong" });
-  st(svg, L + PW + 112, top - 14, "False alarms", { class: "row-label strong" });
-  const RH = 22;
-  SIGNAL_ROWS.forEach(([n, label], i) => {
-    const cy = top + i * RH + RH / 2;
-    const strong = n.startsWith("combined_");
-    if (n === "combined_A") s("line", { x1: 12, x2: W - 12, y1: cy - RH / 2, y2: cy - RH / 2, class: "grid" }, svg);
-    st(svg, L - 10, cy + 4, label, { class: strong ? "row-label strong" : "row-label", "text-anchor": "end" });
-    for (const t of steps) s("rect", { x: x(t) - 6, y: cy - 6, width: 12, height: 12, rx: 2, class: sig[n].at[t].fires ? "cell fired" : "cell" }, svg);
-    const src = sig[n].src;
-    st(svg, L + PW + 16, cy + 4, src.detected ? stepsText(src.detection_lag) : "not detected", { class: strong ? "row-value strong" : "row-value" });
-    st(svg, L + PW + 112, cy + 4, `${src.false_alarms} of ${src.stable_steps}`, { class: strong ? "row-value strong" : "row-value" });
-  });
-  top += SIGNAL_ROWS.length * RH + 10;
 
   s("line", { x1: L, x2: L + PW, y1: top, y2: top, class: "baseline" }, svg);
   for (const t of steps) st(svg, x(t), top + 16, String(t), { class: "tick", "text-anchor": "middle" });
   st(svg, L + PW / 2, top + 36, "Time step", { class: "axis-title", "text-anchor": "middle" });
-  s("line", { x1: shiftX, x2: shiftX, y1: 24, y2: top, class: "ref" }, svg);
   svg.setAttribute("viewBox", `0 0 ${W} ${top + 46}`);
 
   const hair = s("line", { x1: 0, x2: 0, y1: 24, y2: top, class: "hair", visibility: "hidden" }, svg);
@@ -22888,7 +22919,7 @@ function shiftSection() {
     const rows = ARMS.map((a) => ({ color: `var(--${a.cls})`, value: pct(byStep[a.id][t].precision_at_k), label: `${a.name}, precision at k` }));
     const first = byStep.A[t];
     rows.push({ value: `${first.illicit} of ${first.labelled}`, label: "labelled transactions that are illicit" });
-    for (const [n, label] of SIGNAL_ROWS) {
+    if (dd) for (const [n, label] of SIGNAL_ROWS) {
       const e = sig[n].at[t];
       const v = n.startsWith("combined_") ? `${e.families_firing} of ${dd.combined[n.slice("combined_".length)].families.length} families` : e.statistic.toFixed(3);
       rows.push({ value: `${v}${e.fires ? ", fired" : ""}`, label });
@@ -22900,14 +22931,14 @@ function shiftSection() {
     hair.setAttribute("x1", x(t));
     hair.setAttribute("x2", x(t));
     hair.setAttribute("visibility", "visible");
-    showTip(cx, cy, `Step ${t}, ${t >= w.shift_step ? "after the shift" : "stable"}`, readout(t));
+    showTip(cx, cy, `Step ${t}, ${t >= shiftStep ? "after the shift" : "stable"}`, readout(t));
   };
   const clamp = (t) => Math.min(last, Math.max(steps[0], t));
   hit.addEventListener("pointermove", (e) => place(clamp(Math.round(xInv(svgX(svg, e)))), e.clientX, e.clientY));
   hit.addEventListener("pointerleave", () => { hair.setAttribute("visibility", "hidden"); hideTip(); });
   const atKey = (t) => {
-    const r = svg.getBoundingClientRect(), k = r.width / W;
-    place(t, r.left + x(t) * k, r.top + 60 * k);
+    const p = new DOMPoint(x(t), 60).matrixTransform(svg.getScreenCTM());
+    place(t, p.x, p.y);
   };
   svg.addEventListener("focus", () => atKey(cur ?? steps[0]));
   svg.addEventListener("blur", () => { hair.setAttribute("visibility", "hidden"); hideTip(); });
@@ -22918,7 +22949,18 @@ function shiftSection() {
     }
   });
   host.append(svg);
+  fit(svg);
 
+  const precisionTable = () => details("Table: precision at k by step",
+    table(null, ["Step", "Period", ...ARMS.map((a) => a.name), "Illicit of labelled"],
+      steps.map((t) => [String(t), t >= shiftStep ? "after the shift" : "stable", ...ARMS.map((a) => pct(byStep[a.id][t].precision_at_k)), `${byStep.A[t].illicit} of ${byStep.A[t].labelled}`])));
+  if (!dd) {
+    host.append(h("p", { class: "missing" }, driftNote));
+    host.append(precisionTable());
+    return;
+  }
+
+  const w = dd.windows;
   const lagCell = (src) => (src.detected ? `${stepsText(src.detection_lag)}, at step ${w.shift_step + src.detection_lag}` : `not detected by step ${w.shift[1]}`);
   const nd = w.shift[1] - w.shift_step + 1;
   const bound = (v) => (v >= nd ? "not detected" : stepsText(v));
@@ -22942,9 +22984,7 @@ function shiftSection() {
   host.append(h("p", {}, `Each combined rule ${dd.rules.combined}. ${lines.join(" ")}`));
   host.append(h("p", {}, `The pre-registered expectation ${outcome}. It read: "${pr.stated}"`));
   host.append(h("p", { class: "note" }, `${dd.description} The stability ranges come from ${dd.bootstrap.resamples.toLocaleString("en-GB")} resamples: ${dd.bootstrap.reads_as}. ${dd.label_rate_note}`));
-  host.append(details("Table: precision at k by step",
-    table(null, ["Step", "Period", ...ARMS.map((a) => a.name), "Illicit of labelled"],
-      steps.map((t) => [String(t), t >= w.shift_step ? "after the shift" : "stable", ...ARMS.map((a) => pct(byStep[a.id][t].precision_at_k)), `${byStep.A[t].illicit} of ${byStep.A[t].labelled}`]))));
+  host.append(precisionTable());
   host.append(details("Table: drift signals by step",
     table(null, ["Step", ...SIGNAL_ROWS.map(([, l]) => l)],
       steps.map((t) => [String(t), ...SIGNAL_ROWS.map(([n]) => {
@@ -22975,7 +23015,7 @@ function comparisonSection() {
   const rows = [];
   for (const c of comps) for (const [p, pl] of PERIODS) rows.push({ label: `${c}, ${pl}`, d: ev.comparisons[c][p].p_at_k });
   host.append(h("p", { class: "note" }, `Each row is the difference in precision at k between two arms, with its ${level} paired bootstrap interval of ${ev.bootstrap.resamples.toLocaleString("en-GB")} resamples, stratified by ${ev.bootstrap.stratified_by}. A difference is called only when its interval excludes zero.`));
-  const W = 820, L = 210, PW = 360, RH = 28;
+  const W = 820, L = 190, PW = 300, RH = 28;
   const lows = rows.map((r) => r.d[ciKey].low), highs = rows.map((r) => r.d[ciKey].high);
   const lo = Math.min(0, ...lows), hi = Math.max(0, ...highs), pad = (hi - lo) * 0.08;
   const x = lin(lo - pad, hi + pad, L, L + PW);
@@ -23004,6 +23044,7 @@ function comparisonSection() {
   st(svg, L + PW / 2, bottom + 36, "Difference in precision at k, percentage points", { class: "axis-title", "text-anchor": "middle" });
   svg.setAttribute("viewBox", `0 0 ${W} ${bottom + 46}`);
   host.append(svg);
+  fit(svg);
   const fmt = (m, v) => (m === "p_at_k" || m.startsWith("ap") ? pts(v) : String(v));
   host.append(details("Table: every comparison, all three metrics",
     table(null, ["Comparison", "Period", "Metric", "Difference", `${level} interval`, "Verdict"],
@@ -23029,22 +23070,24 @@ function costSection() {
   host.append(legend(ARMS.map((x0) => ({ ...x0, label: x0.name }))));
   const rows = [];
   for (const [p, pl] of PERIODS) for (const arm of ARMS) rows.push({ arm, p, pl, v: c.by_arm[arm.id][p] });
-  const W = 820, L = 210, PW = 480, RH = 26, GAP = 18;
+  const W = 820, L = 200, PW = 480, RH = 26, GAP = 34;
   const hi = Math.max(...rows.map((r) => r.v.cost_per_true_positive_eur.high));
   const x = lin(0, hi * 1.04, L, L + PW);
   const svg = s("svg", { class: "figure", role: "img" });
   svg.setAttribute("aria-label", "Modelled cost per true positive for arms A, B and D, before and after the shift, each with its analyst-cost range. The table below holds every value.");
-  const top = 16;
-  const rowY = (i) => top + i * RH + (i >= ARMS.length ? GAP : 0) + RH / 2;
+  const top = 8;
+  const groupTop = (g) => top + g * (ARMS.length * RH + GAP);
+  const rowY = (i) => groupTop(Math.floor(i / ARMS.length)) + 22 + (i % ARMS.length) * RH + RH / 2;
   const bottom = rowY(rows.length - 1) + RH / 2;
+  PERIODS.forEach(([, pl], g) => st(svg, 12, groupTop(g) + 14, pl[0].toUpperCase() + pl.slice(1), { class: "panel-title" }));
   for (const v of niceTicks(0, hi * 1.04, 6)) {
-    s("line", { x1: x(v), x2: x(v), y1: top, y2: bottom, class: v === 0 ? "baseline" : "grid" }, svg);
+    s("line", { x1: x(v), x2: x(v), y1: top + 22, y2: bottom, class: v === 0 ? "baseline" : "grid" }, svg);
     st(svg, x(v), bottom + 16, "€" + v.toLocaleString("en-GB"), { class: "tick", "text-anchor": "middle" });
   }
   rows.forEach((r, i) => {
     const cy = rowY(i), v = r.v.cost_per_true_positive_eur;
     const band = s("rect", { x: 0, y: cy - RH / 2, width: W, height: RH, class: "row-hit" }, svg);
-    st(svg, L - 12, cy + 4, `${r.arm.name}, ${r.pl}`, { class: "row-label", "text-anchor": "end" });
+    st(svg, L - 12, cy + 4, r.arm.name, { class: "row-label", "text-anchor": "end" });
     s("line", { x1: x(v.low), x2: x(v.high), y1: cy, y2: cy, class: `range ${r.arm.cls}` }, svg);
     marker(svg, r.arm.shape, x(v.central), cy, r.arm.cls, 4.5);
     st(svg, x(v.high) + 10, cy + 4, eur(v.central), { class: "row-value" });
@@ -23056,6 +23099,7 @@ function costSection() {
   st(svg, L + PW / 2, bottom + 36, "Modelled cost per true positive, euros", { class: "axis-title", "text-anchor": "middle" });
   svg.setAttribute("viewBox", `0 0 ${W} ${bottom + 46}`);
   host.append(svg);
+  fit(svg);
   host.append(details("Table: cost per true positive",
     table(null, ["Arm", "Period", "Alerts", "True positives", "Cost per true positive", "Range", "Compute share of cost"],
       rows.map((r) => {
@@ -23068,7 +23112,7 @@ function costSection() {
 function limits() {
   if (!has("drift-detection")) return;
   const list = document.getElementById("limits-list");
-  list.append(h("li", {}, "How the drift detector would do on another shift. " + data("drift-detection").cannot_establish.join(" ")));
+  list.append(h("li", {}, "How the drift detector would do on another shift, or on gradual drift. It was evaluated on one abrupt shift; its own limits are listed under its chart."));
 }
 
 for (const f of [gates, shiftSection, comparisonSection, costSection, limits]) {
