@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>graph-risk-evals: results explorer</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --arm-a: #257de0;
+  --arm-b: #f47230;
+  --arm-d: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --arm-a: #338ced;
+    --arm-b: #e76624;
+    --arm-d: #00a888;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { body { background: #0b0b0b; } }
+.viz-root {
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+h1 { font-size: 24px; margin: 8px 0 4px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 20px 0 6px; }
+p, li { max-width: 72ch; }
+.lede { color: var(--ink2); }
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.note { color: var(--ink2); font-size: 14px; }
+.missing { color: var(--ink2); font-style: italic; }
+.statement li { margin: 4px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 4px; font-size: 13px; color: var(--ink2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { overflow: visible; }
+svg.figure { width: 100%; height: auto; display: block; margin: 8px 0; }
+svg.figure:focus { outline: 2px solid var(--arm-a); outline-offset: 4px; }
+svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink2); }
+svg .panel-title { fill: var(--ink); font-weight: 600; font-size: 12.5px; }
+svg .period { fill: var(--ink2); font-size: 12px; }
+svg .row-label { fill: var(--ink2); }
+svg .row-label.strong, svg .row-value.strong { fill: var(--ink); font-weight: 600; }
+svg .row-value { fill: var(--ink); font-variant-numeric: tabular-nums; }
+svg .tick { font-variant-numeric: tabular-nums; }
+svg .axis-title { fill: var(--ink2); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.baseline { stroke: var(--axis); stroke-width: 1; }
+.ref { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.hair { stroke: var(--ink2); stroke-width: 1; }
+.hit { fill: transparent; cursor: crosshair; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line.arm-a { stroke: var(--arm-a); } .line.arm-b { stroke: var(--arm-b); } .line.arm-d { stroke: var(--arm-d); }
+.mark { stroke: var(--surface); stroke-width: 2; }
+.mark.arm-a { fill: var(--arm-a); } .mark.arm-b { fill: var(--arm-b); } .mark.arm-d { fill: var(--arm-d); }
+.sig-line { fill: none; stroke: var(--ink2); stroke-width: 2; stroke-linejoin: round; }
+.sig-mark { fill: var(--surface); stroke: var(--ink2); stroke-width: 1.5; }
+.sig-mark.fired { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.cell { fill: none; stroke: var(--axis); stroke-width: 1; }
+.cell.fired { fill: var(--ink); stroke: var(--ink); }
+.ci { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.ci-dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.range.arm-a { stroke: var(--arm-a); } .range.arm-b { stroke: var(--arm-b); } .range.arm-d { stroke: var(--arm-d); }
+.range { stroke-width: 2; stroke-linecap: round; }
+.row-hit { fill: transparent; }
+.row-hit:hover { fill: var(--grid); fill-opacity: 0.5; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+caption { text-align: left; color: var(--ink2); padding-bottom: 4px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td { font-variant-numeric: tabular-nums; }
+thead th { color: var(--ink2); font-weight: 600; border-bottom-color: var(--axis); }
+details { margin: 10px 0; }
+summary { cursor: pointer; color: var(--ink2); font-size: 14px; }
+.scroll { overflow-x: auto; }
+#tip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 340px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); padding: 8px 10px; font-size: 12.5px;
+}
+.tip-title { color: var(--ink2); margin-bottom: 4px; }
+.tip-row { display: flex; align-items: baseline; gap: 6px; line-height: 1.6; }
+.tip-row strong { font-variant-numeric: tabular-nums; }
+.tip-label { color: var(--ink2); }
+.tip-key { display: inline-block; width: 12px; height: 2px; flex: none; position: relative; top: -3px; }
+.tip-key-none { background: transparent; }
+</style>
+</head>
+<body>
+<main class="viz-root">
+<header>
+<h1>graph-risk-evals: results explorer</h1>
+<p class="lede">Every figure on this page is read from copies of the files in <code>results/</code>, embedded unchanged when the pipeline built this page. The page types no figure and recomputes no metric: it reads values and draws them. This is a cryptocurrency transaction graph, not payments data.</p>
+<p class="note" id="copy-check">Checking each copy against the checksum recorded when the page was built.</p>
+</header>
+
+<section id="gates">
+<h2>Which results passed which gates</h2>
+<p class="note">Generated from the provenance each result file recorded when the pipeline wrote it. The page cannot rerun a gate; a result that failed one would not have been written at all.</p>
+<div id="gate-statement"></div>
+</section>
+
+<section id="shift">
+<h2>Precision at k and the drift signals, step by step</h2>
+<p class="note" id="shift-intro"></p>
+<div id="shift-figure"></div>
+</section>
+
+<section id="comparison">
+<h2>The arm comparison, with bootstrap intervals</h2>
+<div id="comparison-figure"></div>
+</section>
+
+<section id="cost">
+<h2>Cost per true positive, before and after the shift</h2>
+<div id="cost-figure"></div>
+</section>
+
+<section id="limits">
+<h2>What this page does not establish</h2>
+<ul id="limits-list">
+<li>Anything about payments. The nodes are cryptocurrency transactions with anonymised features; there are no accounts, devices or addresses.</li>
+<li>Anything about unlabelled transactions. Precision at k counts labelled transactions only; unlabelled is not licit.</li>
+<li>A measured cost. Cost per true positive is modelled, from an assumed analyst cost per alert with a stated range.</li>
+<li>Anything not in <code>results/</code>. If the results have changed since this page was built, rebuild it with <code>make all</code>; <code>make test</code> fails while any copy here differs from its file.</li>
+</ul>
+</section>
+<div id="tip" hidden></div>
+
+<!-- results: written by 00-build/render_explorer.py -->
+
+<script>
+"use strict";
+(() => {
+const NS = "http://www.w3.org/2000/svg";
+const R = {};
+for (const node of document.querySelectorAll('script[type="application/json"][data-name]')) {
+  R[node.dataset.name] = { doc: JSON.parse(node.textContent), file: node.dataset.file, sha: node.dataset.sha256, text: node.textContent };
+}
+const has = (n) => Object.prototype.hasOwnProperty.call(R, n);
+const data = (n) => R[n].doc.data;
+
+const ARMS = [
+  { id: "A", name: "Arm A, local features only", cls: "arm-a", shape: "circle" },
+  { id: "B", name: "Arm B, plus graph features", cls: "arm-b", shape: "square" },
+  { id: "D", name: "Arm D, GraphSAGE", cls: "arm-d", shape: "triangle" },
+];
+const PERIODS = [["pre_shift_test", "before the shift"], ["post_shift_test", "after the shift"]];
+const SIGNAL_ROWS = [
+  ["F", "Local features"], ["S_A", "Arm A's scores"], ["S_B", "Arm B's scores"], ["T", "Node degree"],
+  ["L", "Label rate, check only"], ["combined_A", "Combined rule, Arm A"], ["combined_B", "Combined rule, Arm B"],
+];
+const NAMES = Object.fromEntries(SIGNAL_ROWS);
+
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const pts = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + " pts";
+const eur = (x) => "€" + x.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const trim = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+const stepsText = (x) => (x === 1 ? "1 step" : trim(x) + " steps");
+const thrText = (t) => (t < 1 ? t.toFixed(2) : String(t));
+const lin = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) * (r1 - r0)) / (d1 - d0);
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const short = (sha) => sha.slice(0, 7);
+
+function h(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  for (const c of children) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+function s(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function st(parent, x, y, str, attrs) {
+  const t = s("text", { x, y, ...(attrs || {}) }, parent);
+  t.textContent = str;
+  return t;
+}
+function table(caption, head, rows) {
+  const t = h("table");
+  if (caption) t.append(h("caption", {}, caption));
+  t.append(h("thead", {}, h("tr", {}, ...head.map((c) => h("th", { scope: "col" }, c)))));
+  const body = h("tbody");
+  for (const r of rows) body.append(h("tr", {}, ...r.map((c, i) => (i === 0 ? h("th", { scope: "row" }, c) : h("td", {}, c)))));
+  t.append(body);
+  return h("div", { class: "scroll" }, t);
+}
+function details(summary, ...content) {
+  return h("details", {}, h("summary", {}, summary), ...content);
+}
+function missing(host, name) {
+  host.append(h("p", { class: "missing" }, `results/${name}.json is not in this build, so this section is empty.`));
+}
+function niceTicks(lo, hi, n) {
+  const raw = (hi - lo) / n;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((v) => v >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function marker(parent, shape, x, y, cls, r = 4) {
+  let m;
+  if (shape === "circle") m = s("circle", { cx: x, cy: y, r }, parent);
+  else if (shape === "square") m = s("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 1 }, parent);
+  else m = s("path", { d: `M${x},${y - r - 1}L${x + r + 1},${y + r}L${x - r - 1},${y + r}Z` }, parent);
+  m.setAttribute("class", `mark ${cls}`);
+  return m;
+}
+function legend(items) {
+  const box = h("div", { class: "legend" });
+  for (const it of items) {
+    const sw = s("svg", { width: 22, height: 12, "aria-hidden": "true" });
+    if (it.cls) {
+      s("line", { x1: 0, x2: 22, y1: 6, y2: 6, class: `line ${it.cls}` }, sw);
+      marker(sw, it.shape, 11, 6, it.cls);
+    } else it.draw(sw);
+    box.append(h("span", {}, sw, it.label));
+  }
+  return box;
+}
+
+const tip = document.getElementById("tip");
+function showTip(clientX, clientY, title, rows) {
+  tip.replaceChildren(h("div", { class: "tip-title" }, title));
+  for (const r of rows) {
+    const key = h("span", { class: r.color ? "tip-key" : "tip-key tip-key-none" });
+    if (r.color) key.style.background = r.color;
+    tip.append(h("div", { class: "tip-row" }, key, h("strong", {}, r.value), h("span", { class: "tip-label" }, r.label)));
+  }
+  tip.hidden = false;
+  const pad = 14;
+  let x = clientX + pad, y = clientY + pad;
+  if (x + tip.offsetWidth > innerWidth - 8) x = clientX - tip.offsetWidth - pad;
+  if (y + tip.offsetHeight > innerHeight - 8) y = Math.max(8, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function svgX(svg, ev) {
+  const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return p.x;
+}
+
+function gates() {
+  const host = document.getElementById("gate-statement");
+  const names = Object.keys(R).sort();
+  if (!names.length) return missing(host, "*");
+  const prov = (n) => R[n].doc.provenance;
+  const list = (xs) => (xs.length ? xs.join(", ") : "none");
+  const g1 = names.filter((n) => prov(n).preregistration && prov(n).preregistration.tag);
+  const g1Tags = [...new Set(g1.map((n) => prov(n).preregistration.tag))];
+  const g1Shas = [...new Set(g1.map((n) => prov(n).preregistration.prereg_sha256))];
+  const p5 = names.filter((n) => prov(n).preregistration_phase_5);
+  const feat = names.filter((n) => typeof prov(n).leakage_gate === "object");
+  const noFeat = names.filter((n) => typeof prov(n).leakage_gate === "string");
+  const dropped = [...new Set(feat.flatMap((n) => prov(n).leakage_gate.dropped_features))];
+  const dirty = names.filter((n) => prov(n).git.uncommitted_changes);
+  const byCommit = {};
+  for (const n of names) (byCommit[prov(n).git.commit] ||= []).push(n);
+  const dataSets = [...new Set(names.map((n) => JSON.stringify(prov(n).dataset.files_sha256)))];
+  const items = [
+    `Gate 1, the pre-registration: ${g1.length} of ${names.length} result files record that the pre-registration matched tag ${list(g1Tags)} when they were written` +
+      (g1Shas.length === 1 ? `, all with the same hash, ${short(g1Shas[0])}.` : `, with ${g1Shas.length} different hashes: ${g1Shas.map(short).join(", ")}.`),
+    p5.length
+      ? `Phase 5a: ${p5.join(", ")} also records that ${p5.map((n) => `the Phase 5a pre-registration matched tag ${prov(n).preregistration_phase_5.tag}, hash ${short(prov(n).preregistration_phase_5.prereg_sha256)}`).join("; ")}.`
+      : "Phase 5a: no result in this build records the Phase 5a pre-registration.",
+    `Gate 2, leakage: ${feat.length} results are built on model features and record that the leakage gate had passed at their own commit, on the same data. Features the gate dropped: ${list(dropped)}. The other ${noFeat.length} use no model feature values, so Gate 2 does not apply to them.`,
+    dirty.length
+      ? `Clean tree: ${names.length - dirty.length} of ${names.length} record no uncommitted code changes; ${list(dirty)} record uncommitted changes, which the gate policy treats as advisory.`
+      : `Clean tree: all ${names.length} record no uncommitted code changes.`,
+    `Commits: the results were written at ${Object.keys(byCommit).length} commits. ` +
+      Object.entries(byCommit).map(([c, ns]) => `${short(c)}: ${ns.join(", ")}`).join("; ") + ".",
+    dataSets.length === 1
+      ? `Data: every result records the same ${Object.keys(JSON.parse(dataSets[0])).length} data-file checksums, listed below.`
+      : `Data: the results record ${dataSets.length} different sets of data-file checksums.`,
+  ];
+  host.append(h("ul", { class: "statement" }, ...items.map((t) => h("li", {}, t))));
+  const files = JSON.parse(dataSets[0]);
+  host.append(details("Data-file checksums", table(null, ["File", "SHA-256"], Object.entries(files).map(([f, v]) => [f, v]))));
+  host.append(details("Provenance of each result",
+    table(null, ["Result", "Written by", "Written at", "Commit", "Clean tree", "Gate 1", "Phase 5a", "Gate 2", "Copy"],
+      names.map((n) => {
+        const p = prov(n);
+        return [n, p.generated_by, p.generated_at, short(p.git.commit), p.git.uncommitted_changes ? "no" : "yes",
+          `${p.preregistration.tag}, ${short(p.preregistration.prereg_sha256)}`,
+          p.preregistration_phase_5 ? `${p.preregistration_phase_5.tag}, ${short(p.preregistration_phase_5.prereg_sha256)}` : "not applicable",
+          typeof p.leakage_gate === "object" ? `passed ${p.leakage_gate.passed_at}` : "not applicable",
+          h("span", { "data-copy": n }, "checking")];
+      }))));
+}
+
+async function verifyCopies() {
+  const line = document.getElementById("copy-check");
+  const names = Object.keys(R);
+  if (!(window.crypto && crypto.subtle)) {
+    line.textContent = "This browser offers no SHA-256 check here, so the copies were not checked against their recorded checksums.";
+    return;
+  }
+  let ok = 0;
+  for (const n of names) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(R[n].text));
+    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const match = hex === R[n].sha;
+    if (match) ok += 1;
+    for (const cell of document.querySelectorAll(`[data-copy="${n}"]`)) cell.textContent = match ? "matches" : "differs";
+  }
+  line.textContent = `${ok} of ${names.length} embedded copies match the SHA-256 of their file in results/, as recorded when the page was built.`;
+}
+
+function shiftSection() {
+  const host = document.getElementById("shift-figure");
+  const intro = document.getElementById("shift-intro");
+  for (const n of ["evaluation-phase-3", "drift-detection"]) if (!has(n)) return missing(host, n);
+  const ev = data("evaluation-phase-3"), dd = data("drift-detection"), w = dd.windows;
+  if (has("k")) {
+    const k = data("k");
+    intro.textContent = `Precision at k is the share of the top ${k.k} alerts in each step that are labelled illicit; k is the mean number of illicit labels per step over steps ${k.steps[0]} to ${k.steps[1]}. ` +
+      `The drift signals compare each step with the reference window, steps ${w.reference[0]} to ${w.reference[1]}. The regime shift begins at step ${w.shift_step}. ` +
+      "Every panel shares the time-step axis; each keeps its own vertical scale, because one scale for precision and a drift statistic would invent a relationship between them.";
+  }
+  const steps = range(w.stable[0], w.shift[1]);
+  const byStep = {};
+  for (const a of ARMS) {
+    byStep[a.id] = {};
+    for (const [p] of PERIODS) for (const r of ev.metrics[a.id][p].per_step) byStep[a.id][r.time_step] = r;
+  }
+  const sig = {};
+  for (const [n] of SIGNAL_ROWS) {
+    const src = n.startsWith("combined_") ? dd.combined[n.slice("combined_".length)] : dd.signals[n];
+    sig[n] = { src, at: Object.fromEntries(src.per_step.map((e) => [e.step, e])) };
+  }
+
+  host.append(legend([
+    ...ARMS.map((a) => ({ ...a, label: a.name })),
+    { label: "signal fired", draw: (g) => s("circle", { cx: 11, cy: 6, r: 4, class: "sig-mark fired" }, g) },
+    { label: "did not fire", draw: (g) => s("circle", { cx: 11, cy: 6, r: 3.5, class: "sig-mark" }, g) },
+    { label: "threshold, or the shift", draw: (g) => s("line", { x1: 0, x2: 22, y1: 6, y2: 6, class: "ref" }, g) },
+  ]));
+
+  const W = 820, L = 176, PW = 450, last = steps[steps.length - 1];
+  const x = lin(steps[0] - 0.5, last + 0.5, L, L + PW);
+  const xInv = lin(L, L + PW, steps[0] - 0.5, last + 0.5);
+  const svg = s("svg", { class: "figure", role: "img", tabindex: "0" });
+  svg.setAttribute("aria-label", `Precision at k for arms A, B and D at steps ${steps[0]} to ${last}, with each drift signal's statistic and the steps at which it fired. The shift begins at step ${w.shift_step}. Use the arrow keys to read each step; the tables below hold every value.`);
+  const shiftX = x(w.shift_step - 0.5);
+  st(svg, (x(steps[0] - 0.5) + shiftX) / 2, 16, `Stable: steps ${w.stable[0]} to ${w.stable[1]}`, { class: "period", "text-anchor": "middle" });
+  st(svg, (shiftX + x(last + 0.5)) / 2, 16, `After the shift: steps ${w.shift[0]} to ${w.shift[1]}`, { class: "period", "text-anchor": "middle" });
+
+  let top = 52;
+  st(svg, 12, top - 14, "Precision at k, each step", { class: "panel-title" });
+  const PH = 170;
+  const y = lin(0, 1, top + PH, top);
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    s("line", { x1: L, x2: L + PW, y1: y(v), y2: y(v), class: v === 0 ? "baseline" : "grid" }, svg);
+    st(svg, L - 8, y(v) + 4, Math.round(v * 100) + "%", { class: "tick", "text-anchor": "end" });
+  }
+  for (const a of ARMS) {
+    const p = steps.filter((t) => byStep[a.id][t]).map((t) => [x(t), y(byStep[a.id][t].precision_at_k)]);
+    s("path", { d: "M" + p.map((q) => q.join(",")).join("L"), class: `line ${a.cls}` }, svg);
+    for (const [px, py] of p) marker(svg, a.shape, px, py, a.cls);
+  }
+  const shiftAt = (y0, y1) => s("line", { x1: shiftX, x2: shiftX, y1: y0, y2: y1, class: "ref" }, svg);
+  shiftAt(24, top + PH);
+  top += PH + 50;
+
+  for (const [n] of SIGNAL_ROWS.filter(([n]) => !n.startsWith("combined_"))) {
+    const sg = dd.signals[n], thr = sg.threshold, signed = n === "L";
+    const vals = steps.map((t) => sig[n].at[t].statistic);
+    st(svg, 12, top - 14, sg.name, { class: "panel-title" });
+    const SH = 64;
+    const hi = Math.max(...vals, thr) * 1.12, lo = signed ? Math.min(...vals, -thr) * 1.12 : 0;
+    const ys = lin(lo, hi, top + SH, top);
+    for (const v of niceTicks(lo, hi, 3)) {
+      s("line", { x1: L, x2: L + PW, y1: ys(v), y2: ys(v), class: v === 0 ? "baseline" : "grid" }, svg);
+      st(svg, L - 8, ys(v) + 4, String(+v.toFixed(2)), { class: "tick", "text-anchor": "end" });
+    }
+    shiftAt(top - 4, top + SH);
+    for (const tv of signed ? [thr, -thr] : [thr]) s("line", { x1: L, x2: L + PW, y1: ys(tv), y2: ys(tv), class: "ref" }, svg);
+    st(svg, L + PW + 10, ys(thr) + 4, signed ? `fires at |z| ≥ ${thrText(thr)}` : `fires at ≥ ${thrText(thr)}`, { class: "row-label" });
+    s("path", { d: "M" + steps.map((t, i) => `${x(t)},${ys(vals[i])}`).join("L"), class: "sig-line" }, svg);
+    steps.forEach((t, i) => {
+      const fired = sig[n].at[t].fires;
+      s("circle", { cx: x(t), cy: ys(vals[i]), r: fired ? 4 : 3.5, class: fired ? "sig-mark fired" : "sig-mark" }, svg);
+    });
+    top += SH + 48;
+  }
+
+  st(svg, 12, top - 14, "When each signal fired", { class: "panel-title" });
+  st(svg, L + PW + 16, top - 14, "Lag", { class: "row-label strong" });
+  st(svg, L + PW + 112, top - 14, "False alarms", { class: "row-label strong" });
+  const RH = 22;
+  SIGNAL_ROWS.forEach(([n, label], i) => {
+    const cy = top + i * RH + RH / 2;
+    const strong = n.startsWith("combined_");
+    if (n === "combined_A") s("line", { x1: 12, x2: W - 12, y1: cy - RH / 2, y2: cy - RH / 2, class: "grid" }, svg);
+    st(svg, L - 10, cy + 4, label, { class: strong ? "row-label strong" : "row-label", "text-anchor": "end" });
+    for (const t of steps) s("rect", { x: x(t) - 6, y: cy - 6, width: 12, height: 12, rx: 2, class: sig[n].at[t].fires ? "cell fired" : "cell" }, svg);
+    const src = sig[n].src;
+    st(svg, L + PW + 16, cy + 4, src.detected ? stepsText(src.detection_lag) : "not detected", { class: strong ? "row-value strong" : "row-value" });
+    st(svg, L + PW + 112, cy + 4, `${src.false_alarms} of ${src.stable_steps}`, { class: strong ? "row-value strong" : "row-value" });
+  });
+  shiftAt(top - 6, top + SIGNAL_ROWS.length * RH + 10);
+  top += SIGNAL_ROWS.length * RH + 10;
+
+  s("line", { x1: L, x2: L + PW, y1: top, y2: top, class: "baseline" }, svg);
+  for (const t of steps) st(svg, x(t), top + 16, String(t), { class: "tick", "text-anchor": "middle" });
+  st(svg, L + PW / 2, top + 36, "Time step", { class: "axis-title", "text-anchor": "middle" });
+  svg.setAttribute("viewBox", `0 0 ${W} ${top + 46}`);
+
+  const hair = s("line", { x1: 0, x2: 0, y1: 24, y2: top, class: "hair", visibility: "hidden" }, svg);
+  const hit = s("rect", { x: L, y: 24, width: PW, height: top - 24, class: "hit" }, svg);
+  let cur = null;
+  const readout = (t) => {
+    const rows = ARMS.map((a) => ({ color: `var(--${a.cls})`, value: pct(byStep[a.id][t].precision_at_k), label: `${a.name}, precision at k` }));
+    const first = byStep.A[t];
+    rows.push({ value: `${first.illicit} of ${first.labelled}`, label: "labelled transactions that are illicit" });
+    for (const [n, label] of SIGNAL_ROWS) {
+      const e = sig[n].at[t];
+      const v = n.startsWith("combined_") ? `${e.families_firing} of ${dd.combined[n.slice("combined_".length)].families.length} families` : e.statistic.toFixed(3);
+      rows.push({ value: `${v}${e.fires ? ", fired" : ""}`, label });
+    }
+    return rows;
+  };
+  const place = (t, cx, cy) => {
+    cur = t;
+    hair.setAttribute("x1", x(t));
+    hair.setAttribute("x2", x(t));
+    hair.setAttribute("visibility", "visible");
+    showTip(cx, cy, `Step ${t}, ${t >= w.shift_step ? "after the shift" : "stable"}`, readout(t));
+  };
+  const clamp = (t) => Math.min(last, Math.max(steps[0], t));
+  hit.addEventListener("pointermove", (e) => place(clamp(Math.round(xInv(svgX(svg, e)))), e.clientX, e.clientY));
+  hit.addEventListener("pointerleave", () => { hair.setAttribute("visibility", "hidden"); hideTip(); });
+  const atKey = (t) => {
+    const r = svg.getBoundingClientRect(), k = r.width / W;
+    place(t, r.left + x(t) * k, r.top + 60 * k);
+  };
+  svg.addEventListener("focus", () => atKey(cur ?? steps[0]));
+  svg.addEventListener("blur", () => { hair.setAttribute("visibility", "hidden"); hideTip(); });
+  svg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      atKey(clamp((cur ?? steps[0]) + (e.key === "ArrowRight" ? 1 : -1)));
+    }
+  });
+  host.append(svg);
+
+  const lagCell = (src) => (src.detected ? `${stepsText(src.detection_lag)}, at step ${w.shift_step + src.detection_lag}` : `not detected by step ${w.shift[1]}`);
+  const nd = w.shift[1] - w.shift_step + 1;
+  const bound = (v) => (v >= nd ? "not detected" : stepsText(v));
+  const span = (a, b) => (a === b ? a : `${a} to ${b}`);
+  const summaryRows = SIGNAL_ROWS.map(([n, label]) => {
+    const src = sig[n].src, lag = src.stability.detection_lag, fa = src.stability.false_alarm_rate;
+    return [label, lagCell(src), span(bound(lag.low), bound(lag.high)), `${src.false_alarms} of ${src.stable_steps} (${pct(src.false_alarm_rate)})`, span(pct(fa.low), pct(fa.high))];
+  });
+  host.append(h("h3", {}, "Detection lag and false alarms, read together"));
+  host.append(table(null, ["Signal", `Lag after step ${w.shift_step}`, "Lag, stability range", `False alarms, steps ${w.stable[0]} to ${w.stable[1]}`, "False-alarm rate, stability range"], summaryRows));
+  const crit = { detection_lag_at_most_2_steps: "lag", at_most_1_false_alarm_in_8_stable_steps: "false alarms" };
+  const lines = Object.entries(dd.combined).map(([arm, c]) => {
+    const sc = c.success;
+    const failed = sc.failed_criteria.map((k) => crit[k]);
+    const fragile = Object.keys(crit).filter((k) => sc[k].fragile).map((k) => crit[k]);
+    return `Arm ${arm}'s combined rule ${sc.succeeds ? "meets both pre-registered criteria" : "fails on " + failed.join(" and ")}` +
+      (fragile.length ? `; the result on ${fragile.join(" and ")} is fragile, because its stability range crosses the bar.` : ".");
+  });
+  const pr = dd.prediction;
+  const outcome = { held: "held", wrong: "was wrong", "neither held nor refuted": "neither held nor was refuted" }[pr.outcome];
+  host.append(h("p", {}, `Each combined rule ${dd.rules.combined}. ${lines.join(" ")}`));
+  host.append(h("p", {}, `The pre-registered expectation ${outcome}. It read: "${pr.stated}"`));
+  host.append(h("p", { class: "note" }, `${dd.description} The stability ranges come from ${dd.bootstrap.resamples.toLocaleString("en-GB")} resamples: ${dd.bootstrap.reads_as}. ${dd.label_rate_note}`));
+  host.append(details("Table: precision at k by step",
+    table(null, ["Step", "Period", ...ARMS.map((a) => a.name), "Illicit of labelled"],
+      steps.map((t) => [String(t), t >= w.shift_step ? "after the shift" : "stable", ...ARMS.map((a) => pct(byStep[a.id][t].precision_at_k)), `${byStep.A[t].illicit} of ${byStep.A[t].labelled}`]))));
+  host.append(details("Table: drift signals by step",
+    table(null, ["Step", ...SIGNAL_ROWS.map(([, l]) => l)],
+      steps.map((t) => [String(t), ...SIGNAL_ROWS.map(([n]) => {
+        const e = sig[n].at[t];
+        const v = n.startsWith("combined_") ? `${e.families_firing} families` : e.statistic.toFixed(3);
+        return `${v}${e.fires ? ", fired" : ""}`;
+      })]))));
+  host.append(details("Table: paired differences between signals",
+    table(null, ["Comparison", "Lag difference, steps", "False-alarm rate difference"],
+      Object.entries(dd.paired_differences).map(([name, c]) => {
+        const lag = c.detection_lag, fa = c.false_alarm_rate;
+        const readable = (v) => v.split(" ").map((w0) => NAMES[w0] || w0).join(" ");
+        return [readable(name),
+          `${lag.difference >= 0 ? "+" : ""}${lag.difference} (${trim(lag.interval_95.low)} to ${trim(lag.interval_95.high)})${lag.censored ? ", censored" : ""}; ${readable(lag.verdict)}`,
+          `${pts(fa.difference)} (${pts(fa.interval_95.low)} to ${pts(fa.interval_95.high)}); ${readable(fa.verdict)}`];
+      }))));
+  host.append(h("p", { class: "note" }, "What this does not establish: " + dd.cannot_establish.join(" ")));
+}
+
+function comparisonSection() {
+  const host = document.getElementById("comparison-figure");
+  if (!has("evaluation-phase-3")) return missing(host, "evaluation-phase-3");
+  const ev = data("evaluation-phase-3");
+  const comps = Object.keys(ev.comparisons);
+  const ciKey = Object.keys(ev.comparisons[comps[0]].pre_shift_test.p_at_k).find((k) => k.startsWith("interval_"));
+  const level = ciKey.split("_")[1] + "%";
+  const METRICS = [["p_at_k", "Precision at k, pooled"], ["ap_pooled", "PR-AUC, pooled"], ["ap_mean", "PR-AUC, mean per step"]];
+  const rows = [];
+  for (const c of comps) for (const [p, pl] of PERIODS) rows.push({ label: `${c}, ${pl}`, d: ev.comparisons[c][p].p_at_k });
+  host.append(h("p", { class: "note" }, `Each row is the difference in precision at k between two arms, with its ${level} paired bootstrap interval of ${ev.bootstrap.resamples.toLocaleString("en-GB")} resamples, stratified by ${ev.bootstrap.stratified_by}. A difference is called only when its interval excludes zero.`));
+  const W = 820, L = 190, PW = 300, RH = 28;
+  const lows = rows.map((r) => r.d[ciKey].low), highs = rows.map((r) => r.d[ciKey].high);
+  const lo = Math.min(0, ...lows), hi = Math.max(0, ...highs), pad = (hi - lo) * 0.08;
+  const x = lin(lo - pad, hi + pad, L, L + PW);
+  const svg = s("svg", { class: "figure", role: "img" });
+  svg.setAttribute("aria-label", `Differences in precision at k between arms, before and after the shift, with ${level} intervals. The table below holds every value.`);
+  let top = 30;
+  const ticks = niceTicks(lo - pad, hi + pad, 6);
+  const bottom = top + rows.length * RH;
+  for (const v of ticks) {
+    s("line", { x1: x(v), x2: x(v), y1: top - 6, y2: bottom, class: "grid" }, svg);
+    st(svg, x(v), bottom + 16, (v > 0 ? "+" : "") + Math.round(v * 100), { class: "tick", "text-anchor": "middle" });
+  }
+  s("line", { x1: x(0), x2: x(0), y1: top - 12, y2: bottom, class: "ref" }, svg);
+  st(svg, x(0), top - 16, "no difference", { class: "row-label", "text-anchor": "middle" });
+  rows.forEach((r, i) => {
+    const cy = top + i * RH + RH / 2, ci = r.d[ciKey];
+    const band = s("rect", { x: 0, y: cy - RH / 2, width: W, height: RH, class: "row-hit" }, svg);
+    st(svg, L - 12, cy + 4, r.label, { class: "row-label", "text-anchor": "end" });
+    s("line", { x1: x(ci.low), x2: x(ci.high), y1: cy, y2: cy, class: "ci" }, svg);
+    s("circle", { cx: x(r.d.difference), cy, r: 4.5, class: "ci-dot" }, svg);
+    st(svg, L + PW + 14, cy + 4, `${pts(r.d.difference)}, ${r.d.verdict}`, { class: "row-value" });
+    const tipRows = [{ value: pts(r.d.difference), label: "difference" }, { value: `${pts(ci.low)} to ${pts(ci.high)}`, label: `${level} interval` }, { value: r.d.verdict, label: "" }];
+    band.addEventListener("pointermove", (e) => showTip(e.clientX, e.clientY, r.label, tipRows));
+    band.addEventListener("pointerleave", hideTip);
+  });
+  st(svg, L + PW / 2, bottom + 36, "Difference in precision at k, percentage points", { class: "axis-title", "text-anchor": "middle" });
+  svg.setAttribute("viewBox", `0 0 ${W} ${bottom + 46}`);
+  host.append(svg);
+  const fmt = (m, v) => (m === "p_at_k" || m.startsWith("ap") ? pts(v) : String(v));
+  host.append(details("Table: every comparison, all three metrics",
+    table(null, ["Comparison", "Period", "Metric", "Difference", `${level} interval`, "Verdict"],
+      comps.flatMap((c) => PERIODS.flatMap(([p, pl]) => METRICS.map(([m, ml]) => {
+        const d = ev.comparisons[c][p][m];
+        return [c, pl, ml, fmt(m, d.difference), `${fmt(m, d[ciKey].low)} to ${fmt(m, d[ciKey].high)}`, d.verdict];
+      }))))));
+  host.append(details("Table: each arm, with its intervals",
+    table(null, ["Arm", "Period", ...METRICS.map(([, ml]) => ml)],
+      ARMS.flatMap((a) => PERIODS.map(([p, pl]) => {
+        const m = ev.metrics[a.id][p], ci = ev.intervals[p][a.id];
+        const val = { p_at_k: m.precision_at_k_pooled, ap_pooled: m.average_precision_pooled, ap_mean: m.average_precision_mean_per_step };
+        return [a.name, pl, ...METRICS.map(([k]) => `${pct(val[k])} (${pct(ci[k].low)} to ${pct(ci[k].high)})`)];
+      })))));
+  host.append(h("p", { class: "note" }, "What this does not establish: the intervals resample transactions within each step, and leave out seed-to-seed variation and dependence between linked transactions, so they may be too narrow. One dataset, one regime shift."));
+}
+
+function costSection() {
+  const host = document.getElementById("cost-figure");
+  if (!has("cost-per-true-positive")) return missing(host, "cost-per-true-positive");
+  const c = data("cost-per-true-positive"), a = c.assumptions, analyst = a.analyst_cost_per_alert_eur;
+  host.append(h("p", { class: "note" }, `Modelled, not measured: ${c.formula}. The analyst cost per alert is ${eur(analyst.central)}, with a range of ${eur(analyst.low)} to ${eur(analyst.high)}; each line spans that range and is not a confidence interval. ${a.basis}`));
+  host.append(legend(ARMS.map((x0) => ({ ...x0, label: x0.name }))));
+  const rows = [];
+  for (const [p, pl] of PERIODS) for (const arm of ARMS) rows.push({ arm, p, pl, v: c.by_arm[arm.id][p] });
+  const W = 820, L = 200, PW = 480, RH = 26, GAP = 34;
+  const hi = Math.max(...rows.map((r) => r.v.cost_per_true_positive_eur.high));
+  const x = lin(0, hi * 1.04, L, L + PW);
+  const svg = s("svg", { class: "figure", role: "img" });
+  svg.setAttribute("aria-label", "Modelled cost per true positive for arms A, B and D, before and after the shift, each with its analyst-cost range. The table below holds every value.");
+  const top = 8;
+  const groupTop = (g) => top + g * (ARMS.length * RH + GAP);
+  const rowY = (i) => groupTop(Math.floor(i / ARMS.length)) + 22 + (i % ARMS.length) * RH + RH / 2;
+  const bottom = rowY(rows.length - 1) + RH / 2;
+  PERIODS.forEach(([, pl], g) => st(svg, 12, groupTop(g) + 14, pl[0].toUpperCase() + pl.slice(1), { class: "panel-title" }));
+  for (const v of niceTicks(0, hi * 1.04, 6)) {
+    s("line", { x1: x(v), x2: x(v), y1: top + 22, y2: bottom, class: v === 0 ? "baseline" : "grid" }, svg);
+    st(svg, x(v), bottom + 16, "€" + v.toLocaleString("en-GB"), { class: "tick", "text-anchor": "middle" });
+  }
+  rows.forEach((r, i) => {
+    const cy = rowY(i), v = r.v.cost_per_true_positive_eur;
+    const band = s("rect", { x: 0, y: cy - RH / 2, width: W, height: RH, class: "row-hit" }, svg);
+    st(svg, L - 12, cy + 4, r.arm.name, { class: "row-label", "text-anchor": "end" });
+    s("line", { x1: x(v.low), x2: x(v.high), y1: cy, y2: cy, class: `range ${r.arm.cls}` }, svg);
+    marker(svg, r.arm.shape, x(v.central), cy, r.arm.cls, 4.5);
+    st(svg, x(v.high) + 10, cy + 4, eur(v.central), { class: "row-value" });
+    const tipRows = [{ color: `var(--${r.arm.cls})`, value: eur(v.central), label: "central" }, { value: `${eur(v.low)} to ${eur(v.high)}`, label: "analyst-cost range" },
+      { value: `${r.v.true_positives} of ${r.v.alerts}`, label: "alerts that were true positives" }];
+    band.addEventListener("pointermove", (e) => showTip(e.clientX, e.clientY, `${r.arm.name}, ${r.pl}`, tipRows));
+    band.addEventListener("pointerleave", hideTip);
+  });
+  st(svg, L + PW / 2, bottom + 36, "Modelled cost per true positive, euros", { class: "axis-title", "text-anchor": "middle" });
+  svg.setAttribute("viewBox", `0 0 ${W} ${bottom + 46}`);
+  host.append(svg);
+  host.append(details("Table: cost per true positive",
+    table(null, ["Arm", "Period", "Alerts", "True positives", "Cost per true positive", "Range", "Compute share of cost"],
+      rows.map((r) => {
+        const v = r.v.cost_per_true_positive_eur;
+        return [r.arm.name, r.pl, r.v.alerts.toLocaleString("en-GB"), r.v.true_positives.toLocaleString("en-GB"), eur(v.central), `${eur(v.low)} to ${eur(v.high)}`, `${(r.v.compute_share_of_cost * 100).toPrecision(2)}%`];
+      }))));
+  host.append(h("p", { class: "note" }, "What this does not establish: production economics. Every arm works the same number of alerts, so cost per true positive moves with precision at k; it adds the unit a budget holder uses, not a separate finding."));
+}
+
+function limits() {
+  if (!has("drift-detection")) return;
+  const list = document.getElementById("limits-list");
+  list.append(h("li", {}, "How the drift detector would do on another shift, or on gradual drift. It was evaluated on one abrupt shift; its own limits are listed under its chart."));
+}
+
+for (const f of [gates, shiftSection, comparisonSection, costSection, limits]) {
+  try { f(); } catch (err) { console.error(err); }
+}
+verifyCopies();
+})();
+</script>
+</main>
+</body>
+</html>
