@@ -6,7 +6,7 @@ These rules bind every session. They are not suggestions and they are not negoti
 
 ## The spec
 
-**`prds/prd-v2.md` is the working specification.** Implement from it.
+**`prds/prd-v3.md` is the working specification.** Implement from it. `prds/prd-v2.md` is superseded and kept unchanged; v3 differs from it only by adding Phase 5a, monitoring.
 
 **`prds/prd-v1.md` is historical and must not be implemented.** It contains three errors that were found in review and corrected in v2. If v1 and v2 disagree, v2 is right. Do not attempt to reconcile them.
 
@@ -18,7 +18,7 @@ These rules bind every session. They are not suggestions and they are not negoti
 
 Violating any of these invalidates the repository's central claim. Each one is enforced in code, not by good intentions.
 
-1. **No result is written to `results/` unless the pre-registration hash matches the `prereg-v1` tag.** The gate runs before any write. If it fails, the run halts.
+1. **No result is written to `results/` unless the pre-registration hash matches the `prereg-v1` tag. A Phase 5a result also needs the hash of `01-the-bet/pre-registration-phase-5.md` to match the `prereg-phase5-v1` tag.** The gate runs before any write. If either check fails, the run halts.
 2. **No result is written while either leakage test fails.** Future-edge test and label-shuffle test, both green, every run.
 3. **Arm A uses the 94 local features only.** The time-step column is excluded. This is asserted in code, not stated in a comment. Arm A never reads from the graph store.
 4. **No threshold, hyperparameter or operating point is ever selected on test steps.** Validation steps only, for every arm, at every stage.
