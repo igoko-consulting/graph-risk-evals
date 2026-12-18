@@ -7,7 +7,7 @@ import pytest
 import prereg_gate
 import results_io
 from paths import ROOT
-from prereg_gate import PREREG_PATH, TAG, PreregistrationMismatch
+from prereg_gate import PHASE_5_PATH, PHASE_5_TAG, PREREG_PATH, TAG, PreregistrationMismatch
 
 
 def git(repo: Path, *args: str) -> None:
@@ -120,3 +120,56 @@ def test_feature_derived_results_are_written_when_the_gate_passed(repo, tmp_path
     results_io.write_result("leakage-tests", {"gate_passed": True, "dropped_features": []}, root=repo, results_dir=out)
     path = results_io.write_result("arm-a", {"value": 1}, uses_model_features=True, root=repo, results_dir=out)
     assert json.loads(path.read_text())["provenance"]["leakage_gate"]["dropped_features"] == []
+
+
+def no_data(monkeypatch):
+    monkeypatch.setattr(results_io, "dataset_provenance", lambda: {"dataset": "x", "source": "x", "files_sha256": {}})
+
+
+@pytest.fixture
+def repo5(repo: Path) -> Path:
+    """The Phase 5a pre-registration committed on its own after prereg-v1, with its own annotated tag."""
+    path = repo / PHASE_5_PATH
+    path.write_text("# Pre-registration, Phase 5a\n\nA firing rule.\n")
+    git(repo, "add", PHASE_5_PATH)
+    git(repo, "commit", "-q", "-m", "Commit the Phase 5a pre-registration")
+    git(repo, "tag", "-a", PHASE_5_TAG, "-m", "tag")
+    return repo
+
+
+def test_real_repository_passes_the_phase_5_check():
+    assert prereg_gate.check_phase_5(ROOT)["tag"] == PHASE_5_TAG
+
+
+def test_a_phase_5_result_records_both_preregistrations(repo5, tmp_path, monkeypatch):
+    no_data(monkeypatch)
+    path = results_io.write_result("drift", {"value": 1}, phase_5=True, root=repo5, results_dir=tmp_path / "results")
+    provenance = json.loads(path.read_text())["provenance"]
+    assert provenance["preregistration"]["tag"] == TAG
+    assert provenance["preregistration_phase_5"]["tag"] == PHASE_5_TAG
+
+
+@pytest.mark.parametrize("edited", [PREREG_PATH, PHASE_5_PATH])
+def test_a_phase_5_result_is_refused_when_either_preregistration_changed(repo5, tmp_path, monkeypatch, edited):
+    no_data(monkeypatch)
+    out = tmp_path / "results"
+    (repo5 / edited).write_text("edited after the tag\n")
+    with pytest.raises(PreregistrationMismatch, match="does not match"):
+        results_io.write_result("drift", {"value": 1}, phase_5=True, root=repo5, results_dir=out)
+    assert not out.exists()
+
+
+def test_a_phase_5_result_is_refused_without_the_phase_5_tag(repo5, tmp_path, monkeypatch):
+    no_data(monkeypatch)
+    out = tmp_path / "results"
+    git(repo5, "tag", "-d", PHASE_5_TAG)
+    with pytest.raises(PreregistrationMismatch, match="missing"):
+        results_io.write_result("drift", {"value": 1}, phase_5=True, root=repo5, results_dir=out)
+    assert not out.exists()
+
+
+def test_earlier_results_do_not_depend_on_the_phase_5_preregistration(repo5, tmp_path, monkeypatch):
+    no_data(monkeypatch)
+    (repo5 / PHASE_5_PATH).write_text("edited after the tag\n")
+    path = results_io.write_result("anything", {"value": 1}, root=repo5, results_dir=tmp_path / "results")
+    assert "preregistration_phase_5" not in json.loads(path.read_text())["provenance"]

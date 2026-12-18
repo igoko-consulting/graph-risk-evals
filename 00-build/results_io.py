@@ -45,9 +45,10 @@ def leakage_gate_status(root: Path, results_dir: Path) -> dict:
     return {"passed_at": gate["provenance"]["generated_at"], "dropped_features": gate["data"]["dropped_features"]}
 
 
-def write_result(name: str, data: dict, *, uses_model_features: bool = False,
+def write_result(name: str, data: dict, *, uses_model_features: bool = False, phase_5: bool = False,
                  root: Path = ROOT, results_dir: Path = RESULTS) -> Path:
     gate = prereg_gate.check(root)
+    gate_phase_5 = prereg_gate.check_phase_5(root) if phase_5 else None
     leakage = leakage_gate_status(root, results_dir) if uses_model_features else NO_FEATURES
     raw = dataset_provenance()
     doc = {
@@ -57,6 +58,7 @@ def write_result(name: str, data: dict, *, uses_model_features: bool = False,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "git": _git_state(root),
             "preregistration": gate,
+            **({"preregistration_phase_5": gate_phase_5} if phase_5 else {}),
             "leakage_gate": leakage,
             "dataset": {"name": raw["dataset"], "source": raw["source"], "files_sha256": raw["files_sha256"]},
         },
