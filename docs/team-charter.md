@@ -51,6 +51,7 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-10 | The Phase 4 gate, after the clean-clone rerun from the Gate 2 fix reproduced the results ([ship-hold-memo](../05-evals-and-guardrails/ship-hold-memo.md)) | `change_log.md`, Phase 4 signed off |
 | 2026-12-10 | The PRD's tone, flagged in review ("theatre", and self-praise of the governance note), accepted as written rather than revised in a new PRD version | `change_log.md`, the PRD's tone accepted |
 | 2026-12-28 | The Phase 5a drift section accepted, with two caveats added beside its verdict | `change_log.md`, the drift section accepted |
+| 2026-12-28 | The results explorer accepted | `change_log.md`, the results explorer accepted |
 
 **Not yet signed off:** nothing is outstanding.
 

@@ -516,3 +516,7 @@ Four questions were settled with the author before anything was written, because
 ## 2026-12-28, the drift section accepted
 
 The author accepted the README's drift section with the two caveats above, so its `[in review]` marker and deliverable 24's are removed. No figure, threshold or verdict changed. Deliverable 25, the results explorer, keeps its marker: this acceptance did not cover it.
+
+## 2026-12-28, the results explorer accepted
+
+The author accepted the results explorer, deliverable 25, so its `[in review]` marker is removed. Nothing on the page changed. No item in the README is now waiting for the author's review.

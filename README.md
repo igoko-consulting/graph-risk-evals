@@ -41,7 +41,7 @@ If you want to check the work:
 - **One public dataset.** The Elliptic Bitcoin transaction graph: transactions as nodes, anonymised features, and most transactions unlabelled. It is not payments data. Nothing here should be read as a claim about payments without the account-level data this dataset lacks.
 - **What the time box left out, on purpose.** An unsupervised arm, graph algorithms beyond Arm B's features, the interactive threshold explorer, a second dataset, continuous integration and adversarial tests. Each is deferred in the roadmap, not ruled out. See [Phase 5](#planned-extension-phase-5).
 - **What it kept, despite the time box.** Pre-registration, leakage tests and equal tuning for every arm. Dropping any of them would have been quicker, and would have left a result nobody could trust. The price was runtime: the full protocol takes hours rather than the <!-- value:runtime-target-minutes -->30<!-- end value --> minutes the specification targeted.
-- **Drafts are marked.** Text was marked [in review] until the author had checked it against the code and `results/`; every such item from Phases 1 to 4 was edited or accepted by 2026-12-09 (`change_log.md`). Phase 5a's drift section, drafted on 2026-12-18, was accepted on 2026-12-28 with two caveats added; its explorer is marked [in review] until the author has checked it.
+- **Drafts are marked.** Text was marked [in review] until the author had checked it against the code and `results/`; every such item from Phases 1 to 4 was edited or accepted by 2026-12-09 (`change_log.md`). Phase 5a's drift section and results explorer, drafted on 2026-12-18, were accepted on 2026-12-28, with two caveats added beside the drift verdict.
 
 ---
 
@@ -441,7 +441,7 @@ Each combined rule fires when at least 2 of its three families fire at the same 
 | 22 | Readers, positioning and messaging, as an exercise | After 4 | Accepted | [`08-go-to-market/`](08-go-to-market/) |
 | 23 | Phase 5a pre-registration, tagged and hash-enforced | 5a | Done; tagged `prereg-phase5-v1` before any detector code existed | [`01-the-bet/pre-registration-phase-5.md`](01-the-bet/pre-registration-phase-5.md) |
 | 24 | Drift detector and its evaluation | 5a | Done; result under [Drift detection](#drift-detection-phase-5a) | `00-build/drift_detection.py`, `results/drift-detection.json` |
-| 25 | Static results explorer | 5a | Done, [in review]; one self-contained page with `results/` embedded unchanged, published on GitHub Pages | [the explorer](https://igoko-consulting.github.io/graph-risk-evals/explorer.html); source [`site/explorer.html`](site/explorer.html) |
+| 25 | Static results explorer | 5a | Done; one self-contained page with `results/` embedded unchanged, published on GitHub Pages | [the explorer](https://igoko-consulting.github.io/graph-risk-evals/explorer.html); source [`site/explorer.html`](site/explorer.html) |
 
 ---
 
