@@ -553,6 +553,24 @@ function shiftSection() {
       (pr.score_signals_fired_first_within_2_steps ? " The first half held: a score signal fired within two steps of the shift, and before the feature block." : "");
   }
   host.append(h("p", {}, `The pre-registered expectation ${outcome}. It read: "${pr.stated}"${why}`));
+  const caveats = [];
+  const stableSteps = steps.filter((t) => t >= w.stable[0] && t <= w.stable[1]);
+  const firedL = stableSteps.filter((t) => sig.L.at[t].fires);
+  if (sig.L.at[w.shift_step].fires && firedL.length) {
+    let run = 0;
+    while (run < stableSteps.length && sig.L.at[w.stable[1] - run].fires) run += 1;
+    const lead = run > 1 ? `, including every step from ${w.stable[1] - run + 1} to ${w.stable[1]}` : "";
+    caveats.push(`Label rate fired at step ${w.shift_step}, but it also fired at ${firedL.length} of the ${sig.L.src.stable_steps} stable steps${lead}, so it is weak evidence that label rate noticed the shift.`);
+  }
+  for (const n of ["S_A", "S_B"]) {
+    const here = sig[n].at[w.shift_step];
+    const larger = stableSteps.filter((t) => sig[n].at[t].fires && sig[n].at[t].statistic > here.statistic);
+    if (here.fires && larger.length) {
+      const seen = larger.map((t) => `${sig[n].at[t].statistic.toFixed(3)} at step ${t}`).join(" and ");
+      caveats.push(`${NAMES[n]} differed from the validation steps by ${here.statistic.toFixed(3)} at step ${w.shift_step}, but by ${seen}, before the shift, so that alarm does not stand out from its false alarms.`);
+    }
+  }
+  if (caveats.length) host.append(h("p", {}, `Read that verdict with care. ${caveats.join(" ")} The pre-registered verdict is unchanged.`));
   host.append(h("p", { class: "note" }, `${dd.description} The stability ranges come from ${dd.bootstrap.resamples.toLocaleString("en-GB")} resamples: ${dd.bootstrap.reads_as}. ${dd.label_rate_note}`));
   host.append(precisionTable());
   host.append(details("Table: drift signals by step",

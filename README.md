@@ -408,6 +408,8 @@ Each combined rule fires when at least 2 of its three families fire at the same 
 
 **The pre-registered expectation was wrong.** It read: "The score signals fire first, within two steps of the shift, and the feature block fires later or not at all. Wrong if the feature block fires first, or no unlabelled signal fires before label rate does." It was wrong because label rate fired at step 43 and the earliest unlabelled signal fired at the same step, not before. The first half held: a score signal fired within two steps of the shift, and before the feature block.
 
+**Read that verdict with care.** Label rate fired at step 43, but it also fired at 6 of the 8 stable steps, including every step from 39 to 42, so it is weak evidence that label rate noticed the shift. Arm B's scores differed from the validation steps by 0.159 at step 43, but by 0.209 at step 37 and 0.170 at step 39, before the shift, so that alarm does not stand out from its false alarms. The pre-registered verdict is unchanged.
+
 **What this does not establish.** How the detector would do on another shift, or on gradual drift; the shift at step 43 was abrupt, and the shift point, the arms' collapse and the label counts per step were known before the detector was pre-registered. Label rate has no delay in this dataset, which flatters it against the unlabelled signals. The thresholds are fixed by convention and judgement, not fitted, so a tuned detector might do better or worse. This is a cryptocurrency transaction graph, not payments data. Source: `results/drift-detection.json`.
 <!-- end generated:drift -->
 

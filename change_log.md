@@ -506,3 +506,9 @@ Four questions were settled with the author before anything was written, because
 - **No decision-log row.** No production decision maps to a detector evaluated offline on one known event.
 
 **Two wording fixes after the run, neither changing a figure.** The README and the explorer said the prediction was wrong without saying which clause decided it, which reads oddly when its first half held; both now generate that sentence from the result. The explorer's gate statement read "1 commits" once every result came from one commit; it now names the commit.
+
+## 2026-12-28, two caveats drafted beside the drift verdict
+
+**Why.** A check of the drift section against `results/drift-detection.json` found every figure correct, but the text left out two things the per-step values show. Label rate, whose firing at the shift decided the verdict, had been firing for most of the stable period. Arm B's scores, which fired at the same step, had moved further at two stable steps. A reader could take either as a detection.
+
+**What changed.** The README and the explorer now say so in one generated paragraph, after the verdict. No result, threshold or verdict changed. The section is still marked `[in review]`: the author has not yet accepted it.

@@ -923,6 +923,30 @@ def drift_prediction_reason(p: dict, shift_step: int, censored_as: int) -> str:
     return f" It was wrong because {' and '.join(reasons)}.{held}"
 
 
+def drift_caveats(d: dict) -> str:
+    """Says so when a signal that fired at the shift was already firing, or moved further, in the stable steps."""
+    w, sig, points = d["windows"], d["signals"], []
+    shift_step, (first, last) = w["shift_step"], w["stable"]
+    at = {name: {r["step"]: r for r in s["per_step"]} for name, s in sig.items()}
+    alarms = {name: [t for t in range(first, last + 1) if rows[t]["fires"]] for name, rows in at.items()}
+    if at["L"][shift_step]["fires"] and alarms["L"]:
+        run = 0
+        while run < len(alarms["L"]) and at["L"][last - run]["fires"]:
+            run += 1
+        lead = f", including every step from {last - run + 1} to {last}" if run > 1 else ""
+        points.append(f"Label rate fired at step {shift_step}, but it also fired at {len(alarms['L'])} of the "
+                      f"{sig['L']['stable_steps']} stable steps{lead}, so it is weak evidence that label rate noticed "
+                      "the shift.")
+    for name in ("S_A", "S_B"):
+        here = at[name][shift_step]
+        larger = [t for t in alarms[name] if at[name][t]["statistic"] > here["statistic"]]
+        if here["fires"] and larger:
+            seen = joined([f"{at[name][t]['statistic']:.3f} at step {t}" for t in larger])
+            points.append(f"{DRIFT_NAMES[name]} differed from the validation steps by {here['statistic']:.3f} at step {shift_step}, but by {seen}, "
+                          "before the shift, so that alarm does not stand out from its false alarms.")
+    return f"**Read that verdict with care.** {' '.join(points)} The pre-registered verdict is unchanged." if points else ""
+
+
 def drift_block(d: dict) -> str:
     w, sig, comb = d["windows"], d["signals"], d["combined"]
     stable, shift = w["stable"], w["shift"]
@@ -963,6 +987,7 @@ def drift_block(d: dict) -> str:
         "",
         f"**The pre-registered expectation {prediction}.** It read: \"{p['stated']}\""
         + drift_prediction_reason(p, w["shift_step"], censored_as),
+        *(["", caveats] if (caveats := drift_caveats(d)) else []),
         "",
         "**What this does not establish.** How the detector would do on another shift, or on gradual drift; the shift at "
         f"step {w['shift_step']} was abrupt, and the shift point, the arms' collapse and the label counts per step were "
