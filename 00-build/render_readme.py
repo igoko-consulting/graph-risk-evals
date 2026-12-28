@@ -9,7 +9,8 @@ The Phase 4 evidence-chain and engine wording was written after a local smoke ru
 discarded; its one conditional sentence depends on the share of the queue Arm A also queues. The queue-volume block
 and the runtime line were written after their results were published; they state no outcome. Outcomes are computed in
 evaluate_phase3.py and are not touched here. The Phase 2 finding, rendered only before Phase 3 results exist, is marked
-[in review]; the author reviewed and accepted the rest on 2026-12-09.
+[in review]; the author reviewed and accepted the rest on 2026-12-09, and the Phase 5a drift
+block on 2026-12-28.
 
 Hand-written prose quotes figures through value spans, filled here from results/ like the blocks. The spans and the
 generated leakage sentence were added after an audit, with every result already published; they state no outcome.
@@ -996,8 +997,7 @@ def drift_block(d: dict) -> str:
         "might do better or worse. This is a cryptocurrency transaction graph, not payments data. "
         "Source: `results/drift-detection.json`.",
     ]
-    return "\n".join(["_[in review] Drafted by a build session on 2026-12-18; the author has not yet reviewed it._", ""]
-                     + rows + notes)
+    return "\n".join(rows + notes)
 
 
 def signed_steps(c: dict, censored_as: int) -> str:

@@ -512,3 +512,7 @@ Four questions were settled with the author before anything was written, because
 **Why.** A check of the drift section against `results/drift-detection.json` found every figure correct, but the text left out two things the per-step values show. Label rate, whose firing at the shift decided the verdict, had been firing for most of the stable period. Arm B's scores, which fired at the same step, had moved further at two stable steps. A reader could take either as a detection.
 
 **What changed.** The README and the explorer now say so in one generated paragraph, after the verdict. No result, threshold or verdict changed. The section is still marked `[in review]`: the author has not yet accepted it.
+
+## 2026-12-28, the drift section accepted
+
+The author accepted the README's drift section with the two caveats above, so its `[in review]` marker and deliverable 24's are removed. No figure, threshold or verdict changed. Deliverable 25, the results explorer, keeps its marker: this acceptance did not cover it.
