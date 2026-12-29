@@ -52,6 +52,7 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-10 | The PRD's tone, flagged in review ("theatre", and self-praise of the governance note), accepted as written rather than revised in a new PRD version | `change_log.md`, the PRD's tone accepted |
 | 2026-12-28 | The Phase 5a drift section accepted, with two caveats added beside its verdict | `change_log.md`, the drift section accepted |
 | 2026-12-28 | The results explorer accepted | `change_log.md`, the results explorer accepted |
+| 2026-12-29 | The production reference design accepted | `change_log.md`, the production reference design accepted |
 
 **Not yet signed off:** nothing is outstanding.
 

@@ -498,7 +498,7 @@ Named so the scope is visible rather than implied.
 
 Where graph signals would sit in a payments risk stack, and why each part is there. It is a design, not a result: it is not any company's system, and nothing in it is tested on payments data here. It shows what the lab's offline pieces would plug into.
 
-_Reasoning from practice, drafted by a build session on 2026-12-11 for the author to review. It is not a finding from this dataset, and it cites no source._
+_Reasoning from practice, drafted by a build session on 2026-12-11 and accepted by the author on 2026-12-29. It is not a finding from this dataset, and it cites no source._
 
 ![A reference graph risk design for payments: sources, identity resolution, a time-versioned graph store, graph features and models, an evaluation harness, and the decision, case and label loop](docs/img/reference-graph-risk-design.svg)
 

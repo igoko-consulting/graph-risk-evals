@@ -520,3 +520,7 @@ The author accepted the README's drift section with the two caveats above, so it
 ## 2026-12-28, the results explorer accepted
 
 The author accepted the results explorer, deliverable 25, so its `[in review]` marker is removed. Nothing on the page changed. No item in the README is now waiting for the author's review.
+
+## 2026-12-29, the production reference design accepted
+
+The author accepted the README's production reference design, added on 2026-12-11 for review, so the note above it now gives the acceptance date. Accepting it is the author's endorsement of reasoning from practice; it is still a design, not a result. No other text, figure or result changed. The entry of 2026-12-28 that said no item in the README was waiting for review was wrong: this section was, and carried no `[in review]` marker to show it.
