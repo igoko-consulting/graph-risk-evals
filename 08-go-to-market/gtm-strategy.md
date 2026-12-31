@@ -28,7 +28,7 @@ The repository is the product, and readers arrive through links to it. No paid o
 
 | | |
 |---|---|
-| **Problem** | Published comparisons on this dataset often keep the neighbour aggregates in the baseline and report model scores without pricing the alerts, so a product leader cannot see what the graph adds or what it costs (`prds/prd-v2.md`, Prior results and what this adds) |
+| **Problem** | Published comparisons on this dataset report model scores without a fixed alert budget or a price per alert, so a product leader cannot see what the graph's extra detections cost (corrected on 2026-12-31 against the dataset's paper, which does score local features alone) [in review] |
 | **Goal** | The findings are read and checked by the readers above, in order |
 | **Audience** | Practitioners first (section 2), then engineers |
 | **Value proposition** | A pre-registered, reproducible test of where graph stops paying for itself, with limits stated beside each claim ([positioning.md](positioning.md)) |

@@ -2,7 +2,7 @@
 
 **An applied exercise.** The structure follows the battlecard in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 02-competitive-intel). The "competitors" are the published comparisons a practitioner would otherwise read. Written on 2026-11-22.
 
-**Source and date.** Every claim about prior work comes from [`prds/prd-v2.md`](../prds/prd-v2.md), Prior results and what this adds (v2.5, 2026-11-20), which cites the dataset's own paper (Weber et al., 2019). The papers were not re-read for this exercise.
+**Source and date.** Every claim about prior work comes from [`prds/prd-v2.md`](../prds/prd-v2.md), Prior results and what this adds (v2.5, 2026-11-20), which cites the dataset's own paper (Weber et al., 2019). The papers were not re-read for this exercise, and one claim was wrong as a result: on 2026-12-31 a check against the paper found that it does score local features alone. The rows on baseline and scarce labels are corrected. [in review]
 
 ## Know the landscape
 
@@ -13,10 +13,10 @@
 
 | | Published comparisons, as PRD v2 describes them | This lab |
 |---|---|---|
-| Baseline | Frequently the full feature set, which already holds neighbour aggregates | Local features only, so the graph's lift is isolated |
+| Baseline | The dataset's paper scores both local features alone and the full set, which holds neighbour aggregates | Local features only, without the time step |
 | Operating point | An unconstrained threshold | A fixed alert budget, committed before any result |
 | Economics | Model performance alone | Cost per true positive, **modelled**, dominated by analyst time |
-| Scarce labels | Not well covered | A label-budget curve |
+| Scarce labels | Studied on this dataset with active learning (Lorenz et al., 2020, arXiv 2005.14635) | A label-budget curve for every arm |
 | Tuning | Not described in PRD v2 | Equal for every arm, to a protocol written before any run |
 | Novelty | The dataset's paper reported the comparison first | Claims none for the headline comparison: a stricter replication |
 
