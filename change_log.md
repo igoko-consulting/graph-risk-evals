@@ -524,3 +524,30 @@ The author accepted the results explorer, deliverable 25, so its `[in review]` m
 ## 2026-12-29, the production reference design accepted
 
 The author accepted the README's production reference design, added on 2026-12-11 for review, so the note above it now gives the acceptance date. Accepting it is the author's endorsement of reasoning from practice; it is still a design, not a result. No other text, figure or result changed. The entry of 2026-12-28 that said no item in the README was waiting for review was wrong: this section was, and carried no `[in review]` marker to show it.
+
+## 2026-12-31, corrections after an independent review of the published repository [in review]
+
+**Where they came from.** A model session that had not worked on the repository read it as a stranger would, checked the cited papers, and reported what was wrong, unsupported or missing. Each finding acted on here was then checked against `results/`, the papers or the text. No figure in the README had a wrong digit, and no result, threshold or verdict has changed. The author has not yet reviewed these corrections.
+
+**The error that mattered.** The README said Weber et al. (2019) "put every feature in the baseline, so it could not isolate what the graph adds". That is false. Their main results table scores a random forest, a logistic regression and a neural network on local features alone as well as on all features, and they conclude that the neighbour aggregates help. The claim came from the PRD and was repeated in the go-to-market pages, whose own note said the papers had not been re-read. The README, the battlecard, the positioning page and the go-to-market strategy are corrected, and Lorenz et al. (2020), who had already studied scarce labels on this dataset, is now cited.
+
+**What cannot be edited, so is recorded here.**
+
+- **The pre-registration, Prior work, and PRD v2 and v3, section 2,** list "a cleanly separated baseline" among what this lab adds. The dataset's paper had already separated local features from the rest. The hypotheses, thresholds and kill criteria do not depend on it.
+- **PRD v2 and v3, section 2,** also say scarce labels were not well covered. Lorenz et al. had covered them on this dataset.
+- **PRD v3's reason for Phase 5a** says the ranking before the shift "said little about which arm would hold up after it". The order of the arms was the same in both periods. What did not carry over was the level: every arm collapsed.
+- **PRD v3's open questions** still show three questions as open that were answered in Phases 1 and 2.
+
+**What the README left out, and now says.**
+
+- **Build cost beside the decision.** "Invest in graph-derived features" follows from rules that weigh the cost of working alerts only. The answer now gives the author's modelled build estimate beside the extra transactions found, and says that whether it pays back is not tested. The rules themselves are unchanged.
+- **How uncertain the gain after the shift is.** Where the extra finds came from, the spread by seed, the difference on mean per-step PR-AUC, the unlabelled share of the queue and the gain with few labels were all in `results/`, but only the pre-shift versions were on the page.
+- **The ceiling before the shift,** the fall in the illicit share, and the paper's explanation of the shift.
+- **What the graph store contributed.** Arm B adds supplied aggregates and graph queries together, so the gain cannot be credited to the store.
+- **When the Phase 5a tag became public:** on 2026-12-29, after the result.
+
+**The production reference design, revised.** Labels never reached the graph features, although one of them is hop distance to a confirmed bad actor. The analyst's merge decision led nowhere, and its note said a merge is hard to undo while `docs/entity-resolution.md` asks for reversible merges. The decision service could not decline a payment. The diagram and its notes now fix all three. The author accepted the earlier version on 2026-12-29, not this one.
+
+**Pages that predated Phase 5a.** The status line, the architecture table, the stage order in `00-build/NOTES.md`, the outcome roadmap, the messaging page and the team charter now include it.
+
+**Left for the author.** Two statements about past experience with graph databases, in `02-the-decision/business-case.md` and `03-the-margin/build-days.csv`, read as if they disagree. They are unchanged, because only the author knows which is right.

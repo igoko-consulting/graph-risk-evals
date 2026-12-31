@@ -23,18 +23,22 @@
 6. `leakage_gate.py`: Gate 2, before any arm is tuned. Computes every Arm B feature in the graph store, then recomputes it under a future edge, a test-label shuffle and an own-label flip.
 7. `run_arms.py`: Arm A tuned per seed; its model becomes stage one for Arm B's score aggregates; Arm B tuned per seed. Per-node scores stay in `data/store/runs/` and are never published.
 8. `evaluate_arms.py`: precision at k, PR-AUC, paired bootstrap, the kill-criterion verdict.
-9. `run_arm_d.py`: two-layer GraphSAGE (`arm_d.py`) tuned per seed, trained on the training-step subgraph only.
-10. `evaluate_phase3.py`: all three arms on the same bootstrap resamples as Phase 2; H1, H2, H3; modelled cost per true positive.
-11. `evidence_chains.py`: a structural evidence chain for every transaction Arm B queues in a test step, built with `graph/queries/evidence-neighbours.cypher` and checked fact by fact against the columnar store. Aggregates go to `results/`; full chains and a review sample stay in `data/store/runs/`.
-12. `engine_comparison.py`: Arm B's four graph workloads timed in LadybugDB and DuckDB, outputs checked equal first. See `docs/engine-comparison.md`.
-13. `render_charts.py` and `render_readme.py`: charts and README blocks from `results/` only. They run twice, so the headline is published before the label-budget curve finishes.
-14. `run_label_budgets.py`: every arm re-tuned at 5, 10, 25 and 50 percent of training labels.
-15. `evaluate_label_budgets.py`: the curve and H4, on the same resamples again.
-16. `record_runtime.py`: total elapsed time of `make all`, from a clock started before the tests, to `results/pipeline-runtime.json`. The README is rendered once more afterwards, so its runtime line reports this run rather than the previous one.
+9. `drift_detection.py`: the Phase 5a drift detector, on unlabelled signals. Needs both pre-registrations to match their tags, and Gate 2 passed at the same commit.
+10. `run_arm_d.py`: two-layer GraphSAGE (`arm_d.py`) tuned per seed, trained on the training-step subgraph only.
+11. `evaluate_phase3.py`: all three arms on the same bootstrap resamples as Phase 2; H1, H2, H3; modelled cost per true positive.
+12. `build_days.py`: lab build time from git history, beside the author's modelled production estimate.
+13. `evidence_chains.py`: a structural evidence chain for every transaction Arm B queues in a test step, built with `graph/queries/evidence-neighbours.cypher` and checked fact by fact against the columnar store. Aggregates go to `results/`; full chains and a review sample stay in `data/store/runs/`.
+14. `evidence_review.py`: the review scores and the agreement between scorers.
+15. `engine_comparison.py`: Arm B's four graph workloads timed in LadybugDB and DuckDB, outputs checked equal first. See `docs/engine-comparison.md`.
+16. `render_charts.py` and `render_readme.py`: charts and README blocks from `results/` only. They run twice, so the headline is published before the label-budget curve finishes.
+17. `run_label_budgets.py`: every arm re-tuned at 5, 10, 25 and 50 percent of training labels.
+18. `evaluate_label_budgets.py`: the curve and H4, on the same resamples again.
+19. `record_runtime.py`: total elapsed time of `make all`, from a clock started before the tests, to `results/pipeline-runtime.json`. The README is rendered once more afterwards, so its runtime line reports this run rather than the previous one.
+20. `render_explorer.py`: the results explorer, one page with every file in `results/` embedded unchanged. Last, because it copies everything written before it.
 
 ## The two gates
 
-- **Gate 1, pre-registration.** `prereg_gate.py` hashes `01-the-bet/pre-registration.md` and compares it with the file in the commit tagged `prereg-v1`, which must be an annotated tag. Every write to `results/` goes through `results_io.write_result`, which runs the gate first. Tests in `tests/test_prereg_gate.py` prove it refuses an edited file, a whitespace change, a missing or lightweight tag and a deleted file, and that nothing is written when it refuses. A GitHub zip download has no tags, so the gate fails there by design.
+- **Gate 1, pre-registration.** `prereg_gate.py` hashes `01-the-bet/pre-registration.md` and compares it with the file in the commit tagged `prereg-v1`, which must be an annotated tag. A Phase 5a result also needs `01-the-bet/pre-registration-phase-5.md` to match the `prereg-phase5-v1` tag. Every write to `results/` goes through `results_io.write_result`, which runs the gate first. Tests in `tests/test_prereg_gate.py` prove it refuses an edited file, a whitespace change, a missing or lightweight tag and a deleted file, and that nothing is written when it refuses. A GitHub zip download has no tags, so the gate fails there by design.
 - **Gate 2, leakage.** `leakage_gate.py` writes `results/leakage-tests.json`. `write_result(..., uses_model_features=True)` refuses unless that file says the gate passed at the current commit on the current data. Any feature that moves under the future-edge or label-shuffle test, or any movement in Arm D's reference scores, fails the gate and halts the build, as the PRD's Gate 2 row requires. A two-stage score aggregate that moves only under the own-label flip is dropped from Arm B, the one remedy the pre-registration allows for that leak. A perturbation with no visible effect anywhere invalidates the test and halts the build.
 
 ## Friction and findings

@@ -7,7 +7,7 @@ Who builds this lab, who decides what, and what the author has signed off. The f
 ## 1. What we own
 
 - **We own:** the experiment as the PRD specifies it, its code, its results and the write-up, on one public dataset (`prds/prd-v2.md`).
-- **Out of scope:** a detection product, any claim about payments data, and anything in the PRD's non-goals. Phase 5 items are deferred, not owned yet.
+- **Out of scope:** a detection product, any claim about payments data, and anything in the PRD's non-goals. Phase 5a, monitoring, is built; the rest of Phase 5 is deferred, not owned yet.
 - **Joint calls:** none. There is one decision-maker. Reviewers raise findings; the author decides what is acted on.
 
 ## 2. Roles
@@ -54,7 +54,7 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-28 | The results explorer accepted | `change_log.md`, the results explorer accepted |
 | 2026-12-29 | The production reference design accepted | `change_log.md`, the production reference design accepted |
 
-**Not yet signed off:** nothing is outstanding.
+**Not yet signed off:** the corrections of 2026-12-31, listed in `change_log.md`.
 
 ## 5. Stakeholders and updates
 
