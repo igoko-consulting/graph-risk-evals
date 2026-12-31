@@ -42,6 +42,7 @@ VALUE_NAMES = (
     "analyst-cost", "analyst-cost-low", "analyst-cost-high", "analyst-cost-basis", "compute-price",
     "trials-per-seed", "seeds", "arm-a-features", "aggregate-features", "resamples", "queue-smallest", "queue-largest",
     "runtime-target-minutes", "k-first-step", "k-last-step", "shift-step", "k", "engine-ratio-min", "engine-ratio-max",
+    "graph-query-features",
 )
 PRIOR_WORK = "Weber et al., 2019"
 # Landis and Koch (1977): kappa of 0.20 or below is "slight" agreement. A published band, not one fitted to this sample.
@@ -222,7 +223,17 @@ def matrix_applies(ev: dict, cost: dict) -> dict:
     }
 
 
-def answer_block(ev: dict, cost: dict) -> str:
+def build_cost_sentence(build: dict | None, found: dict, alerts: int) -> str:
+    days = (build or {}).get("production_days_modelled", {})
+    if not (days.get("A") and days.get("B")):
+        return ""
+    span = lambda d: f"{d['low']:g} to {d['high']:g}"
+    return (f" The rule behind that decision leaves out the cost of building. The author's modelled estimate is {span(days['B'])} "
+            f"engineer-days for graph features, against {span(days['A'])} for the tabular model, and the return here was "
+            f"{found['B'] - found['A']:,} more illicit transactions in {alerts:,} alerts. Whether that pays back is not tested.")
+
+
+def answer_block(ev: dict, cost: dict, build: dict | None) -> str:
     pre, post = "pre_shift_test", "post_shift_test"
     m, cmp = ev["metrics"], ev["comparisons"]
     ba, db = cmp["B minus A"][pre]["p_at_k"], cmp["D minus B"][pre]["p_at_k"]
@@ -242,7 +253,7 @@ def answer_block(ev: dict, cost: dict) -> str:
     p_post = {a: m[a][post]["precision_at_k_pooled"] for a in ("A", "B", "D")}
     moved = "fell" if all(p_post[a] < p_pre[a] for a in p_pre) else "was"
     shift = (f"After the shift, every arm's precision at k {moved} to between {pct(min(p_post.values()))} and "
-             f"{pct(max(p_post.values()))}.")
+             f"{pct(max(p_post.values()))}, where the few illicit labels left cap it at {pct(m['A'][post]['precision_at_k_ceiling'])}.")
     by_precision = sorted(p_pre, key=lambda a: -p_pre[a])
     cpt = {a: cost["by_arm"][a][pre]["cost_per_true_positive_eur"]["central"] for a in ("A", "B", "D")}
     same_order = by_precision == sorted(cpt, key=lambda a: cpt[a])
@@ -253,9 +264,11 @@ def answer_block(ev: dict, cost: dict) -> str:
     decisions = [d for key, _, d in MATRIX if applies[key]]
     decision = ("Decision, for this Bitcoin dataset only: " + "; ".join(d[:1].lower() + d[1:] for d in decisions) + "."
                 if decisions else "None of the decisions written in advance applies.")
-    return (f"{lift} {gnn} {shift} {cost_line}\n\n**{decision}** Costs are modelled, not measured. Nothing here "
+    building = build_cost_sentence(build, found, alerts) if found["B"] > found["A"] and applies["economics"] else ""
+    return (f"{lift} {gnn} {shift} {cost_line}\n\n**{decision}**{building} Costs are modelled, not measured. Nothing here "
             "transfers to payments without the account-level data this dataset lacks. Sources: "
-            "`results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`.")
+            "`results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`"
+            + (", `results/build-days.json`." if building else "."))
 
 
 def h1_by_construction(h1: dict) -> bool:
@@ -278,6 +291,33 @@ def seeds_at_search_edge(tuning: dict) -> int:
     return count
 
 
+def illicit_share(period: dict) -> float:
+    return sum(s["illicit"] for s in period["per_step"]) / sum(s["labelled"] for s in period["per_step"])
+
+
+def post_shift_caveat(ev: dict, budget: dict | None) -> str:
+    post, m = "post_shift_test", ev["metrics"]
+    found = {a: {s["time_step"]: s["true_positives_at_k"] for s in m[a][post]["per_step"]} for a in ("A", "B")}
+    gain = {t: found["B"][t] - found["A"][t] for t in found["A"]}
+    total = sum(gain.values())
+    if total <= 0:
+        return ""
+    top = sorted(sorted(gain, key=lambda t: -gain[t])[:2])
+    seeds = [b[post]["precision_at_k_pooled"] - a[post]["precision_at_k_pooled"]
+             for a, b in zip(ev["per_seed"]["A"], ev["per_seed"]["B"])]
+    u = {a: m[a][post]["unlabelled_share_of_top_k_all_nodes"] for a in ("A", "B")}
+    text = (f"- **B's gain after the shift is less certain than its interval suggests.** B found {total} more illicit "
+            f"transactions than A, and {sum(gain[t] for t in top)} of them came from steps {top[0]} and {top[1]}. Seed by "
+            f"seed, the gain ran from {signed(min(seeds))} to {signed(max(seeds))}. On mean per-step PR-AUC, B minus A was "
+            f"{diff_with_ci(ev['comparisons']['B minus A'][post]['ap_mean'])}. Ranked over every transaction, unlabelled "
+            f"ones would fill {pct(u['A'])} of A's queue and {pct(u['B'])} of B's.")
+    if budget:
+        lo = min(budget["curve"])
+        at = {a: budget["curve"][lo][post][a]["precision_at_k_pooled"] for a in ("A", "B")}
+        text += f" With {int(lo)}% of the training labels, the gain was {signed(at['B'] - at['A'])}."
+    return text
+
+
 def finding_phase3(ev: dict, tuning_d: dict | None) -> str:
     m, cmp, k = ev["metrics"], ev["comparisons"], ev["k"]
     pre, post = "pre_shift_test", "post_shift_test"
@@ -287,7 +327,9 @@ def finding_phase3(ev: dict, tuning_d: dict | None) -> str:
     parts = [
         f"Before the regime shift, on point estimates, the arms ranked {ranked[0]}, then {ranked[1]}, then {ranked[2]} "
         "on precision at k. "
-        f"B minus A was {diff_with_ci(ba)}; D minus B {diff_with_ci(db)}; D minus A {diff_with_ci(da)}."
+        f"B minus A was {diff_with_ci(ba)}; D minus B {diff_with_ci(db)}; D minus A {diff_with_ci(da)}. "
+        f"No arm could exceed {pct(m['A'][pre]['precision_at_k_ceiling'])}, because some steps hold fewer illicit labels "
+        "than the queue has places."
     ]
     if da["interval_95"]["high"] < 0:
         parts.append(
@@ -299,6 +341,8 @@ def finding_phase3(ev: dict, tuning_d: dict | None) -> str:
         f"After the shift at step {recorded()['shift_step']}, precision at k was {pct(q['A'])} for A, {pct(q['B'])} for B "
         f"and {pct(q['D'])} for D, "
         f"against a ceiling of {pct(m['A'][post]['precision_at_k_ceiling'])} set by the number of illicit labels. "
+        f"The illicit share of labelled transactions fell from {pct(illicit_share(m['A'][pre]))} to "
+        f"{pct(illicit_share(m['A'][post]))}; the dataset's paper ({PRIOR_WORK}) puts the shift down to a dark market closing. "
         "B minus A was "
         + "; ".join(f"{'' if i == 0 else name + ' '}{diff_with_ci(cmp[name][post]['p_at_k'])}"
                     for i, name in enumerate(("B minus A", "D minus B", "D minus A"))) + "."
@@ -313,7 +357,7 @@ def finding_phase3(ev: dict, tuning_d: dict | None) -> str:
     return "**Phase 3 finding.** " + " ".join(parts)
 
 
-def results_block_phase3(ev: dict, cost: dict) -> str:
+def results_block_phase3(ev: dict, cost: dict, budget: dict | None) -> str:
     m, ci, cmp = ev["metrics"], ev["intervals"], ev["comparisons"]
     pre, post = "pre_shift_test", "post_shift_test"
     rows = [
@@ -351,6 +395,7 @@ def results_block_phase3(ev: dict, cost: dict) -> str:
         "transactions within a step as independent, so they leave out retraining with other seeds and may be too "
         "narrow where linked transactions move together. Seed by seed, B minus A on pre-shift precision at k ran from "
         f"{signed(min(by_seed))} to {signed(max(by_seed))}.",
+        *filter(None, [post_shift_caveat(ev, budget)]),
         f"- **Cost is modelled, not measured.** Analyst cost of {money(a['central'])} per alert, plus measured tuning time "
         f"priced at {money(cost['assumptions']['compute_eur_per_vcpu_hour'])} per vCPU-hour. The bracket is the "
         f"analyst-cost range of {money(a['low'])} to {money(a['high'])}, not a confidence interval.",
@@ -452,7 +497,8 @@ def decision_block(ev: dict, cost: dict) -> str:
         *[f"| {finding} | {decision} | {yes(applies[key])} | {evidence[key]} |" for key, finding, decision in MATRIX],
         "",
         "_Which row applies is decided by code from `results/`, using rules written before "
-        "Arm D ran. The findings and decisions are adapted from GPT-6's review of the PRD (`PROMPTS.md`), adopted "
+        "Arm D ran. They weigh the cost of working alerts, not the cost of building an arm, which is estimated in "
+        "[`03-the-margin/NOTES.md`](03-the-margin/NOTES.md). The findings and decisions are adapted from GPT-6's review of the PRD (`PROMPTS.md`), adopted "
         "with the matrix in `docs/prd-review.md`; they are about this dataset and do not transfer to payments without "
         "the account-level data this dataset lacks._",
     ]
@@ -504,7 +550,7 @@ def limitations_block(ev: dict, cost: dict, budget: dict | None, gate: dict) -> 
         + (", but only by construction, because B beat D in every resample. It says nothing about how much a "
            "stronger GNN might add." if h1_by_construction(h["H1"]) else "."),
         f"Compute is {share_text(share)} of modelled cost per true positive for every arm. Analyst time dominates, "
-        "so the decision turns on alert quality, not on compute.",
+        "so alert quality matters more than compute. Neither term includes the cost of building an arm.",
     ]
     if budget:
         lo, hi = min(budget["curve"]), max(budget["curve"])
@@ -783,6 +829,8 @@ def prose_values() -> dict:
         checks = read_result("day-one-checks")["data"]
         v |= {"aggregate-features": str(checks["feature_groups_used"]["aggregate"]),
               "shift-step": str(checks["periods"]["post_shift_test"][0])}
+        if is_result("arm-a-tuning") and is_result("arm-b-tuning"):
+            v["graph-query-features"] = str(read_result("arm-b-tuning")["data"]["feature_count"] - sum(checks["feature_groups_used"].values()))
     if is_result("k"):
         k = read_result("k")["data"]
         first, last = k["steps"]
@@ -1068,11 +1116,11 @@ def main() -> None:
         cost = read_result("cost-per-true-positive")["data"]
         budget = read_result("label-budget-curve")["data"] if (RESULTS / "label-budget-curve.json").is_file() else None
         tuning_d = read_result("arm-d-tuning")["data"] if (RESULTS / "arm-d-tuning.json").is_file() else None
-        text = replace_block(text, "results", results_block_phase3(ev, cost) + "\n\n" + finding_phase3(ev, tuning_d))
+        text = replace_block(text, "results", results_block_phase3(ev, cost, budget) + "\n\n" + finding_phase3(ev, tuning_d))
         text = replace_block(text, "hypotheses", hypotheses_block(ev, budget))
         text = replace_block(text, "queue-volume", queue_block(ev))
         text = replace_block(text, "decision-matrix", decision_block(ev, cost))
-        text = replace_block(text, "answer", answer_block(ev, cost))
+        text = replace_block(text, "answer", answer_block(ev, cost, read_result("build-days")["data"] if is_result("build-days") else None))
         text = replace_block(text, "limitations", limitations_block(ev, cost, budget, read_result("leakage-tests")["data"]))
     elif (RESULTS / "evaluation-arms-a-b.json").is_file():
         text = replace_block(text, "results", results_block(read_result("evaluation-arms-a-b")["data"]))
