@@ -2,7 +2,7 @@
 
 **An applied exercise.** The structure follows the battlecard in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 02-competitive-intel). The "competitors" are the published comparisons a practitioner would otherwise read. Written on 2026-11-22.
 
-**Source and date.** Every claim about prior work comes from [`prds/prd-v2.md`](../prds/prd-v2.md), Prior results and what this adds (v2.5, 2026-11-20), which cites the dataset's own paper (Weber et al., 2019). The papers were not re-read for this exercise, and one claim was wrong as a result: on 2026-12-31 a check against the paper found that it does score local features alone. The rows on baseline and scarce labels are corrected. [in review]
+**Source and date.** Every claim about prior work comes from [`prds/prd-v2.md`](../prds/prd-v2.md), Prior results and what this adds (v2.5, 2026-11-20), which cites the dataset's own paper (Weber et al., 2019). The papers were not re-read for this exercise, and one claim was wrong as a result: on 2026-12-31 a check against the paper found that it does score local features alone. The rows on baseline and scarce labels are corrected.
 
 ## Know the landscape
 

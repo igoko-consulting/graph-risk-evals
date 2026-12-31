@@ -12,7 +12,7 @@ Before the regime shift, adding graph features to a tuned tabular model raised p
 **Decision, for this Bitcoin dataset only: invest in graph-derived features, not graph models.** The rule behind that decision leaves out the cost of building. The author's modelled estimate is 120 to 180 engineer-days for graph features, against 30 to 36 for the tabular model, and the return here was 15 more illicit transactions in 816 alerts. Whether that pays back is not tested. Costs are modelled, not measured. Nothing here transfers to payments without the account-level data this dataset lacks. Sources: `results/evaluation-phase-3.json`, `results/cost-per-true-positive.json`, `results/build-days.json`.
 <!-- end generated:answer -->
 
-> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. The author reviewed and accepted every item marked [in review] by 2026-12-09; a clean-clone rerun from the Gate 2 fix reproduced the results the same day, and the author signed off Phase 4 on 2026-12-10. Phase 5a, monitoring, was built, run from a clean clone on 2026-12-18 and accepted by the author on 2026-12-28. Corrections made on 2026-12-31, after an independent model review, are listed in [`change_log.md`](change_log.md) and wait for the author's review [in review]. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
+> **Status.** Phases 1 to 4 are built and have run end to end from a clean clone. The author reviewed and accepted every item marked [in review] by 2026-12-09; a clean-clone rerun from the Gate 2 fix reproduced the results the same day, and the author signed off Phase 4 on 2026-12-10. Phase 5a, monitoring, was built, run from a clean clone on 2026-12-18 and accepted by the author on 2026-12-28. Corrections made on 2026-12-31, after an independent model review, are listed in [`change_log.md`](change_log.md) and were accepted by the author the same day. Every result on this page, and every count, setting and assumption the pipeline uses, is read from `results/` and written by code, including those quoted in prose.
 
 ---
 
@@ -502,7 +502,7 @@ Named so the scope is visible rather than implied.
 
 Where graph signals would sit in a payments risk stack, and why each part is there. It is a design, not a result: it is not any company's system, and nothing in it is tested on payments data here. It shows what the lab's offline pieces would plug into.
 
-_Reasoning from practice, drafted by a build session on 2026-12-11 and accepted by the author on 2026-12-29. Revised on 2026-12-31 after an independent model review: labels now feed the graph features, confirmed merges reach the graph store, and the decision service can decline or stop a payment on its own. [in review] It is not a finding from this dataset, and it cites no source._
+_Reasoning from practice, drafted by a build session on 2026-12-11 and accepted by the author on 2026-12-29. Revised on 2026-12-31 after an independent model review: labels now feed the graph features, confirmed merges reach the graph store, and the decision service can decline or stop a payment on its own. The author accepted the revision the same day. It is not a finding from this dataset, and it cites no source._
 
 ![A reference graph risk design for payments: sources, identity resolution, a time-versioned graph store, graph features and models, an evaluation harness, and the decision, case and label loop](docs/img/reference-graph-risk-design.svg)
 

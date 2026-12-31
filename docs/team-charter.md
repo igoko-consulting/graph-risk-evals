@@ -53,8 +53,9 @@ Decisions the record attributes to the author. Each was made before the result i
 | 2026-12-28 | The Phase 5a drift section accepted, with two caveats added beside its verdict | `change_log.md`, the drift section accepted |
 | 2026-12-28 | The results explorer accepted | `change_log.md`, the results explorer accepted |
 | 2026-12-29 | The production reference design accepted | `change_log.md`, the production reference design accepted |
+| 2026-12-31 | The corrections made after an independent model review accepted, the revised reference design included | `change_log.md`, corrections after an independent review |
 
-**Not yet signed off:** the corrections of 2026-12-31, listed in `change_log.md`.
+**Not yet signed off:** nothing is outstanding.
 
 ## 5. Stakeholders and updates
 

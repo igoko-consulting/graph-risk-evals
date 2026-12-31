@@ -1,6 +1,6 @@
 # Positioning
 
-**An applied exercise.** The structure follows the positioning framework in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 03-positioning): six components, then one statement. It positions the findings, not the author ([gtm-strategy.md](gtm-strategy.md), section 4). Written on 2026-11-22; corrected on 2026-12-31, because the dataset's paper does score local features alone. [in review]
+**An applied exercise.** The structure follows the positioning framework in the Go-to-market course (`igoko-consulting/roamly-gtm-strategy`, 03-positioning): six components, then one statement. It positions the findings, not the author ([gtm-strategy.md](gtm-strategy.md), section 4). Written on 2026-11-22; corrected on 2026-12-31, because the dataset's paper does score local features alone.
 
 ## Framework
 

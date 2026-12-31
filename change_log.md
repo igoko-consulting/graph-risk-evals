@@ -525,9 +525,9 @@ The author accepted the results explorer, deliverable 25, so its `[in review]` m
 
 The author accepted the README's production reference design, added on 2026-12-11 for review, so the note above it now gives the acceptance date. Accepting it is the author's endorsement of reasoning from practice; it is still a design, not a result. No other text, figure or result changed. The entry of 2026-12-28 that said no item in the README was waiting for review was wrong: this section was, and carried no `[in review]` marker to show it.
 
-## 2026-12-31, corrections after an independent review of the published repository [in review]
+## 2026-12-31, corrections after an independent review of the published repository
 
-**Where they came from.** A model session that had not worked on the repository read it as a stranger would, checked the cited papers, and reported what was wrong, unsupported or missing. Each finding acted on here was then checked against `results/`, the papers or the text. No figure in the README had a wrong digit, and no result, threshold or verdict has changed. The author has not yet reviewed these corrections.
+**Where they came from.** A model session that had not worked on the repository read it as a stranger would, checked the cited papers, and reported what was wrong, unsupported or missing. Each finding acted on here was then checked against `results/`, the papers or the text. No figure in the README had a wrong digit, and no result, threshold or verdict has changed.
 
 **The error that mattered.** The README said Weber et al. (2019) "put every feature in the baseline, so it could not isolate what the graph adds". That is false. Their main results table scores a random forest, a logistic regression and a neural network on local features alone as well as on all features, and they conclude that the neighbour aggregates help. The claim came from the PRD and was repeated in the go-to-market pages, whose own note said the papers had not been re-read. The README, the battlecard, the positioning page and the go-to-market strategy are corrected, and Lorenz et al. (2020), who had already studied scarce labels on this dataset, is now cited.
 
@@ -551,3 +551,5 @@ The author accepted the README's production reference design, added on 2026-12-1
 **Pages that predated Phase 5a.** The status line, the architecture table, the stage order in `00-build/NOTES.md`, the outcome roadmap, the messaging page and the team charter now include it.
 
 **Left for the author.** Two statements about past experience with graph databases, in `02-the-decision/business-case.md` and `03-the-margin/build-days.csv`, read as if they disagree. They are unchanged, because only the author knows which is right.
+
+**Accepted.** The author accepted these corrections the same day, the revised reference design included, so their `[in review]` markers are removed. The statements about past experience above are still open.
