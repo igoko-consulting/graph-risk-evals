@@ -1,6 +1,6 @@
 # PRD review, cross-model
 
-Two independent reviews of `prds/prd-v1.md`, each asked to act as a sceptical CPTO and then as a staff engineer in graph and ML systems. Fresh chat, identical prompt, identical attachment, no follow-up argument. Prompt and both replies verbatim in `PROMPTS.md`.
+Two independent reviews of `prds/prd-v1.md`, each asked to act as a sceptical CPTO and then as a staff engineer in graph and ML systems. Fresh chat, identical prompt, identical attachment, no follow-up argument. Both replies are verbatim in `PROMPTS.md`, with the prompt, less two phrases since removed.
 
 **Model A:** GPT-6. **Model B:** Claude Opus 5.5.
 

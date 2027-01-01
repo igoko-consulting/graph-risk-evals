@@ -7,7 +7,7 @@ The case for building this lab, in the form the Product Leadership course uses (
 > Building one pre-registered experiment end to end teaches more about when graph methods earn their cost in fraud and AML detection than reading about them, and leaves a method that carries to other work.
 
 - **Objective:** learning (owner input, 2026-11-22). Working knowledge of graph stores, traversal queries and graph neural network evaluation, gained by answering one product question with evidence (README, What kind of project this is).
-- **Starting point:** production experience in fraud and payments, graph databases and data platforms, but no graph machine learning ([`docs/prd-review-prompt.md`](../docs/prd-review-prompt.md)).
+- **Starting point:** production experience in fraud and payments and in data platforms. A graph database evaluated for production, but not run in it. No graph machine learning (owner input, 2026-12-31; it corrects [`docs/prd-review-prompt.md`](../docs/prd-review-prompt.md), which counted graph databases as production experience).
 - **The question:** when does a graph earn its cost? Answered on the Elliptic Bitcoin transaction graph, which is public and is not payments data.
 
 ## 2. The assumptions, ranked

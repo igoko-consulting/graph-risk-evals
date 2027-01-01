@@ -2,6 +2,8 @@
 
 Paste into a fresh chat with the PRD attached. Run once with each model. Keep both replies verbatim.
 
+Two phrases about the author were removed on 2027-01-01, where marked. The rest is as it was sent.
+
 ---
 
 You are reviewing a PRD for a public, personal engineering lab. I want it challenged, not improved politely.
@@ -10,7 +12,7 @@ You are reviewing a PRD for a public, personal engineering lab. I want it challe
 
 **Hard constraints. A recommendation that breaks one of these is not useful.**
 
-- One person, roughly five days of focused work, alongside a job search.
+- One person, roughly five days of focused work [phrase removed for privacy].
 - Public repository, public data only, no employer data.
 - Static: no server, no hosting cost, no API keys at view time.
 - Runs on a laptop CPU.
@@ -18,7 +20,7 @@ You are reviewing a PRD for a public, personal engineering lab. I want it challe
 
 **Do two separate passes in one reply.**
 
-**Pass 1: as a sceptical CPTO.** You are deciding whether this is worth the author's week, and whether it would change your view of them as a candidate for a principal product role in regulated fintech.
+**Pass 1: as a sceptical CPTO.** You are deciding whether this is worth the author's week, and whether it would change your view of them [phrase removed for privacy].
 
 **Pass 2: as a staff engineer who runs graph and ML systems in production.** You are deciding whether the method is sound and whether the results would survive your scrutiny.
 

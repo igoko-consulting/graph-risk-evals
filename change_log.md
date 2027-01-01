@@ -553,3 +553,18 @@ The author accepted the README's production reference design, added on 2026-12-1
 **Left for the author.** Two statements about past experience with graph databases, in `02-the-decision/business-case.md` and `03-the-margin/build-days.csv`, read as if they disagree. They are unchanged, because only the author knows which is right.
 
 **Accepted.** The author accepted these corrections the same day, the revised reference design included, so their `[in review]` markers are removed. The statements about past experience above are still open.
+
+## 2026-12-31, the author's experience with graph databases corrected
+
+The author confirmed that they have evaluated a graph database, not run one in production. That settles the point left open in the entry above. `03-the-margin/build-days.csv` already said one was evaluated and that there was no production graph store; `02-the-decision/business-case.md` listed graph databases as production experience, and is corrected. The claim came from the prompt sent to the PRD reviewers, which is kept as it was sent in `docs/prd-review-prompt.md` and `PROMPTS.md`. No figure, estimate, threshold or verdict changed.
+
+**What the evaluation was for.** The author also said what it was for, which the basis for Arm B's build estimate had wrong, so `03-the-margin/build-days.csv` is corrected, and `results/build-days.json`, the margin notes and the explorer are regenerated from it. The estimates themselves, 120 to 180 days for Arm B among them, and the lab minutes are unchanged. That result now names the public mirror as its data source, because this checkout's copy came from there; the checksums are the same as Kaggle's.
+
+## 2027-01-01, background detail about the author cut
+
+The author asked for background detail that the findings do not rest on to come out. No figure, estimate, threshold or verdict changed.
+
+- **The PRD review prompt.** Two phrases about the author are removed from `docs/prd-review-prompt.md` and from its copy in `PROMPTS.md`, each marked where it stood. The prompt is therefore no longer complete as sent, although PRD v2 and v3 call it verbatim. The entry above says it is kept as it was sent; that was true until this change. Both models' replies are untouched.
+- **The basis for the build estimates.** `03-the-margin/build-days.csv` now describes the past work behind the Arm A and Arm B estimates in general terms. `results/build-days.json`, the margin notes and the explorer are regenerated from it.
+
+**What this costs.** A reader can no longer redo the arithmetic behind Arm A's estimate. It remains what it was labelled: the author's modelled estimate, not a measurement.
